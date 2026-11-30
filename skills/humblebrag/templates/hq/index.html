@@ -171,14 +171,7 @@
     <section id="journey" aria-labelledby="journey-h">
       <h2 class="hb-h2" id="journey-h">Your journey</h2>
       <p class="hb-note" style="margin:0 0 var(--cds-gap-sm)">First, a one-off setup, done at your own pace over a few sittings.</p>
-      <ol class="hb-track" data-draw="track" data-source="hq_state">
-        <li class="hb-step" data-step="install"><b>Install</b><span class="hb-who">You</span></li>
-        <li class="hb-step" data-step="cv"><b>Share your CV</b><span class="hb-who">HUMBLEBRAG</span></li>
-        <li class="hb-step" data-step="profile"><b>Your profile</b><span class="hb-who">HUMBLEBRAG</span></li>
-        <li class="hb-step" data-step="timeline"><b>Your timeline</b><span class="hb-who">LORE</span></li>
-        <li class="hb-step" data-step="stories"><b>Story sessions</b><span class="hb-who">LORE</span></li>
-        <li class="hb-step" data-step="documents"><b>Base CV and letter</b><span class="hb-who">BARD</span></li>
-      </ol>
+      <ol class="hb-track" data-draw="track" data-source="hq_state"></ol>
       <p class="hb-note" style="margin:var(--cds-gap-md) 0 var(--cds-gap-sm)">Then, for as long as you're looking, a loop you can run as often as you like:</p>
       <ol class="hb-loop">
         <li style="--hb-h: var(--hb-c4)"><b>Find</b><small>SCOUT</small></li>
@@ -675,12 +668,19 @@ dash.draw('next', (el) => {
   el.textContent = (p && p.next) || 'Say "Start HUMBLEBRAG" in a chat, and share your CV.';
 });
 
+const HB_TRACK = [['install', 'Install', 'You'], ['cv', 'Share your CV', 'HUMBLEBRAG'], ['profile', 'Your profile', 'HUMBLEBRAG'], ['timeline', 'Your timeline', 'LORE'], ['stories', 'Story sessions', 'LORE'], ['documents', 'Base CV and letter', 'BARD']];
 dash.draw('track', (el) => {
   const steps = hbProgress();
-  for (const li of el.querySelectorAll('.hb-step')) {
-    const st = steps[li.dataset.step] || 'todo';
-    li.classList.toggle('hb-done', st === 'done');
-    li.classList.toggle('hb-current', st === 'current');
+  el.replaceChildren();
+  for (const [k, label, who] of HB_TRACK) {
+    const st = steps[k] || 'todo';
+    const li = document.createElement('li');
+    li.className = 'hb-step' + (st === 'done' ? ' hb-done' : st === 'current' ? ' hb-current' : '');
+    li.dataset.step = k;
+    const b = document.createElement('b'); b.textContent = label;
+    const w = document.createElement('span'); w.className = 'hb-who'; w.textContent = who;
+    li.append(b, w);
+    el.append(li);
   }
 });
 

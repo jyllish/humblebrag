@@ -61,7 +61,7 @@ Right after the welcome, ask for their current CV (or a LinkedIn profile PDF: on
 
 - Ask whether it's up to date, or whether there's work missing that they'll add as you go (a recent role, a side project, a career change in progress). Note the answer in the Huddle's `now`.
 - From it, draft what you can: field, location, recent titles and level, industries they've worked in, links, education.
-- If the CV doesn't include their LinkedIn profile, ask for its URL (and, if they're happy to, a LinkedIn profile PDF too): it's another source for their history, and SCOUT and BARD use it later. Then **confirm** these with them rather than asking from scratch ("Looks like you're a product designer in Katoomba, most recently a Lead. Right?").
+- If the CV doesn't include their LinkedIn profile, ask for its URL (and, if they're happy to, a LinkedIn profile PDF too): it's another source for their history, and SCOUT and BARD use it later. Then **confirm** these with them rather than asking from scratch ("Looks like you're a teacher in Leeds, most recently a head of year. Right?").
 - Hand the CV to LORE later for the timeline (LORE reads it from this chat or asks for it again; it doesn't need to be uploaded twice if it's in the same chat).
 - No CV? Fine: ask the questions below from scratch.
 

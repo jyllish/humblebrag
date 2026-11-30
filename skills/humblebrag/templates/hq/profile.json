@@ -2,49 +2,49 @@
  "basics": {
   "title": "Basics",
   "order": 1,
-  "body": "| Field | Your answer |\n| --- | --- |\n| Name, as it should appear on applications | [todo] |\n| Preferred name | [todo] |\n| Pronouns (optional) | [todo] |\n| Email | [todo] |\n| Phone | [todo] |\n| Where you live (suburb or town) | [todo] |\n| Location to show on your CV (e.g. nearest city) | [todo] |\n| LinkedIn URL | [todo] |\n| Portfolio or website (optional) | [todo] |",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Name on applications | [todo] |\n| Preferred name | [todo] |\n| Pronouns (optional) | [todo] |\n| Email | [todo] |\n| Phone | [todo] |\n| Where you live | [todo] |\n| Location to show on your CV | [todo] |\n| LinkedIn URL | [todo] |\n| Portfolio or website (optional) | [todo] |",
   "status": "todo"
  },
  "market": {
   "title": "Market",
   "order": 3,
-  "body": "| Field | Your answer |\n| --- | --- |\n| Your field or profession | [todo] |\n| Country or countries you're applying in | [todo] |\n| Job sites you use | [todo] |\n| Other routes (recruiters, referrals) | [todo] |\n| Spelling (e.g. Australian, British, American English) | [todo] |\n| How to describe your work rights | [todo] |\n| Local conventions (CV length, photo, cover letters) | [todo] |",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Your field | [todo] |\n| Country or countries | [todo] |\n| Job sites you use | [todo] |\n| Other routes (recruiters, referrals) | [todo] |\n| Spelling | [todo] |\n| Work rights wording | [todo] |\n| Local conventions (CV length, photo, cover letters) | [todo] |",
   "status": "todo"
  },
  "targets": {
   "title": "What you're looking for",
   "order": 4,
-  "body": "| Field | Your answer |\n| --- | --- |\n| Role titles you're after | [todo] |\n| Level (e.g. senior, lead, head of) | [todo] |\n| Industries you'd love | [todo] |\n| Industries you won't work in | [todo] |\n| Company size or stage | [todo] |\n| Remote, hybrid or on-site | [todo] |\n| Most office days a week | [todo] |\n| Commute limit | [todo] |\n| Contract, permanent, or either | [todo] |\n| Salary or day rate (optional) | [todo] |\n| Dealbreakers | [todo] |",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Role titles | [todo] |\n| Level | [todo] |\n| Industries you'd love | [todo] |\n| Industries you won't work in | [todo] |\n| Company size or stage | [todo] |\n| Remote, hybrid or on-site | [todo] |\n| Most office days a week | [todo] |\n| Commute limit | [todo] |\n| Contract, permanent or either | [todo] |\n| Salary or day rate (optional) | [todo] |\n| Dealbreakers | [todo] |",
   "status": "todo"
  },
  "mail": {
   "title": "Mail",
   "order": 5,
-  "body": "| Field | Your answer |\n| --- | --- |\n| How SCOUT hears about updates: Gmail, another inbox, or you tell it | [todo] |\n| Email provider, if not Gmail | [todo] |",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Gmail, another inbox, or tell SCOUT yourself | [todo] |\n| Email provider, if not Gmail | [todo] |",
   "status": "todo"
  },
  "look": {
   "title": "Branding",
   "order": 2,
-  "body": "Up to six colours, in order. Your HQ, CV and documents all use them. Describe them however you like: names (\"teal\", \"coral\"), a mood, or hex codes. HUMBLEBRAG works out the hex codes and checks them with you.\n\n| Field | Your answer |\n| --- | --- |\n| Colours (names or hex codes) | #e0464b, #ea6a12, #c99a00, #2f9e63, #1a86e6, #8a4cc4 (the starting rainbow: keep it or change it) [todo] |\n| Colours you'd never want | [todo] |\n\nBARD asks about fonts and CV style later, before it builds your CV.",
+  "body": "Used by your HQ, CV and documents. Names, a mood or hex codes all work.\n\n| Field | Your answer |\n| --- | --- |\n| Colours (names or hex codes) | #e0464b, #ea6a12, #c99a00, #2f9e63, #1a86e6, #8a4cc4 (starting rainbow) [todo] |\n| Font | (starting font) [todo] |\n| Colours or styles you'd never want | [todo] |",
   "status": "todo"
  },
  "voice": {
   "title": "Voice",
   "order": 6,
-  "body": "LORE fills this in as you tell your stories: phrases you use, your tone, words you'd never say.\n\n| Field | Your answer |\n| --- | --- |\n| Words or phrases you'd never put on a CV (optional) | [todo] |",
+  "body": "LORE fills this in as you tell your stories.\n\n| Field | Your answer |\n| --- | --- |\n| Words you'd never put on a CV (optional) | [todo] |",
   "status": "todo"
  },
  "claims": {
   "title": "What not to claim, and what to keep private",
   "order": 7,
-  "body": "Corrections you've made, and anything past employers limit you from sharing. Tell LORE about confidential work anyway: it'll help you talk about the skills without the details.\n\n| Field | Your answer |\n| --- | --- |\n| Anything that isn't true of you that people often assume | [todo] |\n| Confidential work, by employer (unreleased projects, NDAs, clients, internal tools, results) | [todo] |",
+  "body": "Share confidential work with LORE anyway: it'll help you talk about the skills, not the details.\n\n| Field | Your answer |\n| --- | --- |\n| Things people often assume about you that aren't true | [todo] |\n| Confidential work, by employer (unreleased, NDA, clients, internal tools, results) | [todo] |",
   "status": "todo"
  },
  "answers": {
   "title": "Standard answers",
   "order": 8,
-  "body": "| Field | Your answer |\n| --- | --- |\n| Work rights | [todo] |\n| Notice period or availability | [todo] |\n| Open to relocating? | [todo] |\n| Education | [todo] |\n| Certifications or courses (optional) | [todo] |\n| Store answers to demographic questions? (optional: yes, no, or answer each time) | [todo] |",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Work rights | [todo] |\n| Notice period or availability | [todo] |\n| Open to relocating? | [todo] |\n| Education | [todo] |\n| Certifications or courses (optional) | [todo] |\n| Demographic questions: store answers, or answer each time? (optional) | [todo] |",
   "status": "todo"
  }
 }

@@ -1,6 +1,6 @@
 # LORE's prompt bank
 
-Pick prompts by theme. Ask them about a specific role ("…at Acme?"). Rephrase naturally; never read a list at them. One prompt per story.
+Pick prompts by theme, a different kind each time. Ask about a specific role ("…at Acme?"). Rephrase naturally; never read a list at them. One prompt per story. They can always pass: if they do, try a different theme.
 
 ## Themes
 

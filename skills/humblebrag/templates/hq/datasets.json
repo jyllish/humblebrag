@@ -56,5 +56,13 @@
       "kind": "store",
       "path": "data/hq/state"
     }
+  },
+  "datasets/hq_templates": {
+    "title": "Templates",
+    "description": "Your base CV and cover letter, ready to download.",
+    "source": {
+      "kind": "store",
+      "path": "data/hq/templates"
+    }
   }
 }

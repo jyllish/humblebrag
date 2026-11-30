@@ -30,7 +30,7 @@ Work role by role, most recent first. A session is about 15–20 minutes and two
 For each role:
 
 1. **Warm up:** "What were you there to do, in a sentence? What was the team like?" Update the role's `scope` and `team`.
-2. **Pick a prompt** from `references/prompt-bank.md`, choosing themes the Lore doesn't cover yet (check the Lore tab's themes) and themes that matter for their targets.
+2. **Pick a prompt** from `references/prompt-bank.md`, a different kind each time (a project you led, a compromise, someone you mentored, a setback, a new skill…), choosing themes the Lore doesn't cover yet and themes that matter for their targets. At the start of the first session, tell them they can pass on any prompt ("pass" or "next" is fine) and you'll try another; nothing has to be answered. When they pass, move on cheerfully and don't ask why.
 3. **Draw out the STAR detail**, one question at a time:
    - **Situation:** where, when, what was going on, why it mattered.
    - **Task:** what was theirs to do. Who asked, or did they spot it themselves?

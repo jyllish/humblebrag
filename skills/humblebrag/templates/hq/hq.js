@@ -220,16 +220,19 @@ dash.draw('lore', (el) => {
 for (const sel of document.querySelectorAll('.hb-theme')) sel.addEventListener('change', () => { hbState.theme = sel.value; dash.draw('lore'); });
 
 // Templates: base CV and cover letter, saved by BARD in data/hq/templates
+const HB_TPL = [['cv', 'Base CV'], ['letter', 'Cover letter']];
+window.hbPaper = () => '<div class="hb-paper" aria-hidden="true"><i class="hb-pstripe"></i><i class="hb-ph"></i><i style="width:40%"></i><i style="margin-top:6px"></i><i></i><i style="width:80%"></i><i style="margin-top:6px"></i><i></i><i style="width:70%"></i></div>';
 dash.draw('templates', (el) => {
   el.replaceChildren();
   const d = dash.data('hq_templates');
   if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Failed to load.' : '—'; return; }
-  const items = d.data.slice().sort((x, y) => (Number(x.order) || 99) - (Number(y.order) || 99));
-  if (!items.length) { const p = document.createElement('p'); p.className = 'hb-note'; p.innerHTML = hbCrew('Your base CV and cover letter will live here once BARD makes them.'); el.append(p); return; }
-  for (const t of items) {
-    const c = document.createElement('article'); c.className = 'hb-file';
+  const extra = d.data.filter((t) => !HB_TPL.some(([id]) => id === t.id)).sort((x, y) => (Number(x.order) || 99) - (Number(y.order) || 99));
+  for (const t of [...HB_TPL.map(([id, title]) => d.data.find((x) => x.id === id) || {id, title, blank: true}), ...extra]) {
+    const c = document.createElement('article'); c.className = 'hb-file' + (t.blank ? ' hb-blank' : '');
+    c.innerHTML = hbPaper();
     const b = document.createElement('b'); b.textContent = t.title || t.id;
-    const n = document.createElement('span'); n.className = 'hb-note'; n.innerHTML = hbCrew(hbEsc([t.note, t.updated ? 'Updated ' + hbAt(t.updated) : '', t.by ? 'by ' + t.by : ''].filter(Boolean).join(' · ')));
+    const n = document.createElement('span'); n.className = 'hb-note';
+    n.innerHTML = t.blank ? hbCrew('Not made yet.<br>BARD makes it after your story sessions.') : hbCrew(hbEsc([t.note, t.updated ? 'Updated ' + hbAt(t.updated) : '', t.by ? 'by ' + t.by : ''].filter(Boolean).join(' · ')));
     const row = document.createElement('div'); row.className = 'hb-row';
     for (const f of [t.pdf, t.docx].filter((f) => f && typeof f.url === 'string' && /^\/_blob\//.test(f.url))) {
       const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'hb-btn';
@@ -238,7 +241,8 @@ dash.draw('templates', (el) => {
       row.append(btn);
     }
     if (hbSafeUrl(t.doc_url)) { const a = document.createElement('a'); a.className = 'hb-btn'; a.href = t.doc_url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open editable doc'; row.append(a); }
-    c.append(b, n, row); el.append(c);
+    c.append(b, n); if (row.childNodes.length) c.append(row);
+    el.append(c);
   }
 });
 document.getElementById('template-files').addEventListener('click', async (e) => {
@@ -254,7 +258,7 @@ document.getElementById('template-files').addEventListener('click', async (e) =>
 
 // Sections (Profile and Huddle): simple markdown, [todo] items become tick-to-dismiss pips, aligned in one column
 const HB_PATHS = {brief: 'data/brief/sections/', profile: 'data/profile/sections/'};
-window.hbTodoBtn = (line) => `<button type="button" class="hb-pip" data-done="${line}" title="Happy with this? Tick to mark it done">To do<span class="hb-tick">${hbSvg('tick')}</span></button>`;
+window.hbTodoBtn = (line, done, noClear) => `<select class="hb-st${done ? ' hb-st-done' : ''}" data-st="${line}" aria-label="Status"><option value="todo"${done ? '' : ' selected'}>To do</option><option value="done"${done ? ' selected' : ''}>Done</option>${noClear ? '' : '<option value="clear">Clear</option>'}</select>`;
 window.hbInline = (s, line) => hbCrew(hbEsc(s))
   .replace(/\s*\[todo\]/gi, line === undefined ? ' <span class="hb-pip">To do</span>' : ' ' + hbTodoBtn(line))
   .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
@@ -273,8 +277,8 @@ window.hbMd = (src) => {
       const body = rows.filter((r, k) => !(k === 1 && /^\s*\|?\s*:?-{2,}/.test(r[1])));
       const [head, ...rest] = body;
       const status = rest.some(([, r]) => /\[todo\]/i.test(r)) || /your answer/i.test(head[1]);
-      const stCell = (n, r) => status ? `<td class="hb-stcol">${/\[todo\]/i.test(r) ? hbTodoBtn(n) : '<span class="hb-pip hb-pip-done">Done</span>'}</td>` : '';
-      out.push('<div class="hb-wrap"><table class="hb-table"><thead><tr>' + cells(head[1]).map((c) => `<th>${hbInline(c)}</th>`).join('') + (status ? '<th class="hb-stcol"></th>' : '') + '</tr></thead><tbody>' +
+      const stCell = (n, r) => status ? `<td class="hb-stcol">${hbTodoBtn(n, !/\[todo\]/i.test(r))}</td><td class="hb-spcol"></td>` : '';
+      out.push('<div class="hb-wrap"><table class="hb-table"><thead><tr>' + cells(head[1]).map((c) => `<th>${hbInline(c)}</th>`).join('') + (status ? '<th class="hb-stcol"></th><th class="hb-spcol"></th>' : '') + '</tr></thead><tbody>' +
         rest.map(([n, r]) => '<tr>' + cells(r).map((c) => `<td>${hbInline(c.replace(/\s*\[todo\]/gi, '') || (status ? '—' : ''))}</td>`).join('') + stCell(n, r) + '</tr>').join('') + '</tbody></table></div>');
       continue;
     }
@@ -287,15 +291,16 @@ window.hbMd = (src) => {
     }
     const para = [], start = i;
     while (i < lines.length && lines[i].trim() && !/^\s*(\||[-*] |\d+\. )/.test(lines[i])) { para.push(lines[i].trim()); i++; }
-    out.push(`<p>${hbInline(para.join(' '), para.length === 1 ? start : undefined)}</p>`);
+    const text = para.join(' ');
+    out.push(`<p>${text.split(/(?<=[.!?])\s+(?=[A-Z"'(])/).map((x) => hbInline(x, para.length === 1 ? start : undefined)).join('<br>')}</p>`);
   }
   return out.join('');
 };
 window.hbSections = (id) => { const b = dash.data(id); return b.status === 'ok' ? b.data.slice().sort((x, y) => (Number(x.order) || 99) - (Number(y.order) || 99)) : []; };
-window.hbSaveSection = async (source, id, body) => {
+window.hbSaveSection = async (source, id, body, status) => {
   const db = await claude.use('db');
   if (!db) throw new Error('no db');
-  await db.doc(HB_PATHS[source] + id).update(Object.assign({body, updated: new Date().toISOString(), by: 'You'}, source === 'profile' ? {status: /\[todo\]/i.test(body) ? 'todo' : 'done'} : {}));
+  await db.doc(HB_PATHS[source] + id).update(Object.assign({body, updated: new Date().toISOString(), by: 'You'}, source === 'profile' ? {status: status || (/\[todo\]/i.test(body) ? 'todo' : 'done')} : {}));
 };
 window.hbEdit = (source, id) => {
   const s = hbSections(source).find((x) => x.id === id);
@@ -314,10 +319,10 @@ function hbDrawSections(source, empty) {
     const secs = hbSections(source);
     if (!secs.length) { el.innerHTML = hbCrew(hbEsc(empty)); return; }
     el.innerHTML = secs.map((s) => {
-      const st = source === 'profile' ? (s.status === 'done' ? '<span class="hb-pip hb-pip-done">Done</span>' : s.status === 'todo' ? hbTodoBtn('all') : '') : '';
+      const st = source === 'profile' && s.status ? hbTodoBtn('all', s.status === 'done', true) : '';
       return `<section class="hb-sec" id="${source}-${hbEsc(s.id)}" data-sec="${hbEsc(s.id)}">
         <div class="hb-shead"><h3>${hbEsc(s.title || s.id)}</h3><span class="hb-stcell">${st}</span><button type="button" class="hb-btn" data-edit="${hbEsc(s.id)}">Edit</button></div>
-        ${source === 'profile' && s.id === 'look' ? hbSwatches() : ''}<div class="hb-md">${hbMd(s.body)}</div>
+        ${source === 'profile' && s.id === 'look' ? hbBrandTiles() : ''}<div class="hb-md">${hbMd(s.body)}</div>
         ${s.updated ? `<p class="hb-note">${hbCrew(hbEsc(`Updated ${hbAt(s.updated)}${s.by ? ' by ' + s.by : ''}`))}</p>` : ''}
       </section>`;
     }).join('');
@@ -327,19 +332,28 @@ dash.draw('brief', hbDrawSections('brief', 'Empty. Ask HUMBLEBRAG to set it up.'
 dash.draw('profile', hbDrawSections('profile', 'Empty. Ask HUMBLEBRAG to set it up.'));
 for (const box of document.querySelectorAll('#profile-sections, #brief-sections')) {
   const source = box.id.startsWith('profile') ? 'profile' : 'brief';
-  box.addEventListener('click', async (e) => {
-    const edit = e.target.closest('[data-edit]');
-    if (edit) { hbEdit(source, edit.dataset.edit); return; }
-    const done = e.target.closest('[data-done]');
-    if (!done) return;
-    const id = done.closest('[data-sec]').dataset.sec;
+  box.addEventListener('click', (e) => { const edit = e.target.closest('[data-edit]'); if (edit) hbEdit(source, edit.dataset.edit); });
+  box.addEventListener('change', async (e) => {
+    const col = e.target.closest('input[data-col]');
+    if (col) { col.disabled = true; try { await hbSaveTheme(col.dataset.col, col.value); } catch (err) { col.disabled = false; } return; }
+    const sel = e.target.closest('select[data-st]');
+    if (!sel) return;
+    const id = sel.closest('[data-sec]').dataset.sec;
     const s = hbSections(source).find((x) => x.id === id);
     if (!s) return;
     const lines = String(s.body || '').split('\n');
-    const k = done.dataset.done;
-    const body = k === 'all' ? lines.map((l) => l.replace(/\s*\[todo\]/gi, '')).join('\n') : lines.map((l, n) => String(n) === k ? l.replace(/\s*\[todo\]/gi, '') : l).join('\n');
-    done.disabled = true;
-    try { await hbSaveSection(source, id, body); } catch (err) { done.disabled = false; }
+    const k = sel.dataset.st, v = sel.value;
+    const strip = (l) => l.replace(/\s*\[todo\]/gi, '');
+    const setRow = (l) => {
+      if (v === 'done') return strip(l);
+      const isRow = /^\s*\|/.test(l);
+      if (v === 'clear') return isRow ? l.replace(/^(\s*\|[^|]*\|).*$/, '$1 [todo] |') : strip(l) + ' [todo]';
+      if (/\[todo\]/i.test(l)) return l;
+      return isRow ? l.replace(/\s*\|\s*$/, ' [todo] |') : l + ' [todo]';
+    };
+    const body = k === 'all' ? (v === 'done' ? lines.map(strip).join('\n') : s.body || '') : lines.map((l, n) => String(n) === k ? setRow(l) : l).join('\n');
+    sel.disabled = true;
+    try { await hbSaveSection(source, id, body, k === 'all' ? v : undefined); } catch (err) { sel.disabled = false; }
   });
 }
 function hbDrawSel(source) {
@@ -430,21 +444,47 @@ window.hbLookRow = (re) => {
   const row = look ? String(look.body || '').split('\n').find((l) => re.test(l)) : undefined;
   return row === undefined ? '' : row.replace(/^\s*\|[^|]*\|/, '').replace(/\|\s*$/, '').replace(/\(.*?\)|\[todo\]/gi, '').trim();
 };
+const HB_DEF = {colours: ['#e0464b', '#ea6a12', '#c99a00', '#2f9e63', '#1a86e6', '#8a4cc4'], bg_light: '#f7f7fb', bg_dark: '#131219'};
+window.hbTheme = () => hbStateDoc('theme') || {};
 window.hbThemeColours = () => {
-  const fromLook = hbLookRow(/^\s*\|\s*colou?rs \(/i).split(/[,;]+/).map(hbToHex).filter(Boolean);
-  if (fromLook.length) return fromLook.slice(0, 6);
-  const theme = hbStateDoc('theme');
-  return theme && Array.isArray(theme.colours) ? theme.colours.filter((c) => /^#[0-9a-fA-F]{6}$/.test(c)) : [];
+  const t = hbTheme();
+  const cs = Array.isArray(t.colours) ? t.colours.map(hbToHex).filter(Boolean) : [];
+  return cs.length ? cs.slice(0, 6) : hbLookRow(/^\s*\|\s*colou?rs \(/i).split(/[,;]+/).map(hbToHex).filter(Boolean).slice(0, 6);
 };
+window.hbBg = (k) => hbToHex(hbTheme()['bg_' + k]) || hbToHex(hbLookRow(k === 'light' ? /^\s*\|\s*light background/i : /^\s*\|\s*dark background/i).split(/[,;]/)[0]);
 window.hbThemeFont = () => {
-  const raw = hbLookRow(/^\s*\|\s*fonts?\b/i) || ((hbStateDoc('theme') || {}).font || '');
+  const raw = hbLookRow(/^\s*\|\s*fonts?\b/i) || hbTheme().font || '';
   const name = String(raw).split(/[,;]/)[0].replace(/[^A-Za-z0-9 \-]/g, '').trim();
   return name && !/^(any|default|none|no preference)$/i.test(name) ? name : '';
 };
-window.hbSwatches = () => {
+window.hbSaveTheme = async (key, value) => {
+  const db = await claude.use('db');
+  if (!db) throw new Error('no db');
+  const t = hbTheme();
+  const cs = (Array.isArray(t.colours) && t.colours.length ? t.colours : HB_DEF.colours).slice(0, 6);
+  const patch = /^c\d$/.test(key) ? {colours: cs.map((c, i) => i === Number(key.slice(1)) ? value : c)} : {['bg_' + key]: value};
+  await db.doc('data/hq/state/theme').update(patch);
+};
+window.hbBrandTiles = () => {
   const chosen = hbThemeColours();
-  const cs = chosen.length ? chosen : ['#e0464b', '#ea6a12', '#c99a00', '#2f9e63', '#1a86e6', '#8a4cc4'];
-  return '<div class="hb-swatches">' + cs.map((c) => `<span class="hb-swatch"><span style="background:${hbEsc(c)}"></span>${hbEsc(c)}</span>`).join('') + '</div>';
+  const cs = chosen.length ? chosen : HB_DEF.colours;
+  const tile = (key, c, label) => `<label class="hb-swatch"><span style="background:${hbEsc(c)}"></span>${hbEsc(label || c)}<input type="color" value="${hbEsc(c)}" data-col="${key}" aria-label="Change ${hbEsc(label || 'colour')}"></label>`;
+  const bl = hbBg('light') || HB_DEF.bg_light, bd = hbBg('dark') || HB_DEF.bg_dark;
+  return `<div class="hb-brand"><div class="hb-brand-g"><b>Brand colours</b><div class="hb-swatches">${cs.map((c, i) => tile('c' + i, c)).join('')}</div></div>`
+    + `<div class="hb-brand-g"><b>Background colours</b><div class="hb-swatches">${tile('light', bl, 'Light ' + bl)}${tile('dark', bd, 'Dark ' + bd)}</div></div></div>`
+    + '<p class="hb-note" style="margin:0 0 var(--cds-gap-sm)">Click a colour to change it.<br>The light background is also your CV paper.</p>';
+};
+window.hbSwatches = () => hbBrandTiles();
+let hbFontsDone = '';
+window.hbLoadFonts = () => {
+  const files = Array.isArray(hbTheme().font_files) ? hbTheme().font_files : [];
+  const name = hbThemeFont().replace(/"/g, '');
+  const key = name + JSON.stringify(files);
+  if (!name || !files.length || key === hbFontsDone) return;
+  hbFontsDone = key;
+  let st = document.getElementById('hb-fontface');
+  if (!st) { st = document.createElement('style'); st.id = 'hb-fontface'; document.head.append(st); }
+  st.textContent = files.filter((f) => f && /^\/_blob\/[A-Za-z0-9_-]+$/.test(f.url)).map((f) => `@font-face { font-family: "${name}"; src: url("${f.url}"); font-weight: ${Number(f.weight) || 400}; font-style: ${f.style === 'italic' ? 'italic' : 'normal'}; font-display: swap; }`).join('\n');
 };
 const HB_STEPS = ['install', 'cv', 'profile', 'timeline', 'stories', 'documents'];
 const HB_TRACK = [['install', 'Install', 'You'], ['cv', 'Share your CV', 'HUMBLEBRAG'], ['profile', 'Branding and profile', 'HUMBLEBRAG'], ['timeline', 'Your timeline', 'LORE'], ['stories', 'Story sessions', 'LORE'], ['documents', 'Base CV and letter', 'BARD']];
@@ -474,10 +514,11 @@ dash.onData(() => {
     for (let i = 0; i < 6; i++) root.style.setProperty(`--hb-c${i + 1}`, cs[i % cs.length]);
     root.style.setProperty('--hb-stripe', `linear-gradient(90deg, ${(cs.length > 1 ? cs : [cs[0], cs[0]]).join(', ')})`);
   }
-  for (const [k, re] of [['light', /^\s*\|\s*light background/i], ['dark', /^\s*\|\s*dark background/i]]) {
-    const c = hbToHex(hbLookRow(re).split(/[,;]/)[0]);
+  for (const k of ['light', 'dark']) {
+    const c = hbBg(k);
     if (root) { if (c) root.style.setProperty(`--hb-bg-${k}`, c); else root.style.removeProperty(`--hb-bg-${k}`); }
   }
+  hbLoadFonts();
   hbApplyMode();
   const font = hbThemeFont();
   if (root) {

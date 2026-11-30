@@ -12,7 +12,9 @@ window.hbRoles = () => { const r = dash.data('lore_roles'); return r.status === 
 window.hbStoriesAll = () => { const s = dash.data('lore_stories'); return s.status === 'ok' ? s.data : []; };
 // Every tag on a story as [facet, name]. Company comes from the role when the story doesn't name one.
 window.hbStoryTags = (s, roles) => {
-  const t = s.tags && typeof s.tags === 'object' && !Array.isArray(s.tags) ? s.tags : {};
+  let t = s.tags;
+  if (typeof t === 'string') { try { t = JSON.parse(t); } catch (e) { t = {}; } }
+  if (!t || typeof t !== 'object' || Array.isArray(t)) t = {};
   const r = roles.find((x) => x.id === s.role);
   const out = [], seen = new Set();
   for (const [f] of HB_FACETS) {

@@ -38,7 +38,8 @@ window.hbStoryMatch = (s, roles) => {
 };
 
 dash.draw('stories-sub', (el) => {
-  el.hidden = !!hbState.story;
+  el.replaceChildren();
+  if (hbState.story) return;
   const all = hbStoriesAll(), roles = hbRoles();
   const strong = all.filter((s) => Number(s.strength) >= 3).length;
   const covered = new Set(all.flatMap((s) => hbArr(s.themes))).size;
@@ -49,8 +50,7 @@ dash.draw('stories-sub', (el) => {
 dash.draw('stories-filter', (el) => {
   el.replaceChildren();
   const all = hbStoriesAll(), roles = hbRoles();
-  if (!all.length || hbState.story) { el.hidden = true; return; }
-  el.hidden = false;
+  if (!all.length || hbState.story) return;
   const count = new Map();
   for (const s of all) for (const [f, n] of hbStoryTags(s, roles)) count.set(f + ':' + n, (count.get(f + ':' + n) || 0) + 1);
   const shown = all.filter((s) => hbStoryMatch(s, roles)).length;

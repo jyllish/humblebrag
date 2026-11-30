@@ -51,7 +51,7 @@ Tell them their HQ is ready, and that it's private to them unless they share it.
 
 Fill in these Profile sections from what they tell you, in their words. Write each section as soon as you have it, so nothing is lost if they stop.
 
-1. **Market** (never assume one): which country or countries are they applying in? Which job sites do they actually use? Which spelling do they want (British, American, Australian English, or another language)? How should their work rights be described? Anything local you should know (CV vs résumé, page length, photos)?
+1. **Field and market** (never assume either). Ask first what they do: their field or profession, in their words ("I'm a nurse", "product designer", "I run warehouses"). It shapes every later question: which job sites to suggest, local conventions, the titles to aim for. Then: which country or countries are they applying in? Which job sites do they actually use? Which spelling do they want (British, American, Australian English, or another language)? How should their work rights be described? Anything local you should know (CV vs résumé, page length, photos)?
 2. **Targets:** what roles and titles are they after, at what level? Industries they'd love, and any they won't work in. Remote, hybrid or on-site, and their limits (days in the office, commute). Contract or permanent. Salary is optional: ask once, gently, and say it helps CHAMP spot mismatches.
    - Champion them here: if they name a title below what their experience suggests, say so warmly and suggest adding the bigger one too.
 3. **Basics:** name as it should appear on a CV, preferred name, contact details, city or region, links.

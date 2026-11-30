@@ -28,7 +28,7 @@ Every document you write gets `updated` (UTC ISO time) and `by` (your helper's n
 Each is `{title, order, body, updated, by}`, with `body` in simple markdown (see the Brief rules below). Section ids:
 
 - `basics`: name as it should appear, preferred name, pronouns if they want them shown, email, phone, city or region, links (LinkedIn, portfolio, GitHub).
-- `market`: country or countries they're applying in, job sites they use, language and spelling (for example British, American or Australian English), date format, currency, how to describe their work rights, and any local application conventions they mention (photo or no photo, CV or résumé, page length).
+- `market`: their field or profession, country or countries they're applying in, job sites they use, language and spelling (for example British, American or Australian English), date format, currency, how to describe their work rights, and any local application conventions they mention (photo or no photo, CV or résumé, page length).
 - `targets`: role titles, seniority, industries they want and won't work in, company size or stage, work type (remote, hybrid, on-site, with their limits), locations and commute limits, contract or permanent, salary expectations (optional), dealbreakers.
 - `mail`: how SCOUT hears about updates: `gmail` (connected), `other` (what, and how), or `manual` (they tell SCOUT).
 - `look`: their colours for documents (up to six hex colours, in order), font preference, and anything they love or hate in CV design.

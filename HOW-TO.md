@@ -18,7 +18,7 @@ Everything personal (your profile, your stories, your jobs) lives in one private
 
 ## What you need
 
-- A paid Claude plan is recommended (the work is long-running and uses a lot of messages).
+- A paid Claude plan is recommended (the work is long-running and uses a decent number of messages).
 - **Code execution and file creation** turned on (Settings → Capabilities). Skills and artifacts both need it.
 - The **Claude desktop app** if you want SCOUT to search job sites in a browser or fill in application forms. Everything else works on the web too.
 - Optional: the **Gmail connector**, so SCOUT can spot confirmations, interview invites and rejections. You can use another inbox, or just tell SCOUT what's happened.

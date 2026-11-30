@@ -124,13 +124,10 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 .hb-hjob { font-weight: var(--cds-font-weight-medium); }
 .hb-hsay { margin-top: auto; padding-top: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .hb-hsay q { color: var(--color-fg); }
-.hb-hub { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--cds-gap-xs) var(--cds-gap-sm); padding: var(--cds-pad-md); border-radius: var(--cds-radius); border: 2px dashed color-mix(in srgb, var(--hb-accent) 55%, var(--color-border-line)); text-align: center; }
-.hb-arrows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: var(--cds-gap-sm); height: 20px; }
-.hb-arrows span { justify-self: center; width: 2px; background: linear-gradient(var(--color-border-line), var(--hb-accent)); position: relative; }
-.hb-arrows span::after { content: ""; position: absolute; bottom: -2px; left: -4px; border: 5px solid transparent; border-top-color: var(--hb-accent); border-bottom: 0; }
+.hb-crewnote { margin-top: var(--cds-gap-sm); }
 .hb-phase-h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--cds-gap-sm); margin: 0 0 var(--cds-gap-md); }
 .hb-phase-h b { font-weight: var(--cds-font-weight-medium); }
-.hb-phase-h .hb-ic { color: var(--hb-accent); }
+.hb-phase-h .hb-ic { color: var(--color-fg-muted); }
 .hb-phase + .hb-phase { margin-top: var(--cds-gap-lg); }
 .hb-track { list-style: none; margin: 0; padding: 0; display: flex; counter-reset: step; }
 .hb-step { flex: 1 1 0; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 4px; text-align: center; counter-increment: step; }
@@ -144,15 +141,13 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 .hb-step.hb-done::after { background: var(--color-ok); }
 .hb-step.hb-current::before { background: var(--hb-accent); border-color: var(--hb-accent); color: var(--color-bg); box-shadow: 0 0 0 4px color-mix(in srgb, var(--hb-accent) 22%, transparent); }
 .hb-here { align-self: center; font-size: 11px; font-weight: var(--cds-font-weight-medium); color: var(--hb-accent); }
-.hb-cruise { padding: var(--cds-pad-md); border-radius: var(--cds-radius); border: 1px dashed color-mix(in srgb, var(--hb-accent) 45%, var(--color-border-line)); background: color-mix(in srgb, var(--hb-accent) 5%, transparent); }
+.hb-cruise { padding: var(--cds-pad-md); border-radius: var(--cds-radius); border: 1px dashed var(--color-border-line); }
 .hb-loop { position: relative; list-style: none; margin: 0; padding: 0 0 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--cds-gap-sm) 26px; }
 .hb-loop li { flex: 1 1 110px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--cds-pad-sm) var(--cds-pad-md); border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-bg); text-align: center; position: relative; }
-.hb-loop li::before { content: ""; position: absolute; inset: auto 20% -1px; height: 3px; border-radius: 3px; background: var(--hb-h, var(--hb-accent)); }
 .hb-loop li:not(:last-child)::after { content: "\2192"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); color: var(--color-fg-muted); }
 .hb-loop li b { font-weight: var(--cds-font-weight-medium); }
 .hb-loop li small { color: var(--color-fg-muted); }
-.hb-loop .hb-ic { color: var(--hb-h, var(--color-fg-muted)); }
-.hb-loop::after { content: "\21BB  next role"; position: absolute; left: 8%; right: 8%; bottom: 4px; height: 22px; border: 2px dashed color-mix(in srgb, var(--hb-accent) 55%, var(--color-border-line)); border-top: 0; border-radius: 0 0 18px 18px; font-size: 11px; color: var(--color-fg-muted); display: grid; place-items: end center; padding-bottom: 2px; }
+.hb-loop::after { content: "\21BB  next role"; position: absolute; left: 8%; right: 8%; bottom: 4px; height: 22px; border: 2px dashed var(--color-border-line); border-top: 0; border-radius: 0 0 18px 18px; font-size: 11px; color: var(--color-fg-muted); display: grid; place-items: end center; padding-bottom: 2px; }
 .hb-uses { list-style: none; margin: 0 0 var(--cds-gap-sm); padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .hb-uses .hb-crewname { color: var(--color-fg); }
 .hb-story-rich { grid-column: 1 / -1; }
@@ -183,7 +178,7 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
   .hb-loop li { flex: none; }
   .hb-loop li:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%); }
 }
-@media (max-width: 560px) { .hb-arrows { display: none; } .hb-tab .hb-tl { display: none; } }
+@media (max-width: 560px) { .hb-tab .hb-tl { display: none; } }
 [data-dash-source-state=refreshing] { opacity: .5; }
 </style>
 
@@ -230,8 +225,7 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
         <article class="hb-helper" style="--hb-h: var(--hb-c4)"><span class="hb-hicon" data-draw="icon" data-icon="SCOUT"></span><span class="hb-hname">SCOUT</span><span class="hb-hjob">Your tracker</span><span>Finds roles and keeps your jobs list current.</span><span class="hb-hsay"><q>SCOUT, find me some roles.</q></span></article>
         <article class="hb-helper" style="--hb-h: var(--hb-c5)"><span class="hb-hicon" data-draw="icon" data-icon="CHAMP"></span><span class="hb-hname">CHAMP</span><span class="hb-hjob">Your coach</span><span>Ranks fit, coaches your pitch, preps interviews.</span><span class="hb-hsay"><q>CHAMP, which should I go for first?</q></span></article>
       </div>
-      <div class="hb-arrows" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="hb-hub"><b>This HQ</b><span class="hb-note">Every chat reads it first and writes back what it learns.<br>You never have to repeat yourself.</span></div>
+      <p class="hb-note hb-crewnote">They keep shared notes in the Huddle, so every chat picks up where the last one left off.<br>You never have to repeat yourself.</p>
     </section>
     <section id="journey" aria-labelledby="journey-h">
       <h2 class="hb-h2" id="journey-h">Your journey</h2>
@@ -242,11 +236,11 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
       <div class="hb-phase hb-cruise">
         <p class="hb-phase-h"><span class="hb-ic" data-draw="icon" data-icon="repeat"></span><b>2. Then cruise</b><span class="hb-note">Round again for every role you like, for as long as you're looking.</span></p>
         <ol class="hb-loop">
-          <li style="--hb-h: var(--hb-c4)"><span class="hb-ic" data-draw="icon" data-icon="SCOUT"></span><b>Find jobs</b><small data-draw="crewtext" data-crew="SCOUT"></small></li>
-          <li style="--hb-h: var(--hb-c5)"><span class="hb-ic" data-draw="icon" data-icon="CHAMP"></span><b>Rank fit</b><small data-draw="crewtext" data-crew="CHAMP"></small></li>
-          <li style="--hb-h: var(--hb-c3)"><span class="hb-ic" data-draw="icon" data-icon="BARD"></span><b>Tailor applications</b><small data-draw="crewtext" data-crew="BARD"></small></li>
-          <li><span class="hb-ic" data-draw="icon" data-icon="you"></span><b>Send applications</b><small data-draw="crewtext" data-crew="You"></small></li>
-          <li style="--hb-h: var(--hb-c5)"><span class="hb-ic" data-draw="icon" data-icon="CHAMP"></span><b>Prep interviews</b><small data-draw="crewtext" data-crew="CHAMP + LORE"></small></li>
+          <li><b>Find jobs</b><small data-draw="crewtext" data-crew="SCOUT"></small></li>
+          <li><b>Rank fit</b><small data-draw="crewtext" data-crew="CHAMP"></small></li>
+          <li><b>Tailor applications</b><small data-draw="crewtext" data-crew="BARD"></small></li>
+          <li><b>Send applications</b><small data-draw="crewtext" data-crew="You"></small></li>
+          <li><b>Prep interviews</b><small data-draw="crewtext" data-crew="CHAMP + LORE"></small></li>
         </ol>
       </div>
     </section>

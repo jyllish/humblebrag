@@ -52,7 +52,10 @@ def css(theme):
     t = {**DEFAULT_THEME, **(theme or {})}
     accent = (t.get("colours") or DEFAULT_THEME["colours"])[0]
     hfont = t.get("heading_font") or t["font"]
-    return f"""
+    faces = "".join(
+        f'@font-face {{{{ font-family: "{t.get("font_name") or ""}"; src: url("{pathlib.Path(f["path"]).resolve().as_uri()}"); font-weight: {int(f.get("weight", 400))}; }}}}\n'
+        for f in t.get("font_files", []) if f.get("path") and t.get("font_name"))
+    return faces.replace("{{", "{").replace("}}", "}") + f"""
 @page {{ size: A4; margin: 14mm; }}
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 :root {{ --ink: {t['ink']}; --muted: {t['muted']}; --line: {t['line']}; --accent: {accent}; --stripe: {gradient(t.get('colours', []))}; }}

@@ -19,6 +19,9 @@
    "#1a86e6",
    "#8a4cc4"
   ],
-  "font": ""
+  "bg_light": "#f7f7fb",
+  "bg_dark": "#131219",
+  "font": "",
+  "font_files": []
  }
 }

@@ -26,7 +26,7 @@
  "look": {
   "title": "Branding",
   "order": 2,
-  "body": "Used by your HQ, CV and documents. Names, a mood or hex codes all work.\n\n| Field | Your answer |\n| --- | --- |\n| Colours (names or hex codes) | #e0464b, #ea6a12, #c99a00, #2f9e63, #1a86e6, #8a4cc4 (starting rainbow) [todo] |\n| Font | (starting font) [todo] |\n| Light background (also your CV paper) | #f7f7fb (starting off-white) [todo] |\n| Dark background | #131219 (starting near-black) [todo] |\n| Colours or styles you'd never want | [todo] |",
+  "body": "Used by your HQ, CV and documents.\n\n| Field | Your answer |\n| --- | --- |\n| Font | (starting font) [todo] |\n| Styles you'd never want | [todo] |",
   "status": "todo"
  },
  "voice": {

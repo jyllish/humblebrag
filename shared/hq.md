@@ -26,7 +26,7 @@ Every document you write gets `updated` (UTC ISO time) and `by` (your helper's n
 
 ### Profile sections
 
-Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (not done or not confirmed yet: the page shows a To do pip) or `done` (confirmed with them). Inside a body, put `[todo]` after any single item still to confirm; the page shows it as a pip, so don't write "(to confirm)" in words. Sections are with `body` in simple markdown (see the Huddle rules below). Section ids:
+Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (not done or not confirmed yet: the page shows a To do pip) or `done` (confirmed with them). Sections start as tables of fields with `[todo]` answers, so people can fill the Profile in themselves; keep the table and replace each `[todo]` with the answer (the page sets `status` from whether any `[todo]` remains when they save). Inside a body, put `[todo]` after any single item still to confirm; the page shows it as a pip, so don't write "(to confirm)" in words. Sections are with `body` in simple markdown (see the Huddle rules below). Section ids:
 
 - `basics`: name as it should appear, LinkedIn URL (ask for it if the CV doesn't include it), preferred name, pronouns if they want them shown, email, phone, city or region, links (LinkedIn, portfolio, GitHub).
 - `market`: their field or profession, country or countries they're applying in, job sites they use, language and spelling (for example British, American or Australian English), date format, currency, how to describe their work rights, and any local application conventions they mention (photo or no photo, CV or résumé, page length).

@@ -37,7 +37,7 @@ Open a new chat and say:
 
 > Start HUMBLEBRAG
 
-HUMBLEBRAG will create your HQ, then ask for your current CV (or your LinkedIn profile saved as a PDF: on your profile, **More → Save to PDF**), so it can fill in most of your profile for you. Then it walks you through the rest: where you live and want to work, what kinds of roles, how you'd like to hear about updates, and the colours you'd like on your CV. It takes about 15 minutes, and you can skip anything and come back to it.
+HUMBLEBRAG will create your HQ, then ask for your current CV (or your LinkedIn profile saved as a PDF: on your profile, **More → Save to PDF**), so it can fill in most of your profile for you. Then it walks you through the rest: where you live and want to work, what kinds of roles, how you'd like to hear about updates, and the colours you'd like on your CV. It takes about 15 minutes, and you can skip anything and come back to it. If you'd rather save time, you can fill in the **Profile** tab of your HQ yourself (each section has fields marked To do), and HUMBLEBRAG will just check your answers.
 
 ## The journey
 

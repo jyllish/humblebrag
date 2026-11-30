@@ -241,7 +241,8 @@
 
   <section class="hb-card" id="profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
     <h2 class="hb-h">Your profile</h2>
-    <p class="hb-sub hb-note">Who you are, what you're looking for and how you sound. Every helper reads this. Edit any section yourself.</p>
+    <p class="hb-sub hb-note">Who you are, what you're looking for and how you sound. Every helper reads this.</p>
+    <p class="hb-next" style="margin:var(--cds-gap-sm) 0 var(--cds-gap-md)"><b>Rather fill it in yourself?</b><span>Press Edit on any section, replace each <span class="hb-pip">To do</span> with your answer (type [todo] in the text), and save. HUMBLEBRAG will just check your answers instead of asking again.</span></p>
     <form class="hb-form" data-for="profile" hidden>
       <label>Editing <select class="dash-select hb-fsel" data-draw="profile-sel" data-source="profile" aria-label="Section to edit"></select></label>
       <label>Text <textarea class="hb-input hb-ftext" aria-label="Section text"></textarea></label>
@@ -613,7 +614,7 @@ for (const f of document.querySelectorAll('.hb-form')) {
     let ok = true;
     try {
       const db = await claude.use('db');
-      await db.doc(HB_PATHS[source] + sel.value).update({body: ta.value, updated: new Date().toISOString(), by: 'You'});
+      await db.doc(HB_PATHS[source] + sel.value).update(Object.assign({body: ta.value, updated: new Date().toISOString(), by: 'You'}, source === 'profile' ? {status: /\[todo\]/i.test(ta.value) ? 'todo' : 'done'} : {}));
     } catch (err) { ok = false; }
     for (const p of f.querySelectorAll('.hb-fsaved')) p.hidden = !ok;
     for (const p of f.querySelectorAll('.hb-funsaved')) p.hidden = ok;

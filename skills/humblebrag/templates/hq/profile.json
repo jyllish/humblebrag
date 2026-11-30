@@ -2,49 +2,49 @@
  "basics": {
   "title": "Basics",
   "order": 1,
-  "body": "Name, preferred name, pronouns (if you want them shown), email, phone, city or region, links.",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Name, as it should appear on applications | [todo] |\n| Preferred name | [todo] |\n| Pronouns (optional) | [todo] |\n| Email | [todo] |\n| Phone | [todo] |\n| Where you live (suburb or town) | [todo] |\n| Location to show on your CV (e.g. nearest city) | [todo] |\n| LinkedIn URL | [todo] |\n| Portfolio or website (optional) | [todo] |",
   "status": "todo"
  },
  "market": {
   "title": "Market",
   "order": 3,
-  "body": "Where you're applying, the job sites you use, language and spelling, date format, currency, how to describe your work rights, and local conventions.",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Your field or profession | [todo] |\n| Country or countries you're applying in | [todo] |\n| Job sites you use | [todo] |\n| Other routes (recruiters, referrals) | [todo] |\n| Spelling (e.g. Australian, British, American English) | [todo] |\n| How to describe your work rights | [todo] |\n| Local conventions (CV length, photo, cover letters) | [todo] |",
   "status": "todo"
  },
  "targets": {
   "title": "What you're looking for",
   "order": 4,
-  "body": "Role titles, seniority, industries (yes and no), company size or stage, work type and limits, locations and commute, contract or permanent, salary (optional), dealbreakers.",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Role titles you're after | [todo] |\n| Level (e.g. senior, lead, head of) | [todo] |\n| Industries you'd love | [todo] |\n| Industries you won't work in | [todo] |\n| Company size or stage | [todo] |\n| Remote, hybrid or on-site | [todo] |\n| Most office days a week | [todo] |\n| Commute limit | [todo] |\n| Contract, permanent, or either | [todo] |\n| Salary or day rate (optional) | [todo] |\n| Dealbreakers | [todo] |",
   "status": "todo"
  },
  "mail": {
   "title": "Mail",
   "order": 5,
-  "body": "How SCOUT hears about updates: Gmail (connected), another inbox, or you tell it.",
+  "body": "| Field | Your answer |\n| --- | --- |\n| How SCOUT hears about updates: Gmail, another inbox, or you tell it | [todo] |\n| Email provider, if not Gmail | [todo] |",
   "status": "todo"
  },
  "look": {
   "title": "Branding",
   "order": 2,
-  "body": "Your colours (up to six, in order). Your HQ, CV and documents all use them. BARD asks about fonts and CV style later, before it builds your CV.",
+  "body": "Your colours, up to six hex codes in order, for example #1a86e6, #8a4cc4. Your HQ, CV and documents all use them.\n\n| Field | Your answer |\n| --- | --- |\n| Colours (hex codes) | [todo] |\n| Colours you'd never want | [todo] |\n\nBARD asks about fonts and CV style later, before it builds your CV.",
   "status": "todo"
  },
  "voice": {
   "title": "Voice",
   "order": 6,
-  "body": "LORE's notes on how you sound. It fills this in as you tell your stories.",
+  "body": "LORE fills this in as you tell your stories: phrases you use, your tone, words you'd never say.\n\n| Field | Your answer |\n| --- | --- |\n| Words or phrases you'd never put on a CV (optional) | [todo] |",
   "status": "todo"
  },
  "claims": {
   "title": "What not to claim, and what to keep private",
   "order": 7,
-  "body": "Corrections you've made (things that aren't quite right about you), and confidentiality limits by employer: unreleased projects, NDA work, client names, internal tools, results.",
+  "body": "Corrections you've made, and anything past employers limit you from sharing. Tell LORE about confidential work anyway: it'll help you talk about the skills without the details.\n\n| Field | Your answer |\n| --- | --- |\n| Anything that isn't true of you that people often assume | [todo] |\n| Confidential work, by employer (unreleased projects, NDAs, clients, internal tools, results) | [todo] |",
   "status": "todo"
  },
  "answers": {
   "title": "Standard answers",
   "order": 8,
-  "body": "Work rights, notice period or availability, relocation, education. Optional answers to demographic questions only if you choose to store them.",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Work rights | [todo] |\n| Notice period or availability | [todo] |\n| Open to relocating? | [todo] |\n| Education | [todo] |\n| Certifications or courses (optional) | [todo] |\n| Store answers to demographic questions? (optional: yes, no, or answer each time) | [todo] |",
   "status": "todo"
  }
 }

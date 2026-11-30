@@ -1,0 +1,42 @@
+{
+ "how": {
+  "title": "How the Brief works",
+  "order": 1,
+  "body": "This is the shared picture of your job search. Every HUMBLEBRAG chat reads it before it starts and updates it as soon as something lasting changes, so the next chat already knows.\n\n- **Jobs tab:** every job found and applied for.\n- **Lore tab:** your stories.\n- **Profile tab:** who you are, what you want, how you sound.\n- **This Brief:** where things stand right now.\n\nYou can edit any section yourself."
+ },
+ "now": {
+  "title": "Where things stand",
+  "order": 2,
+  "body": "Just getting started."
+ },
+ "journey": {
+  "title": "Your journey",
+  "order": 3,
+  "body": "**Getting set up**\n\n- [x] Install HUMBLEBRAG\n- [ ] Profile: market, targets, mail, colours\n- [ ] Hand over your CV (LORE builds your timeline)\n- [ ] Story sessions with LORE (aim for 3+ stories per recent role)\n- [ ] Base CV and cover letter with BARD\n\n**Then on repeat**\n\n- SCOUT finds roles\n- CHAMP ranks them\n- BARD tailors\n- You apply\n- Interviews: CHAMP preps, LORE saves new stories\n\n**Next step:** set up your Profile with HUMBLEBRAG."
+ },
+ "decisions": {
+  "title": "Standing decisions",
+  "order": 4,
+  "body": "| Topic | Decision |\n| --- | --- |\n| Yours to do | Passwords, accounts, codes, consent boxes, the final Submit, and sending messages. |"
+ },
+ "roles": {
+  "title": "Active roles",
+  "order": 5,
+  "body": "Roles past \"applied\" (a callback, a screening call, an interview), one row each.\n\n| Role | Where it's at | People | Next step |\n| --- | --- | --- | --- |"
+ },
+ "docs": {
+  "title": "Documents and links",
+  "order": 6,
+  "body": "| What | Where |\n| --- | --- |"
+ },
+ "chats": {
+  "title": "The chats",
+  "order": 7,
+  "body": "| Chat | What it does |\n| --- | --- |"
+ },
+ "log": {
+  "title": "Change log",
+  "order": 8,
+  "body": "Newest first.\n\n| Date | Who | Change |\n| --- | --- | --- |"
+ }
+}

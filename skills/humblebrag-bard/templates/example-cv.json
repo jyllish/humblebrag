@@ -1,0 +1,33 @@
+{
+  "lang": "en",
+  "name": "Sam Rivera",
+  "headline": "Senior Operations Manager · Logistics and service delivery",
+  "location": "Springfield",
+  "contact": [
+    {"label": "sam@example.com", "href": "mailto:sam@example.com"},
+    {"label": "+1 555 0100"},
+    {"label": "linkedin.com/in/example", "href": "https://www.linkedin.com/in/example"}
+  ],
+  "summary": "I turn messy operations into calm, reliable ones. I've led teams of up to 40 across warehousing and customer service, and I'm happiest untangling a process with the people who run it every day.",
+  "highlights": [
+    {"title": "Fix the flow", "text": "I find where work gets stuck and get it moving again."},
+    {"title": "Bring people with me", "text": "Change sticks when the team helps shape it."},
+    {"title": "Measure what matters", "text": "Simple numbers, checked weekly, acted on."}
+  ],
+  "experience": [
+    {"title": "Operations Manager", "employer": "Northwind Freight", "dates": "Mar 2021 – now", "earlier": "from 2023; earlier Shift Lead",
+     "lines": ["Led a team of 40 across two warehouses through a new routing system, with no missed deliveries at cut-over.",
+               "**Billing fix:** cut invoice errors from about 200 a month to 12 by redesigning the hand-off between dispatch and accounts.",
+               "Mentored three shift leads; two have since been promoted."]},
+    {"title": "Customer Service Team Lead", "employer": "Contoso Retail", "dates": "Jan 2018 – Feb 2021",
+     "lines": ["Halved average response time (from 2 days to under 1) by introducing a triage rota.",
+               "Trained 15 new starters a year with an onboarding guide I wrote."]}
+  ],
+  "skills": [
+    {"label": "Operations", "items": "Process improvement, logistics, scheduling, vendor management, KPIs"},
+    {"label": "People", "items": "Team leadership, coaching, hiring, change management"},
+    {"label": "Tools", "items": "SAP, Excel, Power BI, Zendesk"}
+  ],
+  "education": [{"what": "Diploma of Business", "detail": "Springfield Institute", "dates": "2016 – 2017"}],
+  "extras": [{"label": "Work rights", "text": "Citizen; no sponsorship needed"}, {"label": "Languages", "text": "English, Spanish"}]
+}

@@ -1,0 +1,42 @@
+{
+ "basics": {
+  "title": "Basics",
+  "order": 1,
+  "body": "Name, preferred name, pronouns (if you want them shown), email, phone, city or region, links."
+ },
+ "market": {
+  "title": "Market",
+  "order": 2,
+  "body": "Where you're applying, the job sites you use, language and spelling, date format, currency, how to describe your work rights, and local conventions."
+ },
+ "targets": {
+  "title": "What you're looking for",
+  "order": 3,
+  "body": "Role titles, seniority, industries (yes and no), company size or stage, work type and limits, locations and commute, contract or permanent, salary (optional), dealbreakers."
+ },
+ "mail": {
+  "title": "Mail",
+  "order": 4,
+  "body": "How SCOUT hears about updates: Gmail (connected), another inbox, or you tell it."
+ },
+ "look": {
+  "title": "Look",
+  "order": 5,
+  "body": "Your colours for documents (up to six, in order), font preference, and anything you love or hate in CV design."
+ },
+ "voice": {
+  "title": "Voice",
+  "order": 6,
+  "body": "LORE's notes on how you sound. It fills this in as you tell your stories."
+ },
+ "claims": {
+  "title": "What not to claim",
+  "order": 7,
+  "body": "Anything never to claim, and confidentiality limits by employer."
+ },
+ "answers": {
+  "title": "Standard answers",
+  "order": 8,
+  "body": "Work rights, notice period or availability, relocation, education. Optional answers to demographic questions only if you choose to store them."
+ }
+}

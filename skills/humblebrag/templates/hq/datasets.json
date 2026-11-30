@@ -1,0 +1,30 @@
+{
+  "dash/meta": {"title": "HUMBLEBRAG HQ"},
+  "datasets/apps": {
+    "title": "Jobs",
+    "description": "Every job found and applied for, kept by SCOUT from job sites, the inbox and what you tell it.",
+    "source": {"kind": "file", "url": "<UPLOADED_CSV_URL>", "name": "jobs.csv", "format": "csv"},
+    "fixed": true,
+    "updated": {"at": "<NOW>", "by": "HUMBLEBRAG"}
+  },
+  "datasets/brief": {
+    "title": "The Brief",
+    "description": "Where the job search stands, shared by every HUMBLEBRAG chat.",
+    "source": {"kind": "store", "path": "data/brief/sections"}
+  },
+  "datasets/profile": {
+    "title": "Profile",
+    "description": "Who you are, what you're looking for and how you sound.",
+    "source": {"kind": "store", "path": "data/profile/sections"}
+  },
+  "datasets/lore_roles": {
+    "title": "Lore: roles",
+    "description": "Your work history, one entry per role.",
+    "source": {"kind": "store", "path": "data/lore/roles"}
+  },
+  "datasets/lore_stories": {
+    "title": "Lore: stories",
+    "description": "The stories behind your career, gathered with LORE.",
+    "source": {"kind": "store", "path": "data/lore/stories"}
+  }
+}

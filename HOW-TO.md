@@ -1,0 +1,98 @@
+# HUMBLEBRAG: how to set it up and use it
+
+*Helps Unassuming, Modest Builders Lay out Experience, Brilliantly Reaching And Getting hired.*
+
+HUMBLEBRAG is a set of five Claude skills that help you run a job search: tell your career stories well, find roles that fit, write strong applications in your own voice, and walk into interviews prepared. It's built to be your champion. Most people undersell themselves; HUMBLEBRAG helps you say true things about your work, confidently.
+
+## The helpers
+
+| Helper | What it does |
+| --- | --- |
+| **HUMBLEBRAG** | The front door. Sets things up, knows where you're at, suggests the next step. |
+| **LORE** (Library Of Real Experience) | Interviews you about your past roles and keeps your stories in your Lore library. |
+| **BARD** (Builds Applications from Real Deeds) | Writes your CVs, cover letters and application answers from your stories, in your voice. |
+| **SCOUT** (Searches, Collects Openings, Updates Tracker) | Finds roles, keeps your jobs tracker, helps fill in applications. |
+| **CHAMP** (Coaching, Hype, Advice, Matching, Prep) | Ranks how well roles fit, coaches your pitch, preps you for interviews. |
+
+Everything personal (your profile, your stories, your jobs) lives in one private page in your own Claude account, called your **HUMBLEBRAG HQ**. The skills themselves contain nothing about you.
+
+## What you need
+
+- A paid Claude plan is recommended (the work is long-running and uses a lot of messages).
+- **Code execution and file creation** turned on (Settings → Capabilities). Skills and artifacts both need it.
+- The **Claude desktop app** if you want SCOUT to search job sites in a browser or fill in application forms. Everything else works on the web too.
+- Optional: the **Gmail connector**, so SCOUT can spot confirmations, interview invites and rejections. You can use another inbox, or just tell SCOUT what's happened.
+
+## Install
+
+1. Get the five skill ZIPs: either download them from the project's releases, or build them yourself with `python3 tools/package.py` (they appear in `dist/`).
+2. In Claude, go to **Customize → Skills**, click **+**, then **Create skill → Upload a skill**, and upload each ZIP: `humblebrag.zip`, `humblebrag-lore.zip`, `humblebrag-bard.zip`, `humblebrag-scout.zip`, `humblebrag-champ.zip`.
+3. Make sure all five are switched on.
+
+(Menus move around; if these names don't match, search Claude's help centre for "upload a skill".)
+
+## Start
+
+Open a new chat and say:
+
+> Start HUMBLEBRAG
+
+HUMBLEBRAG will create your HQ and walk you through your profile: where you're looking for work, what kinds of roles, how you'd like to hear about updates, and the colours you'd like on your CV. It takes about 15 minutes, and you can skip anything and come back to it.
+
+Then it'll ask for your current CV (or your LinkedIn profile saved as a PDF: on your profile, **More → Save to PDF**).
+
+## The journey
+
+### Once: getting set up
+
+1. **Install** (above).
+2. **Set up with HUMBLEBRAG:** your HQ and profile.
+3. **Hand over your CV:** LORE builds your timeline and spots anything it'd like to ask about.
+4. **Story sessions with LORE:** about 15–20 minutes each, one role at a time, most recent first. LORE asks about projects you led, problems you solved, people you helped, things you learned, and draws out the detail (what you did, and what changed because of it). Aim for three or more stories for each of your last two or three roles. You can always add more.
+5. **Base documents with BARD:** a CV and cover letter you're happy with, in your colours and your voice.
+
+### Then, on repeat
+
+1. **SCOUT finds roles** on the job sites you use, gives each a quick fit score, and adds them to your tracker.
+2. **CHAMP ranks them**, and tells you where you're strong and how to handle any gaps. Expect to be encouraged toward roles you might not have gone for.
+3. **BARD tailors** your CV, letter and answers for each role.
+4. **You apply.** SCOUT can fill in the form in the browser, but signing in, consent boxes and the final Submit are always yours.
+5. **Interviews:** CHAMP makes a prep doc for the role, rehearses with you, and debriefs afterwards. LORE saves any new stories.
+
+You can ask SCOUT to search on a schedule ("search for new roles every weekday morning").
+
+## Things to say
+
+- "Start HUMBLEBRAG" or "What should I do next?"
+- "LORE, let's do a story session about my time at <employer>."
+- "BARD, make my base CV and cover letter."
+- "SCOUT, find me some roles." / "SCOUT, I applied to <role> at <company> today." / "SCOUT, <company> invited me to an interview."
+- "CHAMP, which of these should I go for first?" / "CHAMP, help me prep for my interview with <company>."
+- "I'm feeling flat about this." (CHAMP is good at this too.)
+
+## Your HQ
+
+Ask HUMBLEBRAG for the link, or find "HUMBLEBRAG HQ" in your artifacts. Tabs:
+
+- **Jobs:** every role found and applied for. Search here before you apply, so you never apply twice.
+- **Recent** and **To do:** what's changed, and what's waiting on you.
+- **Lore:** your stories, by role, with the themes you've covered.
+- **Profile:** what HUMBLEBRAG knows about you. Edit anything.
+- **Brief:** where things stand. Every HUMBLEBRAG chat reads this first, so you can start a new chat any time without repeating yourself.
+
+## Using several chats
+
+You can do everything in one chat, but long job searches go better with a few: one for story sessions, one for finding and applying, and one for each role that gets to interview. They all share the HQ, so nothing gets lost. When a role gets a callback, SCOUT gives you a message to paste into a new chat for it.
+
+## Privacy
+
+- Your HQ is private to you unless you share it.
+- Salary, demographic questions and anything sensitive are optional. HUMBLEBRAG asks once, and stores only what you choose.
+- HUMBLEBRAG never stores passwords, ID numbers or bank details, never submits an application, and never sends a message for you without your yes.
+
+## Tips
+
+- **Be specific with LORE.** Numbers, names of tools, how big the team was, what it was like before and after. Rough estimates are fine.
+- **Say "I".** You can credit the team and still be clear about your part.
+- **Edit BARD's drafts.** It learns your voice from what you change.
+- **Apply for stretch roles.** Job ads are wish lists.

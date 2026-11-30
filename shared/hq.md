@@ -126,7 +126,7 @@ To change it: read the `apps` dataset and the CSV it points to, merge your chang
 `data/hq/state/<id>`:
 
 - `progress`: `{steps: {install, cv, profile, timeline, stories, documents}, next}`. Each step is `done`, `current` or `todo`; exactly one is `current` while setup is under way. `next` is one friendly sentence naming the next step and who does it. The Start here tab draws the journey from this. Update it whenever a step starts or finishes.
-- `theme`: `{colours: ["#hex", …up to six], bg_light, bg_dark, font, font_files: [{url, weight, style}]}`. The source of truth for their colours, backgrounds and font; the HQ and BARD both read it. Turn colour names or a mood into hex yourself. `font_files` are optional font files uploaded to the HQ as assets (`/_blob/...`), for fonts most computers don't have: only for fonts whose licence allows it (most Google Fonts are open-licensed). Write it as soon as they choose.
+- `theme`: `{colours: ["#hex", …up to six], bg_light, bg_dark, font, font_files: [{url, weight, style}]}`. The source of truth for their colours, backgrounds and font. In the HQ, colours one to five belong to HUMBLEBRAG, LORE, BARD, SCOUT and CHAMP, and the sixth is the accent for buttons, links and highlights, so order them with that in mind; the HQ and BARD both read it. Turn colour names or a mood into hex yourself. `font_files` are optional font files uploaded to the HQ as assets (`/_blob/...`), for fonts most computers don't have: only for fonts whose licence allows it (most Google Fonts are open-licensed). Write it as soon as they choose.
 - `view`: `{tab, at}`. See below.
 
 ## Show your work

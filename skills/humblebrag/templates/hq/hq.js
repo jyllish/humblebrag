@@ -25,8 +25,8 @@ window.hbSvg = (k) => HB_P[k] ? `<svg viewBox="0 0 24 24" fill="none" stroke="cu
 window.hbEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 // Every mention of a crew member gets its icon. Input must already be escaped.
 window.hbCrew = (html) => String(html).replace(/\b(HUMBLEBRAG|LORE|BARD|SCOUT|CHAMP)\b(?! HQ)/g, (m) => `<span class="hb-crewname" style="--hb-h: var(--hb-c${HB_CREW[m]})"><span class="hb-ic">${hbSvg(m)}</span>${m}</span>`);
-for (const el of document.querySelectorAll('[data-icon]')) el.innerHTML = hbSvg(el.dataset.icon);
-for (const el of document.querySelectorAll('.hb-loop small')) el.innerHTML = hbCrew(hbEsc(el.textContent));
+dash.draw('icon', (el) => { el.innerHTML = hbSvg(el.dataset.icon); });
+dash.draw('crewtext', (el) => { el.innerHTML = hbCrew(hbEsc(el.textContent)); });
 window.hbState = {q: '', status: '', sort: 'date', theme: ''};
 
 dash.calc('summary', {
@@ -412,21 +412,15 @@ hbTabs.forEach((t, i) => {
 });
 const HB_MODES = ['auto', 'light', 'dark'];
 let hbMode = 'auto';
-window.hbApplyMode = () => {
-  const root = document.getElementById('hq');
-  const custom = root.style.getPropertyValue('--hb-bg-light') || root.style.getPropertyValue('--hb-bg-dark');
-  const m = hbMode !== 'auto' ? hbMode : (custom ? (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : '');
-  if (m) root.dataset.mode = m; else delete root.dataset.mode;
-};
+try { const m = localStorage.getItem('hb-mode'); if (HB_MODES.includes(m)) hbMode = m; } catch (e) {}
 window.hbSetMode = (m) => {
-  hbMode = m; hbApplyMode();
-  const btn = document.getElementById('mode');
-  btn.querySelector('.hb-ic').innerHTML = hbSvg(m);
-  btn.querySelector('.hb-mode-l').textContent = m[0].toUpperCase() + m.slice(1);
+  hbMode = m;
   try { localStorage.setItem('hb-mode', m); } catch (e) {}
+  dash.draw('theme'); dash.draw('modeicon'); dash.draw('modelabel');
 };
+dash.draw('modeicon', (el) => { el.innerHTML = hbSvg(hbMode); });
+dash.draw('modelabel', (el) => { el.textContent = hbMode[0].toUpperCase() + hbMode.slice(1); });
 document.getElementById('mode').addEventListener('click', () => hbSetMode(HB_MODES[(HB_MODES.indexOf(hbMode) + 1) % 3]));
-try { const m = localStorage.getItem('hb-mode'); if (HB_MODES.includes(m)) hbSetMode(m); } catch (e) {}
 
 // HQ state: palette and font (from the Profile's Branding section), progress, and which tab to show
 const hbCanvas = document.createElement('canvas').getContext('2d');
@@ -507,24 +501,28 @@ dash.draw('track', (el) => {
   }
 });
 let hbViewAt = null, hbLanded = false;
-dash.onData(() => {
-  const root = document.getElementById('hq');
+const HB_MODE_CSS = {
+  light: (bg) => `--color-bg: ${bg}; --color-panel: color-mix(in srgb, ${bg} 45%, #ffffff); --color-fg: #1c1a28; --color-fg-muted: #5e5b70; --color-border-line: #e3e2ec; --color-ok: #2f9e63; --color-bad: #e0464b; --color-warn: #b88a00; color-scheme: light;`,
+  dark: (bg) => `--color-bg: ${bg}; --color-panel: color-mix(in srgb, ${bg} 92%, #ffffff); --color-fg: #ecebf4; --color-fg-muted: #a4a1b8; --color-border-line: #2d2b3b; --color-ok: #4cc483; --color-bad: #ff6b6f; --color-warn: #f0c03a; color-scheme: dark;`,
+};
+// The theme is drawn as a small stylesheet, so nothing outside a drawing is written.
+dash.draw('theme', (el) => {
   const cs = hbThemeColours();
-  if (root && cs.length) {
-    for (let i = 0; i < 6; i++) root.style.setProperty(`--hb-c${i + 1}`, cs[i % cs.length]);
-    root.style.setProperty('--hb-stripe', `linear-gradient(90deg, ${(cs.length > 1 ? cs : [cs[0], cs[0]]).join(', ')})`);
+  const v = [];
+  if (cs.length) {
+    for (let i = 0; i < 6; i++) v.push(`--hb-c${i + 1}: ${cs[i % cs.length]};`);
+    v.push(`--hb-stripe: linear-gradient(90deg, ${(cs.length > 1 ? cs : [cs[0], cs[0]]).join(', ')});`);
   }
-  for (const k of ['light', 'dark']) {
-    const c = hbBg(k);
-    if (root) { if (c) root.style.setProperty(`--hb-bg-${k}`, c); else root.style.removeProperty(`--hb-bg-${k}`); }
-  }
-  hbLoadFonts();
-  hbApplyMode();
+  const bl = hbBg('light'), bd = hbBg('dark');
+  if (bl) v.push(`--hb-bg-light: ${bl};`);
   const font = hbThemeFont();
-  if (root) {
-    if (font) { root.style.setProperty('--hb-font', `"${font}", var(--font-anthropic-sans), system-ui, sans-serif`); root.style.setProperty('--hb-display', `"${font}", var(--font-anthropic-serif), serif`); }
-    else { root.style.removeProperty('--hb-font'); root.style.removeProperty('--hb-display'); }
-  }
+  if (font) v.push(`--hb-font: "${font}", var(--font-anthropic-sans), system-ui, sans-serif; --hb-display: "${font}", var(--font-anthropic-serif), serif;`);
+  const m = hbMode !== 'auto' ? hbMode : ((bl || bd) ? (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : '');
+  const mode = m ? `#hq { ${HB_MODE_CSS[m](m === 'light' ? (bl || HB_DEF.bg_light) : (bd || HB_DEF.bg_dark))} background: var(--color-bg); padding: var(--cds-pad-lg); border-radius: var(--cds-radius); }` : '';
+  el.textContent = `#hq { ${v.join(' ')} }\n${mode}`;
+});
+dash.onData(() => {
+  hbLoadFonts();
   if (dash.data('hq_state').status !== 'ok') return;
   const view = hbStateDoc('view');
   if (view && view.tab && view.at && view.at !== hbViewAt) {

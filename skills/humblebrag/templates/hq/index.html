@@ -1,9 +1,6 @@
 <meta name="dash-one-writer">
 <style>
 .hb { --hb-c1: #e0464b; --hb-c2: #ea6a12; --hb-c3: #c99a00; --hb-c4: #2f9e63; --hb-c5: #1a86e6; --hb-c6: #8a4cc4; --hb-accent: var(--hb-c1); --hb-stripe: linear-gradient(90deg, var(--hb-c1), var(--hb-c2), var(--hb-c3), var(--hb-c4), var(--hb-c5), var(--hb-c6)); --hb-font: var(--font-anthropic-sans); --hb-display: var(--font-anthropic-serif); font-family: var(--hb-font); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
-.hb[data-mode] { background: var(--color-bg); padding: var(--cds-pad-lg); border-radius: var(--cds-radius); }
-.hb[data-mode=light] { --color-bg: var(--hb-bg-light, #f7f7fb); --color-panel: color-mix(in srgb, var(--color-bg) 45%, #ffffff); --color-fg: #1c1a28; --color-fg-muted: #5e5b70; --color-border-line: #e3e2ec; --color-ok: #2f9e63; --color-bad: #e0464b; --color-warn: #b88a00; color-scheme: light; }
-.hb[data-mode=dark] { --color-bg: var(--hb-bg-dark, #131219); --color-panel: color-mix(in srgb, var(--color-bg) 92%, #ffffff); --color-fg: #ecebf4; --color-fg-muted: #a4a1b8; --color-border-line: #2d2b3b; --color-ok: #4cc483; --color-bad: #ff6b6f; --color-warn: #f0c03a; color-scheme: dark; }
 .hb [hidden] { display: none !important; }
 .hb a { color: inherit; }
 .hb-ic { display: inline-flex; vertical-align: -0.18em; line-height: 0; }
@@ -151,11 +148,12 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 </style>
 
 <div class="hb" id="hq">
+  <style data-draw="theme" data-source="hq_state profile"></style>
   <header id="header">
     <span class="hb-stripe" aria-hidden="true"></span>
     <div class="hb-top">
       <h1 class="hb-title">HUMBLEBRAG HQ</h1>
-      <button type="button" class="hb-btn hb-mode" id="mode" aria-label="Light or dark mode"><span class="hb-ic" data-icon="auto"></span><span class="hb-mode-l">Auto</span></button>
+      <button type="button" class="hb-btn hb-mode" id="mode" aria-label="Light or dark mode"><span class="hb-ic" data-draw="modeicon"></span><span class="hb-mode-l" data-draw="modelabel">Auto</span></button>
     </div>
     <p class="hb-sub">Your jobs, your stories, and everything the crew knows.</p>
   </header>
@@ -171,14 +169,14 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
   </section>
 
   <nav class="hb-tabs" id="tabs" role="tablist" aria-label="Views">
-    <button type="button" class="hb-tab hb-on" id="tab-start" role="tab" data-tab="start" aria-controls="start" aria-selected="true"><span class="hb-ic" data-icon="home"></span><span class="hb-tl">Start here</span></button>
-    <button type="button" class="hb-tab" id="tab-recent" role="tab" data-tab="recent" aria-controls="recent" aria-selected="false"><span class="hb-ic" data-icon="activity"></span><span class="hb-tl">Activity</span></button>
-    <button type="button" class="hb-tab" id="tab-jobs" role="tab" data-tab="jobs" aria-controls="jobs" aria-selected="false"><span class="hb-ic" data-icon="jobs"></span><span class="hb-tl">Jobs</span></button>
-    <button type="button" class="hb-tab" id="tab-todo" role="tab" data-tab="todo" aria-controls="todo" aria-selected="false"><span class="hb-ic" data-icon="todo"></span><span class="hb-tl">To do</span></button>
-    <button type="button" class="hb-tab" id="tab-profile" role="tab" data-tab="profile" aria-controls="profile" aria-selected="false"><span class="hb-ic" data-icon="profile"></span><span class="hb-tl">Profile</span></button>
-    <button type="button" class="hb-tab" id="tab-lore" role="tab" data-tab="lore" aria-controls="lore" aria-selected="false"><span class="hb-ic" data-icon="LORE"></span><span class="hb-tl">Lore</span></button>
-    <button type="button" class="hb-tab" id="tab-templates" role="tab" data-tab="templates" aria-controls="templates" aria-selected="false"><span class="hb-ic" data-icon="file"></span><span class="hb-tl">Templates</span></button>
-    <button type="button" class="hb-tab" id="tab-brief" role="tab" data-tab="brief" aria-controls="brief" aria-selected="false"><span class="hb-ic" data-icon="huddle"></span><span class="hb-tl">Huddle</span></button>
+    <button type="button" class="hb-tab hb-on" id="tab-start" role="tab" data-tab="start" aria-controls="start" aria-selected="true"><span class="hb-ic" data-draw="icon" data-icon="home"></span><span class="hb-tl">Start here</span></button>
+    <button type="button" class="hb-tab" id="tab-recent" role="tab" data-tab="recent" aria-controls="recent" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="activity"></span><span class="hb-tl">Activity</span></button>
+    <button type="button" class="hb-tab" id="tab-jobs" role="tab" data-tab="jobs" aria-controls="jobs" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="jobs"></span><span class="hb-tl">Jobs</span></button>
+    <button type="button" class="hb-tab" id="tab-todo" role="tab" data-tab="todo" aria-controls="todo" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="todo"></span><span class="hb-tl">To do</span></button>
+    <button type="button" class="hb-tab" id="tab-profile" role="tab" data-tab="profile" aria-controls="profile" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="profile"></span><span class="hb-tl">Profile</span></button>
+    <button type="button" class="hb-tab" id="tab-lore" role="tab" data-tab="lore" aria-controls="lore" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="LORE"></span><span class="hb-tl">Lore</span></button>
+    <button type="button" class="hb-tab" id="tab-templates" role="tab" data-tab="templates" aria-controls="templates" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="file"></span><span class="hb-tl">Templates</span></button>
+    <button type="button" class="hb-tab" id="tab-brief" role="tab" data-tab="brief" aria-controls="brief" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="huddle"></span><span class="hb-tl">Huddle</span></button>
   </nav>
 
   <section class="hb-card hb-start" id="start" role="tabpanel" aria-labelledby="tab-start">
@@ -187,11 +185,11 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
     <section id="crew" aria-labelledby="crew-h">
       <h2 class="hb-h2" id="crew-h">Meet your crew</h2>
       <div class="hb-crew">
-        <article class="hb-helper" style="--hb-h: var(--hb-c1)"><span class="hb-hicon" data-icon="HUMBLEBRAG"></span><span class="hb-hname">HUMBLEBRAG</span><span class="hb-hjob">Your guide</span><span>Sets things up and suggests what's next.</span><span class="hb-hsay"><q>What should I do next?</q></span></article>
-        <article class="hb-helper" style="--hb-h: var(--hb-c2)"><span class="hb-hicon" data-icon="LORE"></span><span class="hb-hname">LORE</span><span class="hb-hjob">Your historian</span><span>Turns your work into strong stories.</span><span class="hb-hsay"><q>LORE, let's talk about my last role.</q></span></article>
-        <article class="hb-helper" style="--hb-h: var(--hb-c3)"><span class="hb-hicon" data-icon="BARD"></span><span class="hb-hname">BARD</span><span class="hb-hjob">Your writer</span><span>Writes your CV, letters and answers, in your voice.</span><span class="hb-hsay"><q>BARD, tailor my CV for this role.</q></span></article>
-        <article class="hb-helper" style="--hb-h: var(--hb-c4)"><span class="hb-hicon" data-icon="SCOUT"></span><span class="hb-hname">SCOUT</span><span class="hb-hjob">Your tracker</span><span>Finds roles and keeps your jobs list current.</span><span class="hb-hsay"><q>SCOUT, find me some roles.</q></span></article>
-        <article class="hb-helper" style="--hb-h: var(--hb-c5)"><span class="hb-hicon" data-icon="CHAMP"></span><span class="hb-hname">CHAMP</span><span class="hb-hjob">Your coach</span><span>Ranks fit, coaches your pitch, preps interviews.</span><span class="hb-hsay"><q>CHAMP, which should I go for first?</q></span></article>
+        <article class="hb-helper" style="--hb-h: var(--hb-c1)"><span class="hb-hicon" data-draw="icon" data-icon="HUMBLEBRAG"></span><span class="hb-hname">HUMBLEBRAG</span><span class="hb-hjob">Your guide</span><span>Sets things up and suggests what's next.</span><span class="hb-hsay"><q>What should I do next?</q></span></article>
+        <article class="hb-helper" style="--hb-h: var(--hb-c2)"><span class="hb-hicon" data-draw="icon" data-icon="LORE"></span><span class="hb-hname">LORE</span><span class="hb-hjob">Your historian</span><span>Turns your work into strong stories.</span><span class="hb-hsay"><q>LORE, let's talk about my last role.</q></span></article>
+        <article class="hb-helper" style="--hb-h: var(--hb-c3)"><span class="hb-hicon" data-draw="icon" data-icon="BARD"></span><span class="hb-hname">BARD</span><span class="hb-hjob">Your writer</span><span>Writes your CV, letters and answers, in your voice.</span><span class="hb-hsay"><q>BARD, tailor my CV for this role.</q></span></article>
+        <article class="hb-helper" style="--hb-h: var(--hb-c4)"><span class="hb-hicon" data-draw="icon" data-icon="SCOUT"></span><span class="hb-hname">SCOUT</span><span class="hb-hjob">Your tracker</span><span>Finds roles and keeps your jobs list current.</span><span class="hb-hsay"><q>SCOUT, find me some roles.</q></span></article>
+        <article class="hb-helper" style="--hb-h: var(--hb-c5)"><span class="hb-hicon" data-draw="icon" data-icon="CHAMP"></span><span class="hb-hname">CHAMP</span><span class="hb-hjob">Your coach</span><span>Ranks fit, coaches your pitch, preps interviews.</span><span class="hb-hsay"><q>CHAMP, which should I go for first?</q></span></article>
       </div>
       <div class="hb-arrows" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       <div class="hb-hub"><b>This HQ</b><span class="hb-note">Every chat reads it first and writes back what it learns.<br>You never have to repeat yourself.</span></div>
@@ -201,11 +199,11 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
       <ol class="hb-track" data-draw="track" data-source="hq_state"></ol>
       <p class="hb-note" style="margin:var(--cds-gap-md) 0 var(--cds-gap-sm)">Then, while you're looking:</p>
       <ol class="hb-loop">
-        <li style="--hb-h: var(--hb-c4)"><span class="hb-ic" data-icon="SCOUT"></span><b>Find</b><small>SCOUT</small></li>
-        <li style="--hb-h: var(--hb-c5)"><span class="hb-ic" data-icon="CHAMP"></span><b>Rank</b><small>CHAMP</small></li>
-        <li style="--hb-h: var(--hb-c3)"><span class="hb-ic" data-icon="BARD"></span><b>Tailor</b><small>BARD</small></li>
-        <li><span class="hb-ic" data-icon="you"></span><b>Apply</b><small>You</small></li>
-        <li style="--hb-h: var(--hb-c5)"><span class="hb-ic" data-icon="CHAMP"></span><b>Interview</b><small>CHAMP + LORE</small></li>
+        <li style="--hb-h: var(--hb-c4)"><span class="hb-ic" data-draw="icon" data-icon="SCOUT"></span><b>Find</b><small data-draw="crewtext">SCOUT</small></li>
+        <li style="--hb-h: var(--hb-c5)"><span class="hb-ic" data-draw="icon" data-icon="CHAMP"></span><b>Rank</b><small data-draw="crewtext">CHAMP</small></li>
+        <li style="--hb-h: var(--hb-c3)"><span class="hb-ic" data-draw="icon" data-icon="BARD"></span><b>Tailor</b><small data-draw="crewtext">BARD</small></li>
+        <li><span class="hb-ic" data-draw="icon" data-icon="you"></span><b>Apply</b><small data-draw="crewtext">You</small></li>
+        <li style="--hb-h: var(--hb-c5)"><span class="hb-ic" data-draw="icon" data-icon="CHAMP"></span><b>Interview</b><small data-draw="crewtext">CHAMP + LORE</small></li>
       </ol>
     </section>
   </section>

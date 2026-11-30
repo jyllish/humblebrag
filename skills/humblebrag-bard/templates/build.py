@@ -19,6 +19,7 @@ DEFAULT_THEME = {
     "line": "#e3e2ec",
     "font": "'Inter', 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
     "heading_font": "",
+    "background": "#ffffff",
 }
 HEADINGS = {"summary": "Summary", "experience": "Experience", "skills": "Skills", "education": "Education", "extras": "Other"}
 
@@ -52,9 +53,12 @@ def css(theme):
     accent = (t.get("colours") or DEFAULT_THEME["colours"])[0]
     hfont = t.get("heading_font") or t["font"]
     return f"""
-@page {{ size: A4; margin: 14mm; }}
+@page {{ size: A4; margin: 0; }}
+html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+body {{ padding: 14mm; }}
 :root {{ --ink: {t['ink']}; --muted: {t['muted']}; --line: {t['line']}; --accent: {accent}; --stripe: {gradient(t.get('colours', []))}; }}
 * {{ box-sizing: border-box; }}
+html, body {{ background: {t['background']}; }}
 body {{ margin: 0; font-family: {t['font']}; color: var(--ink); font-size: 10.5pt; line-height: 1.45; }}
 a {{ color: inherit; text-decoration: none; }}
 .doc {{ display: grid; gap: 9px; }}
@@ -202,7 +206,7 @@ def to_pdf(html_path, pdf_path):
         pg.goto(pathlib.Path(html_path).resolve().as_uri())
         pg.wait_for_load_state("networkidle")
         pg.emulate_media(media="print")
-        pg.pdf(path=str(pdf_path), format="A4", print_background=True, prefer_css_page_size=True)
+        pg.pdf(path=str(pdf_path), format="A4", print_background=True, prefer_css_page_size=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
         b.close()
 
 

@@ -21,7 +21,7 @@ If the artifact tools aren't available in this session, say so plainly and sugge
 | `data/hq/templates/<id>` | The Templates tab: base CV and cover letter to download | BARD |
 | `data/hq/state/progress`, `theme`, `view` | Setup progress, their colours, and which tab to show | Every helper (see **Show your work**) |
 | `datasets/apps` → a CSV file | The jobs tracker | SCOUT (and anyone applying) |
-| `files/index.html` | The page itself | HUMBLEBRAG at setup only. Never change it otherwise. |
+| `files/index.html`, `files/hq.js` | The page itself (markup and its script, in two files so each write stays small) | HUMBLEBRAG at setup only. Never change them otherwise. |
 
 Every document you write gets `updated` (UTC ISO time) and `by` (your helper's name, e.g. "LORE").
 
@@ -33,7 +33,7 @@ Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (n
 - `market`: their field or profession, country or countries they're applying in, job sites they use, language and spelling (for example British, American or Australian English), date format, currency, how to describe their work rights, and any local application conventions they mention (photo or no photo, CV or résumé, page length).
 - `targets`: role titles, seniority, industries they want and won't work in, company size or stage, work type (remote, hybrid, on-site, with their limits), locations and commute limits, contract or permanent, salary expectations (optional), dealbreakers.
 - `mail`: how SCOUT hears about updates: `gmail` (connected), `other` (what, and how), or `manual` (they tell SCOUT).
-- `look` (titled **Branding**): their colours (up to six hex colours like `#1a86e6`, in order), used by the HQ and every document. The HQ reads the section's "Colours (names or hex codes)" row (colour names work too) and shows them as swatches; it starts as a rainbow, so editing them here changes the HQ; keep `data/hq/state/theme` in step when you change them; its **Font** row sets the font for the HQ and their documents (a font installed on most computers, or a common one: the HQ falls back if it can't load it).
+- `look` (titled **Branding**): their colours (up to six hex colours like `#1a86e6`, in order), used by the HQ and every document. The HQ reads the section's "Colours (names or hex codes)" row (colour names work too) and shows them as swatches; it starts as a rainbow, so editing them here changes the HQ; keep `data/hq/state/theme` in step when you change them; its **Font** row sets the font for the HQ and their documents, and its **Light background** and **Dark background** rows set the HQ's backgrounds in each mode (the light one is also the paper colour for their CV and letter) (a font installed on most computers, or a common one: the HQ falls back if it can't load it).
 - `voice`: LORE's notes on how they sound: phrases they use, tone, sentence length, words to avoid, how they talk about themselves, confidence notes (see principles).
 - `claims`: corrections they've made about what isn't true of them, and confidentiality limits by employer (unreleased projects, NDA work, client names, internal tools, results), e.g. "No client names from Acme", "Can mention the 40% result in interviews only".
 - `answers`: standard form answers: work rights, notice period or availability, willingness to relocate, education summary, and optional demographic answers only if they chose to store them.

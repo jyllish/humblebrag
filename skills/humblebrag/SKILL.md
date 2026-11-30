@@ -50,7 +50,7 @@ Quietly check what this session can do:
 Create a Dashboard from the Dashboard type, titled "HUMBLEBRAG HQ". Follow the type's own instructions, using the files in `templates/hq/`:
 
 1. Upload `templates/hq/jobs.csv` as an asset and note its URL.
-2. In one batch, write: everything in `templates/hq/datasets.json` (replace `<UPLOADED_CSV_URL>` with the asset URL and `<NOW>` with the current UTC time), `files/index.html` from `templates/hq/index.html` (read it from disk; never retype it), each section in `templates/hq/brief.json` as `data/brief/sections/<id>`, each section in `templates/hq/profile.json` as `data/profile/sections/<id>`, and each entry in `templates/hq/state.json` as `data/hq/state/<id>`. Add `updated` and `by: "HUMBLEBRAG"` to each section.
+2. In one batch, write: everything in `templates/hq/datasets.json` (replace `<UPLOADED_CSV_URL>` with the asset URL and `<NOW>` with the current UTC time), `files/index.html` from `templates/hq/index.html` and `files/hq.js` from `templates/hq/hq.js` (read them from disk; never retype them; if one batch would be too large, write the two page files in their own writes), each section in `templates/hq/brief.json` as `data/brief/sections/<id>`, each section in `templates/hq/profile.json` as `data/profile/sections/<id>`, and each entry in `templates/hq/state.json` as `data/hq/state/<id>`. Add `updated` and `by: "HUMBLEBRAG"` to each section.
 3. Check the page loaded without errors, as the Dashboard type describes, and fix anything that failed before going on.
 
 Tell them their HQ is ready (it opens on Start here), and that it's private to them unless they share it.
@@ -101,4 +101,4 @@ When they tell you something lasting (a new target, a different market, new colo
 
 ## Repairing the HQ
 
-If the HQ page is broken or missing a tab, rewrite only `files/index.html` from `templates/hq/index.html`, and add any missing datasets from `templates/hq/datasets.json` without touching existing data. Never delete their data.
+If the HQ page is broken or missing a tab, rewrite only `files/index.html` and `files/hq.js` from `templates/hq/`, and add any missing datasets from `templates/hq/datasets.json` without touching existing data. Never delete their data.

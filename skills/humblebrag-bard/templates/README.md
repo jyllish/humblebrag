@@ -31,4 +31,4 @@ See `example-letter.json`: `{paras: [...], highlights?: [...], after?: [...], si
 
 ## theme.json
 
-See `example-theme.json`: `{colours: ["#hex", ... up to six, in order], font?, heading_font?, ink?, muted?, line?}`. The first colour is the accent (employer names); all of them make the stripe and card edges. Take them from the Profile's `look` section. Use fonts the machine has, or a common stack; check the PDF to see what actually rendered.
+See `example-theme.json`: `{colours: ["#hex", ... up to six, in order], font?, heading_font?, background?, ink?, muted?, line?}`. `background` is the paper colour (from Branding's Light background); keep `ink` dark enough to read on it. The first colour is the accent (employer names); all of them make the stripe and card edges. Take them from the Profile's `look` section. Use fonts the machine has, or a common stack; check the PDF to see what actually rendered.

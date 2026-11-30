@@ -39,7 +39,7 @@ HUMBLEBRAG ──► LORE ──► BARD ──► SCOUT ──► CHAMP
 python3 tools/package.py
 ```
 
-Then upload each ZIP in `dist/` in Claude (Customize → Skills → + → Create skill → Upload a skill).
+Then upload each ZIP in `dist/` in Claude: Settings → Capabilities → Skills (or, in newer layouts, Customize → Skills → + → Create skill → Upload a skill).
 
 ## Try the document builder
 

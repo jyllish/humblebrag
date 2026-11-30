@@ -673,9 +673,10 @@ window.hbThemeColours = () => {
   return theme && Array.isArray(theme.colours) ? theme.colours.filter((c) => /^#[0-9a-fA-F]{6}$/.test(c)) : [];
 };
 window.hbSwatches = () => {
-  const cs = hbThemeColours();
-  if (!cs.length) return '<p class="hb-note">No colours chosen yet. Ask HUMBLEBRAG to pick some with you.</p>';
-  return '<div class="hb-swatches">' + cs.map((c) => `<span class="hb-swatch"><span style="background:${hbEsc(c)}"></span>${hbEsc(c)}</span>`).join('') + '</div><p class="hb-note">To change them, edit the hex codes below, or ask HUMBLEBRAG.</p>';
+  const chosen = hbThemeColours();
+  const cs = chosen.length ? chosen : ['#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#06b6d4'];
+  const note = chosen.length ? 'Your colours. To change them, edit the hex codes below, or ask HUMBLEBRAG.' : 'These are the starting colours. Pick your own with HUMBLEBRAG, or put up to six hex codes in this section.';
+  return '<div class="hb-swatches">' + cs.map((c) => `<span class="hb-swatch"><span style="background:${hbEsc(c)}"></span>${hbEsc(c)}</span>`).join('') + `</div><p class="hb-note">${note}</p>`;
 };
 const HB_STEPS = ['install', 'cv', 'profile', 'timeline', 'stories', 'documents'];
 window.hbStateDoc = (id) => { const d = dash.data('hq_state'); return d.status === 'ok' ? (d.data.find((x) => x.id === id) || null) : null; };

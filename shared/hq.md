@@ -1,6 +1,6 @@
 # HUMBLEBRAG HQ: where everything lives
 
-Each person has one **HUMBLEBRAG HQ**: a private Dashboard artifact in their own Claude account, titled "HUMBLEBRAG HQ". Every helper reads it before it works and keeps it current. Tabs: **Start here** (the crew and the journey, drawn), **Jobs**, **Activity**, **To do**, **Profile**, **Lore**, **Templates** and the **Huddle**. It has a light/dark toggle, and every crew name on it shows its icon.
+Each person has one **HUMBLEBRAG HQ**: a private Dashboard artifact in their own Claude account, titled "HUMBLEBRAG HQ". Every helper reads it before it works and keeps it current. Tabs: **Start here** (the crew and the journey, drawn), **Jobs**, **Activity**, **To do**, **Profile**, **Stories**, **Templates** and the **Huddle**. It has a light/dark toggle, and every crew name on it shows its icon.
 
 ## Finding it
 
@@ -16,7 +16,7 @@ If the artifact tools aren't available in this session, say so plainly and sugge
 | --- | --- | --- |
 | `data/profile/sections/<id>` | The Profile: who they are, what they want, how they sound | HUMBLEBRAG (setup), LORE (voice), anyone when the person tells you something lasting |
 | `data/lore/roles/<id>` | Their work history, one document per role | LORE |
-| `data/lore/stories/<id>` | The Lore library: one document per story | LORE (and CHAMP after interviews) |
+| `data/lore/stories/<id>` | The story library: one document per story | LORE (and CHAMP after interviews) |
 | `data/brief/sections/<id>` | The Huddle: shared notes that keep every chat in sync, including chats for single jobs | Everyone |
 | `data/hq/templates/<id>` | The Templates tab: base CV and cover letter to download | BARD |
 | `data/hq/state/progress`, `theme`, `view` | Setup progress, their colours, and which tab to show | Every helper (see **Show your work**) |
@@ -127,7 +127,7 @@ To change it: read the `apps` dataset and the CSV it points to, merge your chang
 
 ## Show your work
 
-People like to see things happening. Whenever you write something they'd want to watch appear, point the HQ at it in the same write: set `data/hq/state/view` to `{tab, at: <now, UTC ISO>}`, where `tab` is `start`, `jobs`, `recent` (Activity), `todo`, `profile`, `lore`, `templates` or `brief` (the Huddle). If they have the HQ open, it switches to that tab. For example, LORE sets `lore` when it saves a story; HUMBLEBRAG sets `profile` while filling in the profile; SCOUT sets `jobs` after adding roles. Tell them in a line where to look the first time ("Watch the Profile tab in your HQ").
+People like to see things happening. Whenever you write something they'd want to watch appear, point the HQ at it in the same write: set `data/hq/state/view` to `{tab, at: <now, UTC ISO>}`, where `tab` is `start`, `jobs`, `recent` (Activity), `todo`, `profile`, `lore` (Stories), `templates` or `brief` (the Huddle). If they have the HQ open, it switches to that tab. For example, LORE sets `lore` when it saves a story; HUMBLEBRAG sets `profile` while filling in the profile; SCOUT sets `jobs` after adding roles. Tell them in a line where to look the first time ("Watch the Profile tab in your HQ").
 
 ## The page
 

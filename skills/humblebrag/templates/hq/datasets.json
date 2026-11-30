@@ -34,7 +34,7 @@
     }
   },
   "datasets/lore_roles": {
-    "title": "Lore: roles",
+    "title": "Your roles",
     "description": "Your work history, one entry per role.",
     "source": {
       "kind": "store",
@@ -42,7 +42,7 @@
     }
   },
   "datasets/lore_stories": {
-    "title": "Lore: stories",
+    "title": "Your stories",
     "description": "The stories behind your career, gathered with LORE.",
     "source": {
       "kind": "store",

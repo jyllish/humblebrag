@@ -19,6 +19,7 @@ const HB_P = {
   light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   dark: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   tick: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  stories: '<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/><path d="M7 12h6M7 16h4"/>',
   repeat: '<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>',
   down: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
 };
@@ -27,7 +28,7 @@ window.hbEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;',
 // Every mention of a crew member gets its icon. Input must already be escaped.
 window.hbCrew = (html) => String(html).replace(/\b(HUMBLEBRAG|LORE|BARD|SCOUT|CHAMP)\b(?! HQ)/g, (m) => `<span class="hb-crewname" style="--hb-h: var(--hb-c${HB_CREW[m]})"><span class="hb-ic">${hbSvg(m)}</span>${m}</span>`);
 dash.draw('icon', (el) => { el.innerHTML = hbSvg(el.dataset.icon); });
-dash.draw('crewtext', (el) => { el.innerHTML = hbCrew(hbEsc(el.dataset.crew || '')); });
+dash.draw('crewtext', (el) => { el.innerHTML = hbCrew(hbEsc(el.dataset.crew || '')).replace(/\bYou\b/g, () => `<span class="hb-crewname" style="--hb-h: var(--color-fg)"><span class="hb-ic">${hbSvg('you')}</span>You</span>`); });
 window.hbState = {q: '', status: '', sort: 'date', theme: ''};
 
 dash.calc('summary', {
@@ -37,7 +38,7 @@ dash.calc('summary', {
   fn: (jobs) => [{metric: 'All', value: jobs.length}, ...HB_STATUSES.map((s) => ({metric: s, value: jobs.filter((j) => j.status === s).length}))],
 });
 dash.calc('lore_summary', {
-  title: 'Lore at a glance',
+  title: 'Stories at a glance',
   description: 'Roles, stories, strong stories and themes covered in the lore library.',
   inputs: ['lore_roles', 'lore_stories'],
   fn: (roles, stories) => {
@@ -561,7 +562,7 @@ dash.draw('track', (el) => {
     li.dataset.step = k;
     const t = document.createElement('span'); t.className = 'hb-stext';
     const b = document.createElement('b'); b.textContent = label;
-    const w = document.createElement('span'); w.className = 'hb-who'; w.innerHTML = hbCrew(hbEsc(who));
+    const w = document.createElement('span'); w.className = 'hb-who'; w.innerHTML = hbCrew(hbEsc(who)).replace(/\bYou\b/g, () => `<span class="hb-crewname" style="--hb-h: var(--color-fg)"><span class="hb-ic">${hbSvg('you')}</span>You</span>`);
     t.append(b, w);
     if (st === 'current') { const h = document.createElement('span'); h.className = 'hb-here'; h.textContent = 'You are here'; t.append(h); }
     li.append(t); el.append(li);

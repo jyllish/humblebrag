@@ -4,7 +4,7 @@
 
 Read the whole ad, then work through these. Write the reasoning down; it's what makes the score useful.
 
-1. **Must-haves** (what the ad says is required, or repeats most): for each, is there evidence in the Lore? Strong (a strength-3 story), some (a story or a role that covers it), or none.
+1. **Must-haves** (what the ad says is required, or repeats most): for each, is there evidence in their stories? Strong (a strength-3 story), some (a story or a role that covers it), or none.
 2. **Nice-to-haves:** the same, more lightly.
 3. **Practical fit:** level, work type and office days, location and commute, contract or permanent, pay (if known, against their Profile), sector (against their yes and no lists).
 4. **Energy:** from what they've told you, would they enjoy it? Would it move them toward where they want to go?

@@ -9,7 +9,7 @@ HUMBLEBRAG is a set of five Claude skills that help you run a job search: tell y
 | Helper | What it does |
 | --- | --- |
 | **HUMBLEBRAG** | The front door. Sets things up, knows where you're at, suggests the next step. |
-| **LORE** (Library Of Real Experience) | Interviews you about your past roles and keeps your stories in your Lore library. |
+| **LORE** (Library Of Real Experience) | Interviews you about your past roles and keeps your stories in your story library. |
 | **BARD** (Builds Applications from Real Deeds) | Writes your CVs, cover letters and application answers from your stories, in your voice. |
 | **SCOUT** (Searches, Collects Openings, Updates Tracker) | Finds roles, keeps your jobs tracker, helps fill in applications. |
 | **CHAMP** (Coaching, Hype, Advice, Matching, Prep) | Ranks how well roles fit, coaches your pitch, preps you for interviews. |
@@ -77,7 +77,7 @@ Ask HUMBLEBRAG for the link, or find "HUMBLEBRAG HQ" in your artifacts. Keep it 
 - **Start here:** the crew and your journey, drawn, with "You are here" on your current step.
 - **Jobs:** every role found and applied for. Search here before you apply, so you never apply twice.
 - **Recent** and **To do:** what's changed, and what's waiting on you.
-- **Lore:** your stories, by role, with the themes you've covered.
+- **Stories:** your stories, by role, with the themes you've covered.
 - **Profile:** what HUMBLEBRAG knows about you. Edit anything.
 - **Huddle:** the shared notes that keep every HUMBLEBRAG chat in sync, including chats you start for a single job. Every chat reads it first, so you can start a new one any time without repeating yourself.
 

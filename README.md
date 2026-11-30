@@ -14,10 +14,10 @@ HUMBLEBRAG ──► LORE ──► BARD ──► SCOUT ──► CHAMP
  next step     (STAR)    letters  track,    interview prep
                                   apply
       └──────────── all read and write one HUMBLEBRAG HQ ────────────┘
-           Jobs · Lore · Profile · Huddle (a private Dashboard artifact)
+           Jobs · Stories · Profile · Huddle (a private Dashboard artifact)
 ```
 
-- **Lore is the core.** Every document and answer is built from the person's own stories.
+- **Stories are the core.** Every document and answer is built from the person's own stories.
 - **Champion, accurately.** Helpers push people to own their work and reach for stretch roles, and never invent anything. See [shared/principles.md](shared/principles.md).
 - **Theirs, and portable.** Skills hold nothing personal; everything lives in the person's own HQ. No job market is assumed: setup asks.
 

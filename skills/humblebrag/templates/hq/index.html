@@ -85,14 +85,14 @@
 .hb-pip-done { border-color: var(--color-border-line); background: none; color: var(--color-fg-muted); font-weight: 400; }
 .hb-pip-done::before { background: var(--color-ok); }
 /* Start here */
-.hb-start { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.hb-start:not([hidden]) { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
 .hb-lede { font-size: var(--cds-font-size-heading); line-height: 1.45; margin: 0; max-width: 60ch; }
 .hb-next { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: baseline; padding: var(--cds-pad-md); border-radius: var(--cds-radius); background: color-mix(in srgb, var(--hb-accent) 10%, var(--color-bg)); border: 1px solid color-mix(in srgb, var(--hb-accent) 40%, var(--color-border-line)); }
 .hb-next b { font-weight: var(--cds-font-weight-medium); }
 .hb-crew { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: var(--cds-gap-sm); }
 .hb-helper { position: relative; display: flex; flex-direction: column; gap: 4px; padding: calc(var(--cds-pad-md) + 6px) var(--cds-pad-md) var(--cds-pad-md); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); overflow: hidden; }
 .hb-helper::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--hb-h); }
-.hb-helper .hb-hname { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); line-height: 1; letter-spacing: .02em; }
+.hb-helper .hb-hname { font-family: var(--font-anthropic-serif); font-size: calc(var(--cds-font-size-title) * .78); line-height: 1.05; letter-spacing: .02em; overflow-wrap: anywhere; }
 .hb-helper .hb-hjob { font-weight: var(--cds-font-weight-medium); }
 .hb-helper .hb-hexp { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-style: italic; }
 .hb-helper .hb-hsay { margin-top: auto; padding-top: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
@@ -117,6 +117,8 @@
 .hb-loop li small { color: var(--color-fg-muted); }
 .hb-loop::after { content: "next role"; position: absolute; left: 8%; right: 8%; bottom: 4px; height: 22px; border: 2px dashed color-mix(in srgb, var(--hb-accent) 55%, var(--color-border-line)); border-top: 0; border-radius: 0 0 18px 18px; font-size: 11px; color: var(--color-fg-muted); display: grid; place-items: end center; padding-bottom: 2px; }
 .hb-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.hb [hidden] { display: none !important; }
+@media (max-width: 560px) { .hb-arrows { display: none; } }
 [data-dash-source-state=refreshing] { opacity: .5; }
 </style>
 

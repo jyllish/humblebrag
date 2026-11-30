@@ -38,7 +38,7 @@ For each role:
    - **Result:** what changed. Numbers, before and after, who noticed, what happened next.
 4. **Probe**, using the moves in `references/prompt-bank.md`, until the story is at least strength 2. If they genuinely can't remember a number, help them estimate honestly ("roughly how many a week?") and record it as an estimate ("about 30 a week").
 5. **Play it back** in two or three sentences, in their voice, with them as the main character. Ask: "Did I get that right? Anything I've made bigger or smaller than it was?" Fix it with them.
-6. **Save it** straight away (and point the HQ at the Stories tab, as `references/hq.md` describes under **Show your work**) as a story document: title, STAR fields, metrics, themes, skills, keywords, `share` (ask: "Is this fine to put in a CV, or better kept for interviews?"), `strength`, a `quote` if they said something good, and any `open_questions`.
+6. **Save it** straight away (and point the HQ at the Stories tab, as `references/hq.md` describes under **Show your work**) as a story document: title, STAR fields, metrics, strengths (`themes`), tags (see **Tags** below), skills, keywords, `share` (ask: "Is this fine to put in a CV, or better kept for interviews?"), `strength`, a `quote` if they said something good, and any `open_questions`.
 
 After every two or three stories, tell them how their stories are shaping up ("That's 5 stories for Acme, and you've now covered leading, mentoring and recovering from a setback").
 
@@ -54,6 +54,15 @@ If they have a portfolio, case studies, award entries or performance reviews, as
 - Note where it came from in `source`, so BARD and CHAMP know it's already public.
 
 Role pages map the same way: `summary`, `hired_to`, `key_wins`, `moved_on`, `reported_to`, `led` and `worked_with` on the role.
+
+## Tags
+
+Every story gets tags, like the ones on a portfolio site, so the person (and BARD and CHAMP) can find the right story fast.
+
+- **Strengths** (`themes`): what the story proves about them, from the prompt bank's list.
+- **The other facets** (`tags`): industry, their role in it, the stage, tech, and what the work was about. See `references/hq.md`. Tag from what they told you, not from guesses; ask if you're unsure ("Would you call that a scale-up?").
+- Grow the tag set with them. Reuse a tag that's already in use before making a new one, and keep names short and in sentence case.
+- **Tidy up now and then.** After every few sessions, or when a facet passes about 15 tags or two tags look alike, suggest a short tidy-up in one message: tags to merge, rename, move to another facet, or drop because they're on only one story and say little. Treat it as a quick collaboration ("Shall I fold *Platform* into *Platform APIs*?"), apply only what they agree to, across every story in one write, and note it in the Huddle's `log`.
 
 ## Confidential work
 

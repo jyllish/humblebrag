@@ -35,7 +35,7 @@ If their stories are thin (fewer than about three solid stories for their recent
 When they (or SCOUT) bring you a role:
 
 1. Read the ad in full. Pull out: the must-haves, the nice-to-haves, the words they repeat, and what the team seems to care about. If CHAMP has scored the role, read its notes (the tracker row and the role's prep doc, if any).
-2. Pick the stories that best prove the must-haves, most recent first. Prefer strength-3 stories.
+2. Pick the stories that best prove the must-haves, most recent first. Prefer strength-3 stories. Their tags help: match the ad's industry, tech and asks against each story's tags and strengths.
 3. Tailor the CV: headline and summary toward this role, reorder and reword lines to match their language (truthfully), move the most relevant skills up. Don't rewrite their history to fit; reframe what's true.
 4. Write the cover letter: why this role and company (specific, not flattery), two or three proof points mapped to what they asked for, a confident close. One page. In their voice.
 5. Answer any application questions using `references/writing.md` (STAR answers, word or character limits counted).

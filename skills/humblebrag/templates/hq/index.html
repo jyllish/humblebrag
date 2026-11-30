@@ -190,13 +190,98 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 }
 @media (max-width: 560px) { .hb-tab .hb-tl { display: none; } }
 [data-dash-source-state=refreshing] { opacity: .5; }
+/* Roomier layout, after the Portfolio Studio */
+.hb { gap: 28px; }
+#header { padding: 4px 4px 0; }
+.hb-top { gap: 14px; }
+.hb-bars { display: inline-flex; gap: 3px; align-items: center; height: 30px; }
+.hb-bars i { width: 7px; height: 22px; border-radius: 2px; transform: translateY(var(--hb-w, 0)); }
+.hb-bars i:nth-child(1) { background: var(--hb-c1); --hb-w: 2px; } .hb-bars i:nth-child(2) { background: var(--hb-c2); --hb-w: 4px; } .hb-bars i:nth-child(3) { background: var(--hb-c3); --hb-w: 2px; }
+.hb-bars i:nth-child(4) { background: var(--hb-c4); --hb-w: -2px; } .hb-bars i:nth-child(5) { background: var(--hb-c5); --hb-w: -4px; } .hb-bars i:nth-child(6) { background: var(--hb-c6); --hb-w: -2px; }
+@keyframes hb-ripple { 0%, 100% { transform: translateY(var(--hb-w, 0)); } 50% { transform: translateY(calc(var(--hb-w, 0) * -1)); } }
+@media (prefers-reduced-motion: no-preference) { .hb-top:hover .hb-bars i { animation: hb-ripple .9s ease-in-out; } .hb-top:hover .hb-bars i:nth-child(2) { animation-delay: .06s; } .hb-top:hover .hb-bars i:nth-child(3) { animation-delay: .12s; } .hb-top:hover .hb-bars i:nth-child(4) { animation-delay: .18s; } .hb-top:hover .hb-bars i:nth-child(5) { animation-delay: .24s; } .hb-top:hover .hb-bars i:nth-child(6) { animation-delay: .3s; } }
+.hb-title { font-size: clamp(24px, 3.4vw, 30px); font-weight: 750; letter-spacing: -.015em; }
+.hb-sub { font-size: 16px; margin-top: 6px; }
+.hb-tabs { gap: 4px; padding: 4px; margin-bottom: 0; border: 1px solid var(--color-border-line); border-radius: 12px; background: var(--color-panel); }
+.hb-tab { border-bottom: 0; margin-bottom: 0; border-radius: 8px; padding: 7px 14px; }
+.hb-tab.hb-on { background: var(--color-bg); box-shadow: 0 0 0 1px var(--color-border-line); font-weight: 650; }
+.hb-card { padding: clamp(20px, 3.2vw, 36px); border-radius: 14px; }
+.hb-h2 { font-size: 20px; font-weight: 650; letter-spacing: -.01em; margin-bottom: 14px; }
+/* Stories: filter */
+.hb-filter { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px; margin-bottom: 32px; border: 1px solid var(--color-border-line); border-radius: 12px; background: var(--color-bg); }
+.hb-fhead { display: flex; align-items: center; gap: 12px; }
+.hb-fhead b { font-weight: 650; }
+.hb-fhead .hb-btn { margin-left: auto; }
+.hb-frow { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+.hb-flabel { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--color-fg-muted); padding-top: 4px; }
+.hb-fchips, .hb-stags { display: flex; flex-wrap: wrap; gap: 4px; }
+.hb-tag { display: inline-flex; align-items: center; font: inherit; font-size: 13px; line-height: 1.35; padding: 2px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--hb-f) 50%, transparent); background: color-mix(in srgb, var(--hb-f) 10%, transparent); color: var(--color-fg); white-space: nowrap; }
+.hb-tag-sm { font-size: 12px; padding: 1px 8px; }
+.hb-chip { cursor: pointer; }
+.hb-chip:hover { border-color: var(--hb-f); }
+.hb-chip[aria-pressed="true"] { background: var(--hb-f); border-color: var(--hb-f); color: var(--color-bg); }
+.hb-tag-none { border-style: dashed; background: none; color: var(--color-fg-muted); cursor: default; }
+/* Stories: groups and cards */
+.hb-sgroup { display: flex; flex-direction: column; gap: 14px; padding-top: 32px; margin-top: 32px; border-top: 1px solid var(--color-border-line); }
+.hb-sgroup:first-child { padding-top: 0; margin-top: 0; border-top: 0; }
+.hb-sghead { display: flex; align-items: center; gap: 14px; }
+.hb-mark { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--color-border-line); background: var(--color-bg); font-weight: 750; font-size: 18px; }
+.hb-sghead h3 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+.hb-sghead .hb-note { display: block; }
+.hb-sgcount { margin-left: auto; }
+.hb-sgsum { margin: 0; max-width: 72ch; color: var(--color-fg-muted); }
+.hb-rolemore summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.hb-rolemore .hb-facts { margin-top: 8px; }
+.hb-scards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-top: 4px; }
+.hb-scard { font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 0 0 16px; border: 1px solid var(--color-border-line); border-radius: 12px; background: var(--color-bg); overflow: hidden; }
+.hb-scard > * { margin-inline: 16px; }
+.hb-scard > img { margin: 0 0 8px; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--color-border-line); background: var(--color-panel); }
+.hb-scard > :first-child:not(img) { margin-top: 16px; }
+.hb-scard:hover { border-color: var(--color-fg-muted); }
+.hb-scard:hover .hb-stitle { text-decoration: underline; }
+.hb-scard:focus-visible, .hb-link:focus-visible, .hb-chip:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
+.hb-smeta { font-size: 12px; color: var(--color-fg-muted); }
+.hb-stitle { font-size: 17px; font-weight: 650; line-height: 1.3; }
+.hb-sdesc { font-size: 14px; color: var(--color-fg-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hb-scard .hb-stags { margin-top: 6px; }
+/* Stories: a story's page */
+.hb-page { display: flex; flex-direction: column; gap: 32px; }
+.hb-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--color-fg-muted); }
+.hb-link { font: inherit; color: var(--hb-accent); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.hb-link:hover { text-decoration: underline; }
+.hb-phead { display: flex; flex-direction: column; gap: 10px; max-width: 72ch; }
+.hb-kicker { margin: 0; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--color-fg-muted); }
+.hb-ptitle { margin: 0; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.12; font-weight: 750; letter-spacing: -.02em; text-wrap: balance; }
+.hb-plede { margin: 0; font-size: 18px; line-height: 1.5; color: var(--color-fg-muted); }
+.hb-pbody { display: grid; gap: 36px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .hb-pbody { grid-template-columns: minmax(0, 1fr) 280px; } .hb-prail { position: sticky; top: 16px; align-self: start; } }
+.hb-pmain { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
+.hb-psh { margin: 0 0 12px; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--color-fg-muted); font-weight: 650; }
+.hb-glance dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.hb-glance dl > div { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--color-border-line); background: var(--color-bg); }
+.hb-glance dt { font-weight: 650; margin-bottom: 4px; }
+.hb-glance dd { margin: 0; font-size: 14px; color: var(--color-fg-muted); }
+.hb-page .hb-stats span { background: var(--color-bg); border: 1px solid var(--color-border-line); padding: 14px 16px; border-radius: 12px; }
+.hb-page .hb-stats b { font-size: 24px; letter-spacing: -.01em; }
+.hb-psec { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+.hb-psec .hb-part { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--hb-accent); font-weight: 650; }
+.hb-psec h4 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+.hb-psec h5 { margin: 10px 0 0; font-size: 17px; font-weight: 650; }
+.hb-psec p, .hb-psec ul { margin: 0; line-height: 1.65; }
+.hb-psec ul { padding-left: 1.2em; }
+.hb-psec .hb-figs { max-width: none; }
+.hb-prail { display: flex; flex-direction: column; gap: 16px; padding: 18px 20px; border-radius: 12px; border: 1px solid var(--color-border-line); background: var(--color-bg); min-width: 0; }
+.hb-rtags, .hb-rrel { display: flex; flex-direction: column; gap: 6px; }
+.hb-rtags .hb-flabel, .hb-rrel .hb-flabel { padding-top: 0; }
+.hb-pnext { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--color-border-line); }
+@media (max-width: 560px) { .hb-frow { grid-template-columns: 1fr; } .hb-flabel { padding-top: 0; } }
 </style>
 
 <div class="hb" id="hq">
   <style data-draw="theme" data-source="hq_state profile"></style>
   <header id="header">
-    <span class="hb-stripe" aria-hidden="true"></span>
     <div class="hb-top">
+      <span class="hb-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
       <h1 class="hb-title">HUMBLEBRAG HQ</h1>
       <button type="button" class="hb-btn hb-mode" id="mode" aria-label="Light or dark mode"><span class="hb-ic" data-draw="modeicon"></span><span class="hb-mode-l" data-draw="modelabel"></span></button>
     </div>
@@ -308,13 +393,9 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
   </section>
 
   <section class="hb-card" id="lore" role="tabpanel" aria-labelledby="tab-lore" hidden>
-    <p class="hb-match" data-draw="lore-sub" data-source="lore_summary">—</p>
-    <div class="hb-themes" id="lore-themes" data-draw="lore-themes" data-source="lore_stories"></div>
-    <div class="hb-controls">
-      <select class="dash-select hb-theme" aria-label="Show stories with theme" data-draw="theme-sel" data-source="lore_stories"></select>
-      <span class="hb-note">Strength: ●○○ sketchy · ●●○ solid · ●●● strong</span>
-    </div>
-    <div id="lore-roles" data-draw="lore" data-source="lore_roles lore_stories"></div>
+    <p class="hb-match" data-draw="stories-sub" data-source="lore_roles lore_stories"></p>
+    <div class="hb-filter" data-draw="stories-filter" data-source="lore_roles lore_stories"></div>
+    <div id="lore-roles" data-draw="stories" data-source="lore_roles lore_stories"></div>
   </section>
 
   <section class="hb-card" id="templates" role="tabpanel" aria-labelledby="tab-templates" hidden>
@@ -341,3 +422,4 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 </div>
 
 <script src="hq.js"></script>
+<script src="stories.js"></script>

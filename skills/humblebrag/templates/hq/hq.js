@@ -57,6 +57,8 @@ window.hbFit = (r) => { const n = Math.max(0, Math.min(5, Math.round(Number(r.fi
 window.hbSafeUrl = (u) => typeof u === 'string' && /^https?:\/\//i.test(u);
 window.hbHost = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'Listing'; } };
 const hbAt = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : new Intl.DateTimeFormat(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'}).format(d); };
+// Shared with stories.js, which runs as its own script.
+window.HB_THEMES = HB_THEMES; window.hbAt = hbAt;
 
 dash.draw('tile', (el) => {
   const s = dash.data('summary');
@@ -155,123 +157,6 @@ dash.draw('todo', (el) => {
 window.hbArr = (v) => Array.isArray(v) ? v : (typeof v === 'string' && v.trim() ? (() => { try { const p = JSON.parse(v); return Array.isArray(p) ? p : [v]; } catch (e) { return v.split(',').map((x) => x.trim()).filter(Boolean); } })() : []);
 window.hbStrength = (s) => { const n = Math.max(1, Math.min(3, Number(s.strength) || 1)); return '●'.repeat(n) + '○'.repeat(3 - n); };
 window.hbShare = (s) => ({public: 'Public', interview: 'Interviews only', private: 'Private'})[s.share] || 'Public';
-dash.draw('lore-sub', (el) => {
-  const s = dash.data('lore_summary');
-  if (s.status !== 'ok' || !s.data) { el.textContent = '—'; return; }
-  const v = (m) => (s.data.find((r) => r.metric === m) || {}).value || 0;
-  el.innerHTML = hbCrew(hbEsc(v('Stories') ? `${v('Stories')} stories across ${v('Roles')} roles, ${v('Strong')} strong. ${v('Themes')} of ${HB_THEMES.length} themes covered.`
-    : v('Roles') ? `${v('Roles')} roles, no stories yet. Ask LORE for a story session.` : 'Nothing yet. Share your CV with LORE to start.'));
-});
-dash.draw('lore-themes', (el) => {
-  el.replaceChildren();
-  const st = dash.data('lore_stories');
-  if (st.status !== 'ok') return;
-  const have = new Set();
-  for (const s of st.data) for (const t of hbArr(s.themes)) have.add(t);
-  for (const t of HB_THEMES) { const p = document.createElement('span'); p.className = 'hb-pill' + (have.has(t) ? ' hb-have' : ''); p.textContent = t; el.append(p); }
-});
-dash.draw('theme-sel', (sel) => {
-  sel.replaceChildren(new Option('All themes', ''), ...HB_THEMES.map((t) => new Option(t, t)));
-  sel.value = hbState.theme;
-});
-window.hbFacts = (rows) => {
-  const dl = document.createElement('dl'); dl.className = 'hb-facts';
-  for (const [k, v] of rows) { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); }
-  return dl;
-};
-// The full story, in the portfolio's format: chapters in STAR order, with captioned pictures.
-const HB_PARTS = [['situation', 'Situation'], ['task', 'Task'], ['action', 'Action'], ['result', 'Result']];
-window.hbLong = (s) => {
-  const det = document.createElement('details');
-  const sum = document.createElement('summary'); sum.textContent = 'The full story';
-  const box = document.createElement('div'); box.className = 'hb-long';
-  const ch = hbArr(s.chapters), figs = hbArr(s.figures).filter((f) => f && /^\/_blob\/[A-Za-z0-9_-]+$/.test(f.src || ''));
-  for (const [k, label] of HB_PARTS) {
-    const mine = ch.filter((x) => x && x.part === k), pics = figs.filter((f) => (f.part || 'result') === k);
-    if (!mine.length && !pics.length) continue;
-    const pt = document.createElement('p'); pt.className = 'hb-part'; pt.textContent = label; box.append(pt);
-    for (const x of mine) {
-      if (x.heading) { const h = document.createElement('h4'); h.textContent = x.heading; box.append(h); }
-      for (const para of String(x.body || '').split(/\n\s*\n/)) { if (!para.trim()) continue; const p = document.createElement('p'); p.textContent = para.trim(); box.append(p); }
-    }
-    if (pics.length) {
-      const g = document.createElement('div'); g.className = 'hb-figs';
-      for (const f of pics) { const fig = document.createElement('figure'); const im = document.createElement('img'); im.src = f.src; im.alt = f.caption || ''; im.loading = 'lazy'; fig.append(im); if (f.caption) { const fc = document.createElement('figcaption'); fc.textContent = f.caption; fig.append(fc); } g.append(fig); }
-      box.append(g);
-    }
-  }
-  det.append(sum, box);
-  return det;
-};
-dash.draw('lore', (el) => {
-  el.replaceChildren();
-  const ro = dash.data('lore_roles'), st = dash.data('lore_stories');
-  if (ro.status !== 'ok' || st.status !== 'ok') { el.textContent = (ro.status === 'error' || st.status === 'error') ? 'Failed to load.' : '—'; return; }
-  const roles = ro.data.slice().sort((x, y) => (Number(x.order) || 99) - (Number(y.order) || 99));
-  const stories = st.data.filter((s) => !hbState.theme || hbArr(s.themes).includes(hbState.theme));
-  const known = new Set(roles.map((r) => r.id));
-  const groups = roles.map((r) => ({r, items: stories.filter((s) => s.role === r.id)}));
-  const loose = stories.filter((s) => !known.has(s.role));
-  if (loose.length) groups.push({r: {id: '_other', title: 'Other stories'}, items: loose});
-  for (const {r, items} of groups) {
-    if (hbState.theme && !items.length) continue;
-    const sec = document.createElement('section'); sec.className = 'hb-role'; sec.id = 'role-' + r.id;
-    const head = document.createElement('div'); head.className = 'hb-role-head';
-    const h = document.createElement('h3'); h.textContent = [r.title, r.employer].filter(Boolean).join(', ');
-    const when = document.createElement('span'); when.className = 'hb-note'; when.textContent = [r.start, r.end || (r.start ? 'now' : '')].filter(Boolean).join(' – ') + ` · ${items.length} stor${items.length === 1 ? 'y' : 'ies'}`;
-    head.append(h, when); sec.append(head);
-    if (r.summary) { const p = document.createElement('p'); p.className = 'hb-role-sum'; p.textContent = r.summary; sec.append(p); }
-    const rf = [['Hired to', r.hired_to], ['Key wins', r.key_wins], ['Moved on', r.moved_on], ['Reported to', r.reported_to], ['Led', r.led], ['Worked with', r.worked_with]].filter(([, x]) => x);
-    if (rf.length) { const det = document.createElement('details'); det.className = 'hb-role-more'; const sm = document.createElement('summary'); sm.className = 'hb-note'; sm.textContent = 'The role'; det.append(sm, hbFacts(rf)); sec.append(det); }
-    const grid = document.createElement('div'); grid.className = 'hb-stories';
-    for (const s of items) {
-      const rich = hbArr(s.chapters).length > 0;
-      const c = document.createElement('article'); c.className = 'hb-story' + (rich ? ' hb-story-rich' : ''); c.id = 'story-' + s.id;
-      const t = document.createElement('b'); t.textContent = s.title || s.id;
-      const meta = document.createElement('div'); meta.className = 'hb-tags';
-      const str = document.createElement('span'); str.className = 'hb-fit'; str.textContent = hbStrength(s); str.title = 'Strength';
-      const sh = document.createElement('span'); sh.className = 'hb-pill' + (s.share === 'private' ? ' hb-s-bad' : s.share === 'interview' ? ' hb-s-warn' : ''); sh.textContent = hbShare(s);
-      meta.append(str, sh);
-      for (const th of hbArr(s.themes)) { const p = document.createElement('span'); p.className = 'hb-pill hb-s-muted'; p.textContent = th; meta.append(p); }
-      c.append(t);
-      if (s.headline) { const p = document.createElement('p'); p.className = 'hb-headline'; p.textContent = s.headline; c.append(p); }
-      c.append(meta);
-      const sts = hbArr(s.stats).filter((x) => x && x.figure);
-      const ms = hbArr(s.metrics);
-      if (sts.length) {
-        const row = document.createElement('div'); row.className = 'hb-stats';
-        for (const x of sts) { const sp = document.createElement('span'); const f = document.createElement('b'); f.textContent = x.figure; sp.append(f, document.createTextNode(x.label || '')); row.append(sp); }
-        c.append(row);
-      } else if (ms.length) { const m = document.createElement('span'); m.className = 'hb-note'; m.textContent = ms.join(' · '); c.append(m); }
-      const facts = [['Year', s.year], ['Product', s.product], ['Audience', hbArr(s.audience).join(', ')], ['Worked with', s.worked_with]].filter(([, x]) => x);
-      if (facts.length) c.append(hbFacts(facts));
-      const det = document.createElement('details');
-      const sum = document.createElement('summary'); sum.textContent = rich ? 'At a glance' : 'The story';
-      const dl = document.createElement('dl'); dl.className = 'hb-star';
-      for (const [k, label] of [['situation', 'Situation'], ['task', 'Task'], ['action', 'Action'], ['result', 'Result']]) {
-        if (!s[k]) continue;
-        const dt = document.createElement('dt'); dt.textContent = label; const dd = document.createElement('dd'); dd.textContent = s[k]; dl.append(dt, dd);
-      }
-      const oq = hbArr(s.open_questions);
-      if (oq.length) { const dt = document.createElement('dt'); dt.innerHTML = hbCrew('LORE still wants to know'); const dd = document.createElement('dd'); dd.textContent = oq.join(' '); dl.append(dt, dd); }
-      det.append(sum, dl); c.append(det);
-      if (rich) c.append(hbLong(s));
-      const rel = hbArr(s.related).map((id) => st.data.find((x) => x.id === id)).filter(Boolean);
-      if (rel.length) {
-        const rw = document.createElement('div'); rw.className = 'hb-related';
-        const lb = document.createElement('span'); lb.className = 'hb-note'; lb.textContent = 'Related:'; rw.append(lb);
-        for (const x of rel) { const a = document.createElement('a'); a.href = '#story-' + x.id; a.textContent = x.title || x.id; rw.append(a); }
-        c.append(rw);
-      }
-      grid.append(c);
-    }
-    if (!items.length) { const p = document.createElement('p'); p.className = 'hb-note'; p.textContent = 'No stories yet.'; grid.append(p); }
-    sec.append(grid); el.append(sec);
-  }
-  if (!el.childNodes.length) { const p = document.createElement('p'); p.className = 'hb-note'; p.innerHTML = hbCrew(hbEsc(hbState.theme ? `No "${hbState.theme}" stories yet. Ask LORE for one.` : 'No roles yet. Share your CV with LORE to start.')); el.append(p); }
-});
-for (const sel of document.querySelectorAll('.hb-theme')) sel.addEventListener('change', () => { hbState.theme = sel.value; dash.draw('lore'); });
-
 // Templates: base CV and cover letter, saved by BARD in data/hq/templates
 const HB_TPL = [['cv', 'Base CV'], ['letter', 'Cover letter']];
 window.hbIsWritten = (t) => !!(t && (t.company || t.job));

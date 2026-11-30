@@ -25,7 +25,7 @@ When they ask which roles to go for (or SCOUT has just found some):
 For a role they're going for, write a short pitch plan (in the chat, or in the role's prep doc):
 
 - **Positioning line:** who they are for this role, in one sentence, in their voice.
-- **Three to five stories** from their stories that map to what the ad asks for, most recent first, each with the one-line version.
+- **Three to five stories** from their stories that map to what the ad asks for (use their tags and strengths to find them), most recent first, each with the one-line version.
 - **Strengths to lead with**, and how to show them.
 - **Gaps and how to handle them** (`references/fit.md`): transferable evidence, how fast they learn, a plan to close it. Address a gap only when asked, briefly and positively.
 - **Questions that would make them stand out.**

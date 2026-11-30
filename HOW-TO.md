@@ -78,7 +78,7 @@ Ask HUMBLEBRAG for the link, or find "HUMBLEBRAG HQ" in your artifacts. Keep it 
 - **Activity** and **To do:** what's changed, and what's waiting on you.
 - **Jobs:** every role found and applied for. Search here before you apply, so you never apply twice.
 - **Profile:** what HUMBLEBRAG knows about you, and which of the crew uses each part. Edit anything.
-- **Stories:** your stories, by role, with the themes you've covered.
+- **Stories:** your stories, by role, with tags you can filter by (including your strengths). Open one to read it as a page.
 - **Templates:** your base CV and cover letter to download, plus every letter and answer written for a job, ready to copy and reuse.
 - **Huddle:** the shared notes that keep every HUMBLEBRAG chat in sync, including chats you start for a single job. Every chat reads it first, so you can start a new one any time without repeating yourself.
 

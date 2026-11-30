@@ -21,7 +21,7 @@ If the artifact tools aren't available in this session, say so plainly and sugge
 | `data/hq/templates/<id>` | The Templates tab: base CV and cover letter, and everything written for a job | BARD (and SCOUT for form answers) |
 | `data/hq/state/progress`, `theme`, `view` | Setup progress, their colours, and which tab to show | Every helper (see **Show your work**) |
 | `datasets/apps` → a CSV file | The jobs tracker | SCOUT (and anyone applying) |
-| `files/index.html`, `files/hq.js` | The page itself (markup and its script, in two files so each write stays small) | HUMBLEBRAG at setup only. Never change them otherwise. |
+| `files/index.html`, `files/hq.js`, `files/stories.js` | The page itself (markup and its scripts, in three files so each write stays small) | HUMBLEBRAG at setup only. Never change them otherwise. |
 
 Every document you write gets `updated` (UTC ISO time) and `by` (your helper's name, e.g. "LORE").
 
@@ -54,6 +54,7 @@ Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (n
   "situation": "...", "task": "...", "action": "...", "result": "...",
   "metrics": ["Cut invoice errors from ~200 to 12 a month"],
   "themes": ["led", "influence", "recovery"],
+  "tags": {"industry": ["Fintech"], "role": ["Team lead"], "stage": ["Scale-up"], "tech": ["Payments"], "theme": ["Onboarding"]},
   "skills": ["stakeholder management", "data migration"],
   "keywords": ["billing", "Stripe", "migration"],
   "share": "public",
@@ -64,7 +65,8 @@ Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (n
 }
 ```
 
-- `themes` come from the list in LORE's prompt bank: led, mentored, compromise, conflict, recovery, learned, influence, impact, initiative, customer, efficiency, quality, change, ambiguity, recognition.
+- `themes` are the story's **Strengths tags** (what it proves about them), from the list in LORE's prompt bank: led, mentored, compromise, conflict, recovery, learned, influence, impact, initiative, customer, efficiency, quality, change, ambiguity, recognition.
+- `tags` hold the other tag facets, in this order: `company` (leave it out: the page takes it from the role's employer), `industry`, `role` (their part in it, such as Team lead or Design practitioner), `stage` (the company's or product's stage, such as New product or Scale-up), `tech` and `theme` (what the work was about, such as Accessibility or Pricing). Each is a list of short names in sentence case. The Stories tab shows every tag and filters by them, so reuse a name that's already in use rather than coining a near-duplicate.
 - `share`: `public` (fine in a CV or letter), `interview` (fine to say, not to write), `private` (for their own reference only).
 - `strength`: 1 (sketchy: needs more detail), 2 (solid), 3 (strong: clear action, result and a number).
 - `open_questions`: what LORE still wants to ask. It comes back to these.

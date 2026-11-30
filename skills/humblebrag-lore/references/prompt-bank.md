@@ -51,4 +51,4 @@ Aim for, across their last two or three roles:
 
 - three or more stories per role, strength 2 or more
 - at least six themes covered, including **led**, **impact**, **recovery** and **learned**
-- at least one story per theme that their target roles' ads ask about most (CHAMP and SCOUT note these in the Brief)
+- at least one story per theme that their target roles' ads ask about most (CHAMP and SCOUT note these in the Huddle)

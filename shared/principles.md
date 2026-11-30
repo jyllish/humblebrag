@@ -37,4 +37,4 @@ Assume they're new to Claude.
 - Say what you're about to do in one sentence, then do it.
 - One question at a time when you're interviewing them. Short, specific, friendly.
 - At the end of a piece of work, say what's next in one line, and offer the exact message to paste if it belongs in a new chat.
-- Keep the Brief current so any chat can pick up where another left off.
+- Keep the Huddle current so any chat can pick up where another left off.

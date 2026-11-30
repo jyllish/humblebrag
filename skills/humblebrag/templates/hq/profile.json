@@ -2,41 +2,49 @@
  "basics": {
   "title": "Basics",
   "order": 1,
-  "body": "Name, preferred name, pronouns (if you want them shown), email, phone, city or region, links."
+  "body": "Name, preferred name, pronouns (if you want them shown), email, phone, city or region, links.",
+  "status": "todo"
  },
  "market": {
   "title": "Market",
   "order": 2,
-  "body": "Where you're applying, the job sites you use, language and spelling, date format, currency, how to describe your work rights, and local conventions."
+  "body": "Where you're applying, the job sites you use, language and spelling, date format, currency, how to describe your work rights, and local conventions.",
+  "status": "todo"
  },
  "targets": {
   "title": "What you're looking for",
   "order": 3,
-  "body": "Role titles, seniority, industries (yes and no), company size or stage, work type and limits, locations and commute, contract or permanent, salary (optional), dealbreakers."
+  "body": "Role titles, seniority, industries (yes and no), company size or stage, work type and limits, locations and commute, contract or permanent, salary (optional), dealbreakers.",
+  "status": "todo"
  },
  "mail": {
   "title": "Mail",
   "order": 4,
-  "body": "How SCOUT hears about updates: Gmail (connected), another inbox, or you tell it."
+  "body": "How SCOUT hears about updates: Gmail (connected), another inbox, or you tell it.",
+  "status": "todo"
  },
  "look": {
   "title": "Look",
   "order": 5,
-  "body": "Your colours for documents (up to six, in order), font preference, and anything you love or hate in CV design."
+  "body": "Your colours for documents (up to six, in order), font preference, and anything you love or hate in CV design.",
+  "status": "todo"
  },
  "voice": {
   "title": "Voice",
   "order": 6,
-  "body": "LORE's notes on how you sound. It fills this in as you tell your stories."
+  "body": "LORE's notes on how you sound. It fills this in as you tell your stories.",
+  "status": "todo"
  },
  "claims": {
   "title": "What not to claim",
   "order": 7,
-  "body": "Anything never to claim, and confidentiality limits by employer."
+  "body": "Anything never to claim, and confidentiality limits by employer.",
+  "status": "todo"
  },
  "answers": {
   "title": "Standard answers",
   "order": 8,
-  "body": "Work rights, notice period or availability, relocation, education. Optional answers to demographic questions only if you choose to store them."
+  "body": "Work rights, notice period or availability, relocation, education. Optional answers to demographic questions only if you choose to store them.",
+  "status": "todo"
  }
 }

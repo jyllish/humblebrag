@@ -1,8 +1,8 @@
 {
  "how": {
-  "title": "How the Brief works",
+  "title": "How the Huddle works",
   "order": 1,
-  "body": "This is the shared picture of your job search. Every HUMBLEBRAG chat reads it before it starts and updates it as soon as something lasting changes, so the next chat already knows.\n\n- **Jobs tab:** every job found and applied for.\n- **Lore tab:** your stories.\n- **Profile tab:** who you are, what you want, how you sound.\n- **This Brief:** where things stand right now.\n\nYou can edit any section yourself."
+  "body": "The Huddle is the shared notes for your job search. Every HUMBLEBRAG chat reads it before it starts and updates it as soon as something lasting changes. That includes chats you start for a single job, so they all stay in sync and none of them make you repeat yourself.\n\n- **Jobs tab:** every job found and applied for.\n- **Lore tab:** your stories.\n- **Profile tab:** who you are, what you want, how you sound.\n- **The Huddle:** where things stand right now.\n\nYou can edit any section yourself."
  },
  "now": {
   "title": "Where things stand",

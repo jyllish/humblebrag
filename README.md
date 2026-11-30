@@ -14,7 +14,7 @@ HUMBLEBRAG ──► LORE ──► BARD ──► SCOUT ──► CHAMP
  next step     (STAR)    letters  track,    interview prep
                                   apply
       └──────────── all read and write one HUMBLEBRAG HQ ────────────┘
-           Jobs · Lore · Profile · Brief (a private Dashboard artifact)
+           Jobs · Lore · Profile · Huddle (a private Dashboard artifact)
 ```
 
 - **Lore is the core.** Every document and answer is built from the person's own stories.

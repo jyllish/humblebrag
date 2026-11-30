@@ -1,6 +1,6 @@
 # HUMBLEBRAG HQ: where everything lives
 
-Each person has one **HUMBLEBRAG HQ**: a private Dashboard artifact in their own Claude account, titled "HUMBLEBRAG HQ". Every helper reads it before it works and keeps it current. It has five tabs: **Jobs**, **To do**, **Lore**, **Profile** and **Brief**.
+Each person has one **HUMBLEBRAG HQ**: a private Dashboard artifact in their own Claude account, titled "HUMBLEBRAG HQ". Every helper reads it before it works and keeps it current. It opens on **Start here** (the crew and the journey, drawn), then **Jobs**, **Recent**, **To do**, **Lore**, **Profile** and the **Huddle**.
 
 ## Finding it
 
@@ -17,7 +17,8 @@ If the artifact tools aren't available in this session, say so plainly and sugge
 | `data/profile/sections/<id>` | The Profile: who they are, what they want, how they sound | HUMBLEBRAG (setup), LORE (voice), anyone when the person tells you something lasting |
 | `data/lore/roles/<id>` | Their work history, one document per role | LORE |
 | `data/lore/stories/<id>` | The Lore library: one document per story | LORE (and CHAMP after interviews) |
-| `data/brief/sections/<id>` | The Brief: where things stand, shared by every chat | Everyone |
+| `data/brief/sections/<id>` | The Huddle: shared notes that keep every chat in sync, including chats for single jobs | Everyone |
+| `data/hq/state/progress`, `theme`, `view` | Setup progress, their colours, and which tab to show | Every helper (see **Show your work**) |
 | `datasets/apps` → a CSV file | The jobs tracker | SCOUT (and anyone applying) |
 | `files/index.html` | The page itself | HUMBLEBRAG at setup only. Never change it otherwise. |
 
@@ -25,9 +26,9 @@ Every document you write gets `updated` (UTC ISO time) and `by` (your helper's n
 
 ### Profile sections
 
-Each is `{title, order, body, updated, by}`, with `body` in simple markdown (see the Brief rules below). Section ids:
+Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (not done or not confirmed yet: the page shows a To do pip) or `done` (confirmed with them). Inside a body, put `[todo]` after any single item still to confirm; the page shows it as a pip, so don't write "(to confirm)" in words. Sections are with `body` in simple markdown (see the Huddle rules below). Section ids:
 
-- `basics`: name as it should appear, preferred name, pronouns if they want them shown, email, phone, city or region, links (LinkedIn, portfolio, GitHub).
+- `basics`: name as it should appear, LinkedIn URL (ask for it if the CV doesn't include it), preferred name, pronouns if they want them shown, email, phone, city or region, links (LinkedIn, portfolio, GitHub).
 - `market`: their field or profession, country or countries they're applying in, job sites they use, language and spelling (for example British, American or Australian English), date format, currency, how to describe their work rights, and any local application conventions they mention (photo or no photo, CV or résumé, page length).
 - `targets`: role titles, seniority, industries they want and won't work in, company size or stage, work type (remote, hybrid, on-site, with their limits), locations and commute limits, contract or permanent, salary expectations (optional), dealbreakers.
 - `mail`: how SCOUT hears about updates: `gmail` (connected), `other` (what, and how), or `manual` (they tell SCOUT).
@@ -67,11 +68,11 @@ Each is `{title, order, body, updated, by}`, with `body` in simple markdown (see
 - `strength`: 1 (sketchy: needs more detail), 2 (solid), 3 (strong: clear action, result and a number).
 - `open_questions`: what LORE still wants to ask. It comes back to these.
 
-### Brief sections
+### Huddle sections
 
 `data/brief/sections/<id>`, each `{title, order, body, updated, by}`:
 
-- `how` (1): how the Brief works.
+- `how` (1): how the Huddle works.
 - `now` (2): where things stand, dates coming up, what's waiting on whom.
 - `journey` (3): the setup checklist and what's next (HUMBLEBRAG keeps it).
 - `decisions` (4): standing decisions the person has made.
@@ -80,7 +81,7 @@ Each is `{title, order, body, updated, by}`, with `body` in simple markdown (see
 - `chats` (7): the chats they're using and what each does.
 - `log` (8): the change log, newest first.
 
-Rules for the Brief:
+Rules for the Huddle:
 
 - Read `now`, `journey` and `roles` before any work. It wins over anything stale in your chat history. If it conflicts with what the person just told you, they win, and you update it.
 - Update it straight away when something lasting changes: an interview booked, an outcome, a decision, a new document, a role becoming active or ending.
@@ -110,6 +111,18 @@ A CSV file attached to the `apps` dataset. Columns, in this order:
 
 To change it: read the `apps` dataset and the CSV it points to, merge your changes into that version (never overwrite someone else's newer rows), upload the new CSV as an asset, then point the dataset at the new file and stamp `updated: {at, by}`. Put all your changes for one request into one save, so the person approves once.
 
+## HQ state
+
+`data/hq/state/<id>`:
+
+- `progress`: `{steps: {install, cv, profile, timeline, stories, documents}, next}`. Each step is `done`, `current` or `todo`; exactly one is `current` while setup is under way. `next` is one friendly sentence naming the next step and who does it. The Start here tab draws the journey from this. Update it whenever a step starts or finishes.
+- `theme`: `{colours: ["#hex", …], font}` from the Profile's `look` section. The whole HQ takes these colours. Write it as soon as they choose colours.
+- `view`: `{tab, at}`. See below.
+
+## Show your work
+
+People like to see things happening. Whenever you write something they'd want to watch appear, point the HQ at it in the same write: set `data/hq/state/view` to `{tab, at: <now, UTC ISO>}`, where `tab` is `profile`, `lore`, `jobs`, `todo`, `brief` (the Huddle) or `start`. If they have the HQ open, it switches to that tab. For example, LORE sets `lore` when it saves a story; HUMBLEBRAG sets `profile` while filling in the profile; SCOUT sets `jobs` after adding roles. Tell them in a line where to look the first time ("Watch the Profile tab in your HQ").
+
 ## The page
 
-`templates/hq/` in the `humblebrag` skill holds the page (`index.html`), the starting datasets and the starting Brief and Profile sections. Only setup writes the page. If the page looks broken, tell the person and suggest they ask HUMBLEBRAG to repair the HQ page; don't patch it from another helper.
+`templates/hq/` in the `humblebrag` skill holds the page (`index.html`), the starting datasets, the starting Huddle and Profile sections, and the starting HQ state (`state.json`). Only setup writes the page. If the page looks broken, tell the person and suggest they ask HUMBLEBRAG to repair the HQ page; don't patch it from another helper.

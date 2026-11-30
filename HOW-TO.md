@@ -70,13 +70,14 @@ You can ask SCOUT to search on a schedule ("search for new roles every weekday m
 
 ## Your HQ
 
-Ask HUMBLEBRAG for the link, or find "HUMBLEBRAG HQ" in your artifacts. Tabs:
+Ask HUMBLEBRAG for the link, or find "HUMBLEBRAG HQ" in your artifacts. Keep it open beside your chat: it switches to whatever the crew is working on, so you can watch your profile and stories fill in. It takes on the colours you choose for your CV. Tabs:
 
+- **Start here:** the crew and your journey, drawn, with "You are here" on your current step.
 - **Jobs:** every role found and applied for. Search here before you apply, so you never apply twice.
 - **Recent** and **To do:** what's changed, and what's waiting on you.
 - **Lore:** your stories, by role, with the themes you've covered.
 - **Profile:** what HUMBLEBRAG knows about you. Edit anything.
-- **Brief:** where things stand. Every HUMBLEBRAG chat reads this first, so you can start a new chat any time without repeating yourself.
+- **Huddle:** the shared notes that keep every HUMBLEBRAG chat in sync, including chats you start for a single job. Every chat reads it first, so you can start a new one any time without repeating yourself.
 
 ## Using several chats
 

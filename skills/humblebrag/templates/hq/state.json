@@ -1,0 +1,17 @@
+{
+ "progress": {
+  "steps": {
+   "install": "done",
+   "cv": "current",
+   "profile": "todo",
+   "timeline": "todo",
+   "stories": "todo",
+   "documents": "todo"
+  },
+  "next": "Share your CV with HUMBLEBRAG, and it'll fill in most of your profile for you."
+ },
+ "theme": {
+  "colours": [],
+  "font": ""
+ }
+}

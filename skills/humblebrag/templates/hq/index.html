@@ -71,11 +71,58 @@
 .hb-star dd { margin: 0 0 4px; }
 .hb-themes { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 var(--cds-gap-md); }
 .hb-themes .hb-pill.hb-have { color: var(--color-ok); border-color: var(--color-ok); }
+/* Theme: the person's palette (from data/hq/state/theme), with gentle defaults */
+.hb { --hb-c1: #3b82f6; --hb-c2: #8b5cf6; --hb-c3: #ec4899; --hb-c4: #f59e0b; --hb-c5: #10b981; --hb-c6: #06b6d4; --hb-accent: var(--hb-c1); --hb-stripe: linear-gradient(90deg, var(--hb-c1), var(--hb-c2), var(--hb-c3), var(--hb-c4), var(--hb-c5), var(--hb-c6)); }
+.hb-stripe { display: block; height: 6px; border-radius: 999px; background: var(--hb-stripe); margin-bottom: var(--cds-gap-md); }
+.hb-tab.hb-on { border-bottom-color: var(--hb-accent); }
+.hb-tile.hb-active { border-color: var(--hb-accent); box-shadow: inset 0 0 0 1px var(--hb-accent); }
+.hb-card { position: relative; overflow: hidden; }
+.hb-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--hb-stripe); opacity: .85; }
+.hb-fit { color: var(--hb-accent); }
+.hb-themes .hb-pill.hb-have { color: var(--color-fg); border-color: var(--hb-accent); background: color-mix(in srgb, var(--hb-accent) 14%, transparent); }
+.hb-pip { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); white-space: nowrap; border: 1px solid var(--hb-accent); background: color-mix(in srgb, var(--hb-accent) 14%, transparent); }
+.hb-pip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--hb-accent); }
+.hb-pip-done { border-color: var(--color-border-line); background: none; color: var(--color-fg-muted); font-weight: 400; }
+.hb-pip-done::before { background: var(--color-ok); }
+/* Start here */
+.hb-start { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.hb-lede { font-size: var(--cds-font-size-heading); line-height: 1.45; margin: 0; max-width: 60ch; }
+.hb-next { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: baseline; padding: var(--cds-pad-md); border-radius: var(--cds-radius); background: color-mix(in srgb, var(--hb-accent) 10%, var(--color-bg)); border: 1px solid color-mix(in srgb, var(--hb-accent) 40%, var(--color-border-line)); }
+.hb-next b { font-weight: var(--cds-font-weight-medium); }
+.hb-crew { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: var(--cds-gap-sm); }
+.hb-helper { position: relative; display: flex; flex-direction: column; gap: 4px; padding: calc(var(--cds-pad-md) + 6px) var(--cds-pad-md) var(--cds-pad-md); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); overflow: hidden; }
+.hb-helper::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--hb-h); }
+.hb-helper .hb-hname { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); line-height: 1; letter-spacing: .02em; }
+.hb-helper .hb-hjob { font-weight: var(--cds-font-weight-medium); }
+.hb-helper .hb-hexp { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-style: italic; }
+.hb-helper .hb-hsay { margin-top: auto; padding-top: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.hb-helper .hb-hsay q { color: var(--color-fg); }
+.hb-hub { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--cds-gap-xs) var(--cds-gap-sm); padding: var(--cds-pad-md); border-radius: var(--cds-radius); border: 2px dashed color-mix(in srgb, var(--hb-accent) 55%, var(--color-border-line)); text-align: center; }
+.hb-hub b { font-weight: var(--cds-font-weight-medium); }
+.hb-arrows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: var(--cds-gap-sm); height: 22px; }
+.hb-arrows span { justify-self: center; width: 2px; background: linear-gradient(var(--color-border-line), var(--hb-accent)); position: relative; }
+.hb-arrows span::after { content: ""; position: absolute; bottom: -2px; left: -4px; border: 5px solid transparent; border-top-color: var(--hb-accent); border-bottom: 0; }
+.hb-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: var(--cds-gap-sm); counter-reset: step; }
+.hb-step { position: relative; display: flex; flex-direction: column; gap: 2px; padding: var(--cds-pad-md); border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-bg); counter-increment: step; }
+.hb-step::before { content: counter(step); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); margin-bottom: 4px; }
+.hb-step .hb-who { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.hb-step.hb-done { border-color: color-mix(in srgb, var(--color-ok) 50%, var(--color-border-line)); }
+.hb-step.hb-done::before { content: "\2713"; background: var(--color-ok); color: var(--color-bg); border-color: var(--color-ok); }
+.hb-step.hb-current { border-color: var(--hb-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hb-accent) 22%, transparent); }
+.hb-step.hb-current::before { background: var(--hb-accent); color: var(--color-bg); border-color: var(--hb-accent); }
+.hb-step.hb-current::after { content: "You are here"; position: absolute; top: 8px; right: 8px; font-size: 11px; color: var(--hb-accent); font-weight: var(--cds-font-weight-medium); }
+.hb-loop { position: relative; list-style: none; margin: 0; padding: 0 0 34px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: var(--cds-gap-sm); }
+.hb-loop li { display: flex; flex-direction: column; gap: 2px; padding: var(--cds-pad-sm) var(--cds-pad-md); border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-bg); text-align: center; position: relative; }
+.hb-loop li::before { content: ""; position: absolute; inset: auto 20% -1px; height: 3px; border-radius: 3px; background: var(--hb-h, var(--hb-accent)); }
+.hb-loop li small { color: var(--color-fg-muted); }
+.hb-loop::after { content: "next role"; position: absolute; left: 8%; right: 8%; bottom: 4px; height: 22px; border: 2px dashed color-mix(in srgb, var(--hb-accent) 55%, var(--color-border-line)); border-top: 0; border-radius: 0 0 18px 18px; font-size: 11px; color: var(--color-fg-muted); display: grid; place-items: end center; padding-bottom: 2px; }
+.hb-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
 [data-dash-source-state=refreshing] { opacity: .5; }
 </style>
 
-<div class="hb">
+<div class="hb" id="hq">
   <header id="header">
+    <span class="hb-stripe" aria-hidden="true"></span>
     <h1 class="hb-title">HUMBLEBRAG HQ</h1>
     <p class="hb-sub">Your job search in one place: the jobs you've found and applied for, the stories behind your career, and the picture every HUMBLEBRAG chat works from.</p>
     <p class="hb-note" id="last-updated">Jobs last updated <b data-draw="updated" data-source="apps">—</b></p>
@@ -92,15 +139,56 @@
   </section>
 
   <nav class="hb-tabs" id="tabs" role="tablist" aria-label="Views">
-    <button type="button" class="hb-tab hb-on" id="tab-jobs" role="tab" data-tab="jobs" aria-controls="jobs" aria-selected="true">Jobs</button>
+    <button type="button" class="hb-tab hb-on" id="tab-start" role="tab" data-tab="start" aria-controls="start" aria-selected="true">Start here</button>
+    <button type="button" class="hb-tab" id="tab-jobs" role="tab" data-tab="jobs" aria-controls="jobs" aria-selected="false">Jobs</button>
     <button type="button" class="hb-tab" id="tab-recent" role="tab" data-tab="recent" aria-controls="recent" aria-selected="false">Recent</button>
     <button type="button" class="hb-tab" id="tab-todo" role="tab" data-tab="todo" aria-controls="todo" aria-selected="false">To do</button>
     <button type="button" class="hb-tab" id="tab-lore" role="tab" data-tab="lore" aria-controls="lore" aria-selected="false">Lore</button>
     <button type="button" class="hb-tab" id="tab-profile" role="tab" data-tab="profile" aria-controls="profile" aria-selected="false">Profile</button>
-    <button type="button" class="hb-tab" id="tab-brief" role="tab" data-tab="brief" aria-controls="brief" aria-selected="false">Brief</button>
+    <button type="button" class="hb-tab" id="tab-brief" role="tab" data-tab="brief" aria-controls="brief" aria-selected="false">Huddle</button>
   </nav>
 
-  <section class="hb-card" id="jobs" role="tabpanel" aria-labelledby="tab-jobs">
+  <section class="hb-card hb-start" id="start" role="tabpanel" aria-labelledby="tab-start">
+    <p class="hb-lede">HUMBLEBRAG is a small crew of helpers that gets to know your career, finds roles that fit, and helps you apply with confidence. Most people undersell themselves. This crew is in your corner.</p>
+    <div class="hb-next" id="next-step"><b>Next step</b><span data-draw="next" data-source="hq_state">—</span></div>
+
+    <section id="crew" aria-labelledby="crew-h">
+      <h2 class="hb-h2" id="crew-h">Meet your crew</h2>
+      <p class="hb-note" style="margin:0 0 var(--cds-gap-sm)">Talk to any of them by name, in any chat. They all work from this HQ, so nothing gets lost.</p>
+      <div class="hb-crew">
+        <article class="hb-helper" style="--hb-h: var(--hb-c1)"><span class="hb-hname">HUMBLEBRAG</span><span class="hb-hjob">Your guide</span><span class="hb-hexp">Start here</span><span>Sets things up, knows where you're at, and suggests the next step.</span><span class="hb-hsay">Say <q>What should I do next?</q></span></article>
+        <article class="hb-helper" style="--hb-h: var(--hb-c2)"><span class="hb-hname">LORE</span><span class="hb-hjob">Your historian</span><span class="hb-hexp">Library Of Real Experience</span><span>Interviews you about your past roles and turns your work into strong stories.</span><span class="hb-hsay">Say <q>LORE, let's talk about my last role.</q></span></article>
+        <article class="hb-helper" style="--hb-h: var(--hb-c3)"><span class="hb-hname">BARD</span><span class="hb-hjob">Your writer</span><span class="hb-hexp">Builds Applications from Real Deeds</span><span>Writes your CV, cover letters and answers from your stories, in your voice.</span><span class="hb-hsay">Say <q>BARD, tailor my CV for this role.</q></span></article>
+        <article class="hb-helper" style="--hb-h: var(--hb-c4)"><span class="hb-hname">SCOUT</span><span class="hb-hjob">Your tracker</span><span class="hb-hexp">Searches, Collects Openings, Updates Tracker</span><span>Finds roles, keeps your jobs list current, and helps fill in forms.</span><span class="hb-hsay">Say <q>SCOUT, find me some roles.</q></span></article>
+        <article class="hb-helper" style="--hb-h: var(--hb-c5)"><span class="hb-hname">CHAMP</span><span class="hb-hjob">Your coach</span><span class="hb-hexp">Coaching, Hype, Advice, Matching, Prep</span><span>Ranks how well roles fit, coaches your pitch and preps you for interviews.</span><span class="hb-hsay">Say <q>CHAMP, which should I go for first?</q></span></article>
+      </div>
+      <div class="hb-arrows" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="hb-hub"><b>This HQ</b><span class="hb-note">Jobs</span><span class="hb-note">·</span><span class="hb-note">Lore</span><span class="hb-note">·</span><span class="hb-note">Profile</span><span class="hb-note">·</span><span class="hb-note">Huddle</span><span class="hb-note" style="flex-basis:100%">Every helper reads it before it works and writes back what it learns. Start a new chat any time, even one just for a single job, and it picks up where you left off.</span></div>
+    </section>
+
+    <section id="journey" aria-labelledby="journey-h">
+      <h2 class="hb-h2" id="journey-h">Your journey</h2>
+      <p class="hb-note" style="margin:0 0 var(--cds-gap-sm)">First, a one-off setup, done at your own pace over a few sittings.</p>
+      <ol class="hb-track" data-draw="track" data-source="hq_state">
+        <li class="hb-step" data-step="install"><b>Install</b><span class="hb-who">You</span></li>
+        <li class="hb-step" data-step="cv"><b>Share your CV</b><span class="hb-who">HUMBLEBRAG</span></li>
+        <li class="hb-step" data-step="profile"><b>Your profile</b><span class="hb-who">HUMBLEBRAG</span></li>
+        <li class="hb-step" data-step="timeline"><b>Your timeline</b><span class="hb-who">LORE</span></li>
+        <li class="hb-step" data-step="stories"><b>Story sessions</b><span class="hb-who">LORE</span></li>
+        <li class="hb-step" data-step="documents"><b>Base CV and letter</b><span class="hb-who">BARD</span></li>
+      </ol>
+      <p class="hb-note" style="margin:var(--cds-gap-md) 0 var(--cds-gap-sm)">Then, for as long as you're looking, a loop you can run as often as you like:</p>
+      <ol class="hb-loop">
+        <li style="--hb-h: var(--hb-c4)"><b>Find</b><small>SCOUT</small></li>
+        <li style="--hb-h: var(--hb-c5)"><b>Rank</b><small>CHAMP</small></li>
+        <li style="--hb-h: var(--hb-c3)"><b>Tailor</b><small>BARD</small></li>
+        <li><b>Apply</b><small>You</small></li>
+        <li style="--hb-h: var(--hb-c5)"><b>Interview</b><small>CHAMP and LORE</small></li>
+      </ol>
+    </section>
+  </section>
+
+  <section class="hb-card" id="jobs" role="tabpanel" aria-labelledby="tab-jobs" hidden>
     <h2 class="hb-h">Before you apply, search here</h2>
     <div class="hb-controls">
       <input class="hb-input hb-search" type="search" placeholder="Company or job title…" aria-label="Search company or job title">
@@ -169,8 +257,8 @@
   </section>
 
   <section class="hb-card" id="brief" role="tabpanel" aria-labelledby="tab-brief" hidden>
-    <h2 class="hb-h">The Brief</h2>
-    <p class="hb-sub hb-note">Where things stand. Every HUMBLEBRAG chat reads this before it works and keeps it up to date. Edit any section yourself.</p>
+    <h2 class="hb-h">The Huddle</h2>
+    <p class="hb-sub hb-note">Where things stand: the shared notes that keep every HUMBLEBRAG chat in sync, including chats you start for individual jobs. Each reads this before it works and updates it as things change. Edit any section yourself.</p>
     <form class="hb-form" data-for="brief" hidden>
       <label>Editing <select class="dash-select hb-fsel" data-draw="brief-sel" data-source="brief" aria-label="Section to edit"></select></label>
       <label>Text <textarea class="hb-input hb-ftext" aria-label="Section text"></textarea></label>
@@ -434,9 +522,10 @@ dash.draw('lore', (el) => {
 
 for (const sel of document.querySelectorAll('.hb-theme')) sel.addEventListener('change', () => { hbState.theme = sel.value; dash.draw('lore'); });
 
-// Markdown for Brief and Profile sections
+// Markdown for Huddle and Profile sections
 window.hbEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 window.hbInline = (s) => hbEsc(s)
+  .replace(/\[todo\]/gi, '<span class="hb-pip">To do</span>')
   .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
   .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (m, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
 window.hbMd = (src) => {
@@ -491,14 +580,14 @@ function hbDrawSections(source, empty) {
     const secs = hbSections(source);
     if (!secs.length) { el.textContent = empty; return; }
     el.innerHTML = secs.map((s) => `<section class="hb-sec" id="${source}-${hbEsc(s.id)}">
-        <div class="hb-shead"><h3>${hbEsc(s.title || s.id)}</h3><button type="button" class="hb-btn" data-edit="${hbEsc(s.id)}">Edit</button></div>
+        <div class="hb-shead"><h3>${hbEsc(s.title || s.id)}</h3>${s.status === 'todo' ? '<span class="hb-pip">To do</span>' : s.status === 'done' ? '<span class="hb-pip hb-pip-done">Done</span>' : ''}<button type="button" class="hb-btn" data-edit="${hbEsc(s.id)}">Edit</button></div>
         <div class="hb-md">${hbMd(s.body)}</div>
         ${s.updated ? `<p class="hb-note">Updated ${hbEsc(hbAt(s.updated))}${s.by ? ' by ' + hbEsc(s.by) : ''}</p>` : ''}
       </section>`).join('');
     for (const btn of el.querySelectorAll('[data-edit]')) btn.addEventListener('click', () => hbEdit(source, btn.dataset.edit));
   };
 }
-dash.draw('brief', hbDrawSections('brief', 'The Brief is empty. Ask HUMBLEBRAG to set it up.'));
+dash.draw('brief', hbDrawSections('brief', 'The Huddle is empty. Ask HUMBLEBRAG to set it up.'));
 dash.draw('profile', hbDrawSections('profile', 'Your profile is empty. Ask HUMBLEBRAG to set it up.'));
 
 function hbDrawSel(source) {
@@ -534,7 +623,7 @@ for (const f of document.querySelectorAll('.hb-form')) {
 
 // Tabs and filters
 window.hbShowTab = (id, link) => {
-  const ids = ['jobs', 'recent', 'todo', 'lore', 'profile', 'brief'];
+  const ids = ['start', 'jobs', 'recent', 'todo', 'lore', 'profile', 'brief'];
   if (!ids.includes(id)) return;
   for (const p of document.querySelectorAll('[role=tabpanel]')) p.hidden = p.id !== id;
   for (const t of document.querySelectorAll('.hb-tab')) {
@@ -574,5 +663,47 @@ hbTabs.forEach((t, i) => {
     next.focus(); hbShowTab(next.dataset.tab, true);
   });
 });
-if (location.hash) hbShowTab(location.hash.slice(1), false);
+// HQ state: palette, progress and which tab to show (written by the helpers)
+const HB_STEPS = ['install', 'cv', 'profile', 'timeline', 'stories', 'documents'];
+window.hbStateDoc = (id) => { const d = dash.data('hq_state'); return d.status === 'ok' ? (d.data.find((x) => x.id === id) || null) : null; };
+window.hbProgress = () => { const p = hbStateDoc('progress'); return (p && p.steps && typeof p.steps === 'object') ? p.steps : {install: 'done', cv: 'current'}; };
+
+dash.draw('next', (el) => {
+  const p = hbStateDoc('progress');
+  el.textContent = (p && p.next) || 'Say "Start HUMBLEBRAG" in a chat, and share your CV.';
+});
+
+dash.draw('track', (el) => {
+  const steps = hbProgress();
+  for (const li of el.querySelectorAll('.hb-step')) {
+    const st = steps[li.dataset.step] || 'todo';
+    li.classList.toggle('hb-done', st === 'done');
+    li.classList.toggle('hb-current', st === 'current');
+  }
+});
+
+let hbViewAt = null, hbLanded = false;
+dash.onData(() => {
+  const d = dash.data('hq_state');
+  if (d.status !== 'ok') return;
+  const theme = hbStateDoc('theme');
+  const root = document.getElementById('hq');
+  const cs = theme && Array.isArray(theme.colours) ? theme.colours.filter((c) => /^#[0-9a-fA-F]{6}$/.test(c)) : [];
+  if (root && cs.length) {
+    for (let i = 0; i < 6; i++) root.style.setProperty(`--hb-c${i + 1}`, cs[i % cs.length]);
+    root.style.setProperty('--hb-stripe', `linear-gradient(90deg, ${(cs.length > 1 ? cs : [cs[0], cs[0]]).join(', ')})`);
+  }
+  const view = hbStateDoc('view');
+  if (view && view.tab && view.at && view.at !== hbViewAt) {
+    const fresh = hbViewAt !== null || (Date.now() - new Date(view.at).getTime() < 10 * 60 * 1000);
+    hbViewAt = view.at;
+    if (fresh) { hbShowTab(view.tab, false); hbLanded = true; return; }
+  }
+  if (!hbLanded) {
+    hbLanded = true;
+    if (location.hash) { hbShowTab(location.hash.slice(1), false); return; }
+    const steps = hbProgress();
+    if (HB_STEPS.every((k) => steps[k] === 'done')) hbShowTab('jobs', false);
+  }
+});
 </script>

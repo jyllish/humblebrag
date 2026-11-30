@@ -25,6 +25,8 @@ Everything personal (your profile, your stories, your jobs) lives in one private
 
 ## Install
 
+**Easiest:** drop `humblebrag-bundle.zip` into a new Claude chat and say "Help me install these and start HUMBLEBRAG". Claude will walk you through the steps below.
+
 1. Get the five skill ZIPs: either download them from the project's releases, or build them yourself with `python3 tools/package.py` (they appear in `dist/`).
 2. In Claude, open the skills settings. In most accounts that's **Settings → Capabilities**, in the Skills section; in newer layouts it's **Customize → Skills** in the left sidebar. Choose to upload a skill (in the newer layout: **+ → Create skill → Upload a skill**), and upload each ZIP: `humblebrag.zip`, `humblebrag-lore.zip`, `humblebrag-bard.zip`, `humblebrag-scout.zip`, `humblebrag-champ.zip`.
 3. Make sure all five are switched on.

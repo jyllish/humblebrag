@@ -4,7 +4,7 @@
 
 A set of Claude skills for running a job search with a champion in your corner. It interviews you about your career, keeps your stories in a library, writes applications from them in your voice, finds and tracks roles, and coaches you through interviews.
 
-**New here? Read [HOW-TO.md](HOW-TO.md).**
+**New here? Read [HOW-TO.md](HOW-TO.md).** To share it with someone, send them `dist/humblebrag-bundle.zip` and have them drop it into a Claude chat.
 
 ## How it fits together
 

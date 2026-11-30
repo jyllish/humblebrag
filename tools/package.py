@@ -41,6 +41,14 @@ def main():
             for f in sorted(SHARED.glob("*.md")):
                 z.write(f, pathlib.Path(skill.name) / "references" / f.name)
         print(f"{out.relative_to(ROOT)}  ({out.stat().st_size // 1024} KB)")
+    bundle = DIST / "humblebrag-bundle.zip"
+    with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(DIST.glob("humblebrag*.zip")):
+            if f != bundle:
+                z.write(f, f.name)
+        for name in ("START-HERE.md", "HOW-TO.md"):
+            z.write(ROOT / name, name)
+    print(f"{bundle.relative_to(ROOT)}  ({bundle.stat().st_size // 1024} KB): the one file to share")
 
 
 if __name__ == "__main__":

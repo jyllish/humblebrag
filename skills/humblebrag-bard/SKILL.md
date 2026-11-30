@@ -23,10 +23,11 @@ If the Lore is thin (fewer than about three solid stories for their recent roles
    - experience, most recent first: one result-led line per story, plus a role line or two where there's no story
    - skills grouped by label, using the words their target ads use
    - education and extras (work rights as the Profile describes them, languages, certifications)
-3. **Show them the words first**, as plain text in the chat. Ask what feels off. Notice what they change and update the Profile's `voice` notes.
-4. **Build the PDFs** with `templates/build.py`, using a theme from the Profile's `look` colours (also in `data/hq/state/theme`). Copy `templates/` into your working folder first. Check every page by rendering it to an image and looking at it: nothing cut off, page count right for their market (usually one to two pages for a CV, one for a letter), colours as they chose.
-5. **Deliver:** send the PDF and the plain-text copy. If they'd like an editable version, make a Docs artifact with the same content (it exports to Word and PDF). If their computer is connected and they'd like files saved there, save them to the folder they choose.
-6. **Record it:** add the documents to the Huddle's `docs` section (what, version, date, where), mark the `documents` step done in `data/hq/state/progress`, tick the journey item, and log it. Save the final `cv.json`, `letter.json` and `theme.json` content in the Huddle's `docs` section or as a Docs artifact, so later chats can tailor from it without starting over.
+3. **Ask about style**, just before you build: any fonts they like, CV styles they love or hate, or a CV they've admired. Record it in the Profile's Branding (`look`) section.
+4. **Show them the words first**, as plain text in the chat. Ask what feels off. Notice what they change and update the Profile's `voice` notes.
+5. **Build the PDFs** with `templates/build.py`, using a theme from the Profile's `look` colours (also in `data/hq/state/theme`). Copy `templates/` into your working folder first. Check every page by rendering it to an image and looking at it: nothing cut off, page count right for their market (usually one to two pages for a CV, one for a letter), colours as they chose.
+6. **Deliver:** send the PDF and the plain-text copy. If they'd like an editable version, make a Docs artifact with the same content (it exports to Word and PDF). If their computer is connected and they'd like files saved there, save them to the folder they choose.
+7. **Record it:** add the documents to the Huddle's `docs` section (what, version, date, where), mark the `documents` step done in `data/hq/state/progress`, tick the journey item, and log it. Save the final `cv.json`, `letter.json` and `theme.json` content in the Huddle's `docs` section or as a Docs artifact, so later chats can tailor from it without starting over.
 
 ## Tailoring for a role
 

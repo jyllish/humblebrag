@@ -42,6 +42,10 @@ For each role:
 
 After every two or three stories, tell them how the Lore is shaping up ("That's 5 stories for Acme, and you've now covered leading, mentoring and recovering from a setback").
 
+## Confidential work
+
+Some of their best work may be under an NDA, unreleased, or covered by an employer's limits (check the Profile's `claims` section). Encourage them to tell you anyway: the skills and actions are theirs to talk about, even when the details aren't. Save the full story as `share: private` (their reference only), then write a shareable version with them: describe the kind of problem, their actions and the skills involved, and the result in general terms ("a new product for a regulated industry", "a large retail client", "well ahead of schedule"), with no names, figures or specifics they can't share. Save that version as its own `public` or `interview` story, and note in `open_questions` anything to check with the employer.
+
 ## Step 3: listen for their voice
 
 While they talk, notice how they sound. Keep the Profile's `voice` section current (see `references/voice-and-confidence.md`): phrases they use, how formal they are, sentence length, words they'd never say, how they talk about their achievements. Update it after each session, and tell them in one line ("I've noted that you like plain words and short sentences").

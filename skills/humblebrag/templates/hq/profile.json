@@ -7,26 +7,26 @@
  },
  "market": {
   "title": "Market",
-  "order": 2,
+  "order": 3,
   "body": "Where you're applying, the job sites you use, language and spelling, date format, currency, how to describe your work rights, and local conventions.",
   "status": "todo"
  },
  "targets": {
   "title": "What you're looking for",
-  "order": 3,
+  "order": 4,
   "body": "Role titles, seniority, industries (yes and no), company size or stage, work type and limits, locations and commute, contract or permanent, salary (optional), dealbreakers.",
   "status": "todo"
  },
  "mail": {
   "title": "Mail",
-  "order": 4,
+  "order": 5,
   "body": "How SCOUT hears about updates: Gmail (connected), another inbox, or you tell it.",
   "status": "todo"
  },
  "look": {
-  "title": "Look",
-  "order": 5,
-  "body": "Your colours for documents (up to six, in order), font preference, and anything you love or hate in CV design.",
+  "title": "Branding",
+  "order": 2,
+  "body": "Your colours (up to six, in order). Your HQ, CV and documents all use them. BARD asks about fonts and CV style later, before it builds your CV.",
   "status": "todo"
  },
  "voice": {
@@ -36,9 +36,9 @@
   "status": "todo"
  },
  "claims": {
-  "title": "What not to claim",
+  "title": "What not to claim, and what to keep private",
   "order": 7,
-  "body": "Anything never to claim, and confidentiality limits by employer.",
+  "body": "Corrections you've made (things that aren't quite right about you), and confidentiality limits by employer: unreleased projects, NDA work, client names, internal tools, results.",
   "status": "todo"
  },
  "answers": {

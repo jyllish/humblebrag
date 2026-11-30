@@ -26,7 +26,7 @@ window.hbEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;',
 // Every mention of a crew member gets its icon. Input must already be escaped.
 window.hbCrew = (html) => String(html).replace(/\b(HUMBLEBRAG|LORE|BARD|SCOUT|CHAMP)\b(?! HQ)/g, (m) => `<span class="hb-crewname" style="--hb-h: var(--hb-c${HB_CREW[m]})"><span class="hb-ic">${hbSvg(m)}</span>${m}</span>`);
 dash.draw('icon', (el) => { el.innerHTML = hbSvg(el.dataset.icon); });
-dash.draw('crewtext', (el) => { el.innerHTML = hbCrew(hbEsc(el.textContent)); });
+dash.draw('crewtext', (el) => { el.innerHTML = hbCrew(hbEsc(el.dataset.crew || '')); });
 window.hbState = {q: '', status: '', sort: 'date', theme: ''};
 
 dash.calc('summary', {

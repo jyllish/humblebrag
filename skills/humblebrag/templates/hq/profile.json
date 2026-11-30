@@ -26,7 +26,7 @@
  "look": {
   "title": "Branding",
   "order": 2,
-  "body": "Your colours, up to six hex codes in order, for example #1a86e6, #8a4cc4. Your HQ, CV and documents all use them.\n\n| Field | Your answer |\n| --- | --- |\n| Colours (hex codes) | [todo] |\n| Colours you'd never want | [todo] |\n\nBARD asks about fonts and CV style later, before it builds your CV.",
+  "body": "Up to six colours, in order. Your HQ, CV and documents all use them. Describe them however you like: names (\"teal\", \"coral\"), a mood, or hex codes. HUMBLEBRAG works out the hex codes and checks them with you.\n\n| Field | Your answer |\n| --- | --- |\n| Colours (names or hex codes) | #e0464b, #ea6a12, #c99a00, #2f9e63, #1a86e6, #8a4cc4 (the starting rainbow: keep it or change it) [todo] |\n| Colours you'd never want | [todo] |\n\nBARD asks about fonts and CV style later, before it builds your CV.",
   "status": "todo"
  },
  "voice": {

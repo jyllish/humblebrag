@@ -11,7 +11,14 @@
   "next": "Share your CV with HUMBLEBRAG, and it'll fill in most of your profile for you."
  },
  "theme": {
-  "colours": [],
+  "colours": [
+   "#e0464b",
+   "#ea6a12",
+   "#c99a00",
+   "#2f9e63",
+   "#1a86e6",
+   "#8a4cc4"
+  ],
   "font": ""
  }
 }

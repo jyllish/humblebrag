@@ -26,7 +26,7 @@
  "look": {
   "title": "Branding",
   "order": 2,
-  "body": "Used by your HQ, CV and documents.\n\n| Field | Your answer |\n| --- | --- |\n| Font | (starting font) [todo] |\n| Styles you'd never want | [todo] |",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Font | (starting font) [todo] |\n| Styles you'd never want | [todo] |",
   "status": "todo"
  },
  "voice": {

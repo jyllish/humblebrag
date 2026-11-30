@@ -42,6 +42,19 @@ For each role:
 
 After every two or three stories, tell them how the Lore is shaping up ("That's 5 stories for Acme, and you've now covered leading, mentoring and recovering from a setback").
 
+## Stories they've already written
+
+If they have a portfolio, case studies, award entries or performance reviews, ask for them (a link, a file or a pasted page). Written-up work is a head start, not a finished story: map it into the story fields, then play it back and ask what's missing or out of date.
+
+- **The summary** (Situation, Task, Action, Result in a sentence or two each) goes in the STAR fields, and the one-line summary in `headline`.
+- **The long version** goes in `chapters`: one `{part, heading, body}` per section, in STAR order. Keep their headings and their words.
+- **Results with numbers** go in `stats` as `{figure, label}`, and also as plain `metrics`.
+- **Facts** (year, product, audience, who they worked with) go in their own fields.
+- **Pictures** they want kept: upload them to the HQ and add `figures` as `{src, caption, part}`. Never add a picture of work they can't share.
+- Note where it came from in `source`, so BARD and CHAMP know it's already public.
+
+Role pages map the same way: `summary`, `hired_to`, `key_wins`, `moved_on`, `reported_to`, `led` and `worked_with` on the role.
+
 ## Confidential work
 
 Some of their best work may be under an NDA, unreleased, or covered by an employer's limits (check the Profile's `claims` section). Encourage them to tell you anyway: the skills and actions are theirs to talk about, even when the details aren't. Save the full story as `share: private` (their reference only), then write a shareable version with them: describe the kind of problem, their actions and the skills involved, and the result in general terms ("a new product for a regulated industry", "a large retail client", "well ahead of schedule"), with no names, figures or specifics they can't share. Save that version as its own `public` or `interview` story, and note in `open_questions` anything to check with the employer.

@@ -27,7 +27,7 @@ Every document you write gets `updated` (UTC ISO time) and `by` (your helper's n
 
 ### Profile sections
 
-Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (not done or not confirmed yet: the page shows a To do pip) or `done` (confirmed with them). Sections start as tables of fields with `[todo]` answers, so people can fill the Profile in themselves; keep the table and replace each `[todo]` with the answer. Each row and section has a status menu (To do, Done, Clear) the person can use themselves; the page keeps `status` in step. Inside a body, put `[todo]` after any single item still to confirm; the page shows it as a pip, so don't write "(to confirm)" in words. Sections are with `body` in simple markdown (see the Huddle rules below). Section ids:
+Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (not done or not confirmed yet: the page shows a To do pip) or `done` (confirmed with them). Sections start as tables of fields with `[todo]` answers, so people can fill the Profile in themselves; keep the table and replace each `[todo]` with the answer. Each row and section has a status menu (To do, Done, Clear) the person can use themselves; the page keeps `status` in step. Inside a body, put `[todo]` after any single item still to confirm; the page shows it as a pip, so don't write "(to confirm)" in words. Sections are with `body` in simple markdown (see the Huddle rules below). The page shows under each section heading which helper uses it and for what, so don't write that into the body. Section ids:
 
 - `basics`: name as it should appear, LinkedIn URL (ask for it if the CV doesn't include it), preferred name, pronouns if they want them shown, email, phone, city or region, links (LinkedIn, portfolio, GitHub).
 - `market`: their field or profession, country or countries they're applying in, job sites they use, language and spelling (for example British, American or Australian English), date format, currency, how to describe their work rights, and any local application conventions they mention (photo or no photo, CV or résumé, page length).
@@ -41,7 +41,7 @@ Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (n
 ### Roles
 
 `data/lore/roles/<id>` (id: a short slug like `acme-2021`):
-`{employer, title, earlier_titles, start, end, location, work_type, team, scope, summary, order, updated, by}`. `start` and `end` are `YYYY-MM` (end empty for current). `order` is 1 for the most recent.
+`{employer, title, earlier_titles, start, end, location, work_type, team, scope, summary, order, updated, by}`, plus, if they have them, `hired_to`, `key_wins`, `moved_on`, `reported_to`, `led` and `worked_with` (shown under "The role"). `start` and `end` are `YYYY-MM` (end empty for current). `order` is 1 for the most recent.
 
 ### Stories
 
@@ -68,6 +68,7 @@ Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (n
 - `share`: `public` (fine in a CV or letter), `interview` (fine to say, not to write), `private` (for their own reference only).
 - `strength`: 1 (sketchy: needs more detail), 2 (solid), 3 (strong: clear action, result and a number).
 - `open_questions`: what LORE still wants to ask. It comes back to these.
+- Optional, for a story told at length (from a portfolio, say): `headline` (one line), `year`, `product`, `audience` (list), `worked_with`, `stats` (`[{figure, label}]`, shown as big numbers), `chapters` (`[{part: situation|task|action|result, heading, body}]`, paragraphs split by a blank line; the story then shows full width with "The full story"), `figures` (`[{src: "/_blob/…", caption, part}]`, uploaded to the HQ), `related` (story ids) and `source`.
 
 ### Huddle sections
 

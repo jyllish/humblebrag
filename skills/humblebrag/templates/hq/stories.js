@@ -1,6 +1,6 @@
 // Stories: the story library. A list of stories grouped by role with a tag filter, and a page for each story.
 // Tags come in facets, in rainbow order; LORE's themes are the Strengths facet.
-const HB_FACETS = [['company', 'Company', 'var(--hb-c1)'], ['industry', 'Industry', 'var(--hb-c2)'], ['role', 'Role', 'var(--hb-c3)'], ['stage', 'Stage', 'var(--hb-c4)'], ['tech', 'Tech', 'var(--hb-c5)'], ['theme', 'Theme', 'var(--hb-c6)'], ['strengths', 'Strengths', 'var(--color-fg-muted)']];
+const HB_FACETS = [['company', 'Company', 'var(--hb-c1)'], ['industry', 'Industry', 'var(--hb-c2)'], ['role', 'Role', 'var(--hb-c3)'], ['stage', 'Stage', 'var(--hb-c4)'], ['tools', 'Tools', 'var(--hb-c5)'], ['theme', 'Theme', 'var(--hb-c6)'], ['strengths', 'Strengths', 'var(--color-fg-muted)']];
 const HB_PARTS = [['situation', 'Situation'], ['task', 'Task'], ['action', 'Action'], ['result', 'Result']];
 const HB_STRENGTH = {1: 'Sketchy: needs more detail', 2: 'Solid', 3: 'Strong'};
 const HB_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -18,7 +18,7 @@ window.hbStoryTags = (s, roles) => {
   const r = roles.find((x) => x.id === s.role);
   const out = [], seen = new Set();
   for (const [f] of HB_FACETS) {
-    let list = f === 'strengths' ? hbArr(s.themes) : hbArr(t[f]);
+    let list = f === 'strengths' ? hbArr(s.themes) : f === 'tools' ? [...hbArr(t.tools), ...hbArr(t.tech)] : hbArr(t[f]);
     if (f === 'company' && !list.length && r && r.employer) list = [r.employer];
     for (const n of list) { const k = f + ':' + n; if (n && !seen.has(k)) { seen.add(k); out.push([f, String(n)]); } }
   }

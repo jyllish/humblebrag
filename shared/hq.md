@@ -54,7 +54,7 @@ Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (n
   "situation": "...", "task": "...", "action": "...", "result": "...",
   "metrics": ["Cut invoice errors from ~200 to 12 a month"],
   "themes": ["led", "influence", "recovery"],
-  "tags": {"industry": ["Fintech"], "role": ["Team lead"], "stage": ["Scale-up"], "tech": ["Payments"], "theme": ["Onboarding"]},
+  "tags": {"industry": ["Fintech"], "role": ["Team lead"], "stage": ["Scale-up"], "tools": ["Payments"], "theme": ["Onboarding"]},
   "skills": ["stakeholder management", "data migration"],
   "keywords": ["billing", "Stripe", "migration"],
   "share": "public",
@@ -66,7 +66,7 @@ Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (n
 ```
 
 - `themes` are the story's **Strengths tags** (what it proves about them), from the list in LORE's prompt bank: led, mentored, compromise, conflict, recovery, learned, influence, impact, initiative, customer, efficiency, quality, change, ambiguity, recognition.
-- `tags` hold the other tag facets, in this order: `company` (leave it out: the page takes it from the role's employer), `industry`, `role` (their part in it, such as Team lead or Design practitioner), `stage` (the company's or product's stage, such as New product or Scale-up), `tech` and `theme` (what the work was about, such as Accessibility or Pricing). Each is a list of short names in sentence case. The Stories tab shows every tag and filters by them, so reuse a name that's already in use rather than coining a near-duplicate.
+- `tags` hold the other tag facets, in this order: `company` (leave it out: the page takes it from the role's employer), `industry`, `role` (their part in it, such as Team lead or Design practitioner), `stage` (the company's or product's stage, such as New product or Scale-up), `tools` (tools, technology and methods, such as Figma, Payments or Salesforce) and `theme` (what the work was about, such as Accessibility or Pricing). Each is a list of short names in sentence case. The Stories tab shows every tag and filters by them, so reuse a name that's already in use rather than coining a near-duplicate.
 - `share`: `public` (fine in a CV or letter), `interview` (fine to say, not to write), `private` (for their own reference only).
 - `strength`: 1 (sketchy: needs more detail), 2 (solid), 3 (strong: clear action, result and a number).
 - `open_questions`: what LORE still wants to ask. It comes back to these.
@@ -126,7 +126,7 @@ To change it: read the `apps` dataset and the CSV it points to, merge your chang
 `data/hq/state/<id>`:
 
 - `progress`: `{steps: {install, cv, profile, timeline, stories, documents}, next}`. Each step is `done`, `current` or `todo`; exactly one is `current` while setup is under way. `next` is one friendly sentence naming the next step and who does it. The Start here tab draws the journey from this. Update it whenever a step starts or finishes.
-- `theme`: `{colours: ["#hex", …up to six], bg_light, bg_dark, font, font_files: [{url, weight, style}]}`. The source of truth for their colours, backgrounds and font. In the HQ, colours one to five belong to HUMBLEBRAG, LORE, BARD, SCOUT and CHAMP, and the sixth is the accent for buttons, links and highlights, so order them with that in mind; the HQ and BARD both read it. Turn colour names or a mood into hex yourself. `font_files` are optional font files uploaded to the HQ as assets (`/_blob/...`), for fonts most computers don't have: only for fonts whose licence allows it (most Google Fonts are open-licensed). Write it as soon as they choose.
+- `theme`: `{colours: ["#hex", …up to six], bg_light, bg_dark, font, font_files: [{url, weight, style}]}`. The source of truth for their colours, backgrounds and font. In the HQ, colours one to five belong to HUMBLEBRAG, LORE, BARD, SCOUT and CHAMP, and the sixth is the accent for buttons, links and highlights, so order them with that in mind. With fewer than six, the crew share them in turn and the last one is the accent; the HQ and BARD both read it. Turn colour names or a mood into hex yourself. `font_files` are optional font files uploaded to the HQ as assets (`/_blob/...`), for fonts most computers don't have: only for fonts whose licence allows it (most Google Fonts are open-licensed). Write it as soon as they choose.
 - `view`: `{tab, at}`. See below.
 
 ## Show your work

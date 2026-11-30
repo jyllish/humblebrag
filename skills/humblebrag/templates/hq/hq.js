@@ -450,6 +450,9 @@ window.hbThemeColours = () => {
   const cs = Array.isArray(t.colours) ? t.colours.map(hbToHex).filter(Boolean) : [];
   return cs.length ? cs.slice(0, 6) : hbLookRow(/^\s*\|\s*colou?rs \(/i).split(/[,;]+/).map(hbToHex).filter(Boolean).slice(0, 6);
 };
+// Colours one to five are the crew's, the sixth is the accent. With fewer than six, the crew share them in turn and the accent is the last one.
+const HB_SLOT = ['HUMBLEBRAG', 'LORE', 'BARD', 'SCOUT', 'CHAMP', 'Accent'];
+window.hbSix = (cs) => cs.length ? [0, 1, 2, 3, 4].map((i) => cs[i % cs.length]).concat(cs[cs.length - 1]) : [];
 window.hbBg = (k) => hbToHex(hbTheme()['bg_' + k]) || hbToHex(hbLookRow(k === 'light' ? /^\s*\|\s*light background/i : /^\s*\|\s*dark background/i).split(/[,;]/)[0]);
 window.hbThemeFont = () => {
   const raw = hbLookRow(/^\s*\|\s*fonts?\b/i) || hbTheme().font || '';
@@ -460,7 +463,7 @@ window.hbSaveTheme = async (key, value) => {
   const db = await claude.use('db');
   if (!db) throw new Error('no db');
   const t = hbTheme();
-  const cs = (Array.isArray(t.colours) && t.colours.length ? t.colours : HB_DEF.colours).slice(0, 6);
+  const cs = hbSix((Array.isArray(t.colours) && t.colours.length ? t.colours : HB_DEF.colours).slice(0, 6));
   const patch = /^c\d$/.test(key) ? {colours: cs.map((c, i) => i === Number(key.slice(1)) ? value : c)} : {['bg_' + key]: value};
   await db.doc('data/hq/state/theme').update(patch);
 };
@@ -469,9 +472,9 @@ window.hbBrandTiles = () => {
   const cs = chosen.length ? chosen : HB_DEF.colours;
   const tile = (key, c, label) => `<label class="hb-swatch"><span style="background:${hbEsc(c)}"></span>${hbEsc(label || c)}<input type="color" value="${hbEsc(c)}" data-col="${key}" aria-label="Change ${hbEsc(label || 'colour')}"></label>`;
   const bl = hbBg('light') || HB_DEF.bg_light, bd = hbBg('dark') || HB_DEF.bg_dark;
-  return `<div class="hb-brand"><div class="hb-brand-g"><b>Brand colours</b><div class="hb-swatches">${cs.map((c, i) => tile('c' + i, c)).join('')}</div></div>`
+  return `<div class="hb-brand"><div class="hb-brand-g"><b>Brand colours</b><div class="hb-swatches">${hbSix(cs).map((c, i) => tile('c' + i, c, HB_SLOT[i] + ' ' + c)).join('')}</div></div>`
     + `<div class="hb-brand-g"><b>Background colours</b><div class="hb-swatches">${tile('light', bl, 'Light ' + bl)}${tile('dark', bd, 'Dark ' + bd)}</div></div></div>`
-    + '<p class="hb-note" style="margin:0 0 var(--cds-gap-sm)">Click a colour to change it.<br>The light background is also your CV paper.</p>';
+    + '<p class="hb-note" style="margin:0 0 var(--cds-gap-sm)">Click a colour to change it.<br>The first five belong to the crew, and the last is the accent for buttons, links and highlights.<br>The light background is also your CV paper.</p>';
 };
 window.hbSwatches = () => hbBrandTiles();
 let hbFontsDone = '';
@@ -518,7 +521,7 @@ dash.draw('theme', (el) => {
   const cs = hbThemeColours();
   const v = [];
   if (cs.length) {
-    for (let i = 0; i < 6; i++) v.push(`--hb-c${i + 1}: ${cs[i % cs.length]};`);
+    hbSix(cs).forEach((c, i) => v.push(`--hb-c${i + 1}: ${c};`));
     v.push(`--hb-stripe: linear-gradient(90deg, ${(cs.length > 1 ? cs : [cs[0], cs[0]]).join(', ')});`);
   }
   const bl = hbBg('light'), bd = hbBg('dark');

@@ -60,7 +60,7 @@ Role pages map the same way: `summary`, `hired_to`, `key_wins`, `moved_on`, `rep
 Every story gets tags, like the ones on a portfolio site, so the person (and BARD and CHAMP) can find the right story fast.
 
 - **Strengths** (`themes`): what the story proves about them, from the prompt bank's list.
-- **The other facets** (`tags`): industry, their role in it, the stage, tech, and what the work was about. See `references/hq.md`. Tag from what they told you, not from guesses; ask if you're unsure ("Would you call that a scale-up?").
+- **The other facets** (`tags`): industry, their role in it, the stage, tools, and what the work was about. See `references/hq.md`. Tag from what they told you, not from guesses; ask if you're unsure ("Would you call that a scale-up?").
 - Grow the tag set with them. Reuse a tag that's already in use before making a new one, and keep names short and in sentence case.
 - **Tidy up now and then.** After every few sessions, or when a facet passes about 15 tags or two tags look alike, suggest a short tidy-up in one message: tags to merge, rename, move to another facet, or drop because they're on only one story and say little. Treat it as a quick collaboration ("Shall I fold *Platform* into *Platform APIs*?"), apply only what they agree to, across every story in one write, and note it in the Huddle's `log`.
 

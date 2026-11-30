@@ -668,7 +668,9 @@ hbTabs.forEach((t, i) => {
 // The palette is the hex colours in the Profile's Branding section, in order (so editing that section changes the HQ); else data/hq/state/theme.
 window.hbThemeColours = () => {
   const look = hbSections('profile').find((x) => x.id === 'look');
-  const fromLook = look ? (String(look.body || '').match(/#[0-9a-fA-F]{6}\b/g) || []) : [];
+  const body = look ? String(look.body || '') : '';
+  const row = body.split('\n').find((l) => /^\s*\|\s*colou?rs \(hex codes\)\s*\|/i.test(l));
+  const fromLook = (row !== undefined ? row.replace(/^\s*\|[^|]*\|/, '') : body).match(/#[0-9a-fA-F]{6}\b/g) || [];
   if (fromLook.length) return fromLook.slice(0, 6);
   const theme = hbStateDoc('theme');
   return theme && Array.isArray(theme.colours) ? theme.colours.filter((c) => /^#[0-9a-fA-F]{6}$/.test(c)) : [];

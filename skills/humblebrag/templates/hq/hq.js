@@ -543,7 +543,6 @@ dash.onData(() => {
   }
   if (!hbLanded) {
     hbLanded = true;
-    if (location.hash) { hbShowTab(location.hash.slice(1), false); return; }
     const steps = hbProgress();
     if (HB_STEPS.every((k) => steps[k] === 'done')) hbShowTab('jobs', false);
   }

@@ -40,7 +40,8 @@ When they (or SCOUT) bring you a role:
 4. Write the cover letter: why this role and company (specific, not flattery), two or three proof points mapped to what they asked for, a confident close. One page. In their voice.
 5. Answer any application questions using `references/writing.md` (STAR answers, word or character limits counted).
 6. Show them the words first, then build. Name files clearly (`<name>-<company>-cv.pdf`).
-7. Add it to the tracker row's note (for example "Tailored CV and letter, 3 Dec") and the Huddle's `docs`.
+7. **Keep a copy** of each letter, tailored CV and answer in the Templates tab, under *Written for applications* (see `references/hq.md`): the approved text, the question word for word, the company, role and tracker id, and any PDF. Before writing a new answer, check there for one they've already approved for a similar question, and offer to start from it.
+8. Add it to the tracker row's note (for example "Tailored CV and letter, 3 Dec") and the Huddle's `docs`.
 
 ## Other writing
 

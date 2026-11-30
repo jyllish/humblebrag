@@ -167,6 +167,16 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 .hb-figs img { width: 100%; height: auto; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); }
 .hb-figs figcaption { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .hb-related { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); }
+.hb-h2-gap { margin-top: var(--cds-gap-lg); }
+.hb-written { display: flex; flex-direction: column; gap: var(--cds-gap-md); margin-top: var(--cds-gap-sm); }
+.hb-wgroup h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.hb-wlist { display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
+.hb-wcard { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); display: flex; flex-direction: column; gap: var(--cds-gap-xs); background: var(--color-bg); }
+.hb-wtop { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cds-gap-xs) var(--cds-gap-sm); }
+.hb-wtop b { font-weight: var(--cds-font-weight-medium); }
+.hb-wq { margin: 0; }
+.hb-wtext { white-space: pre-wrap; margin: var(--cds-gap-xs) 0 0; max-width: 70ch; }
+.hb-wcard details summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 .hb-role-sum { margin: 0 0 var(--cds-gap-sm); max-width: 70ch; }
 @media (max-width: 560px) {
   .hb-track { flex-direction: column; }
@@ -196,8 +206,8 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
   <nav class="hb-tabs" id="tabs" role="tablist" aria-label="Views">
     <button type="button" class="hb-tab hb-on" id="tab-start" role="tab" data-tab="start" aria-controls="start" aria-selected="true"><span class="hb-ic" data-draw="icon" data-icon="home"></span><span class="hb-tl">Start here</span></button>
     <button type="button" class="hb-tab" id="tab-recent" role="tab" data-tab="recent" aria-controls="recent" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="activity"></span><span class="hb-tl">Activity</span></button>
-    <button type="button" class="hb-tab" id="tab-jobs" role="tab" data-tab="jobs" aria-controls="jobs" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="jobs"></span><span class="hb-tl">Jobs</span></button>
     <button type="button" class="hb-tab" id="tab-todo" role="tab" data-tab="todo" aria-controls="todo" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="todo"></span><span class="hb-tl">To do</span></button>
+    <button type="button" class="hb-tab" id="tab-jobs" role="tab" data-tab="jobs" aria-controls="jobs" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="jobs"></span><span class="hb-tl">Jobs</span></button>
     <button type="button" class="hb-tab" id="tab-profile" role="tab" data-tab="profile" aria-controls="profile" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="profile"></span><span class="hb-tl">Profile</span></button>
     <button type="button" class="hb-tab" id="tab-lore" role="tab" data-tab="lore" aria-controls="lore" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="stories"></span><span class="hb-tl">Stories</span></button>
     <button type="button" class="hb-tab" id="tab-templates" role="tab" data-tab="templates" aria-controls="templates" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="file"></span><span class="hb-tl">Templates</span></button>
@@ -308,7 +318,11 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
   </section>
 
   <section class="hb-card" id="templates" role="tabpanel" aria-labelledby="tab-templates" hidden>
+    <h2 class="hb-h2">Your base documents</h2>
     <div class="hb-files" id="template-files" data-draw="templates" data-source="hq_templates"></div>
+    <h2 class="hb-h2 hb-h2-gap">Written for applications</h2>
+    <p class="hb-note hb-intro">Every cover letter and answer written for a job is kept here, so you can reuse the good ones.</p>
+    <div class="hb-written" data-draw="written" data-source="hq_templates"></div>
   </section>
 
   <section class="hb-card" id="brief" role="tabpanel" aria-labelledby="tab-brief" hidden>

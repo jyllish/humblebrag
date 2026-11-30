@@ -32,4 +32,4 @@ Never tick a declaration that isn't true. If a form asks something like "Have yo
 
 ## After they submit
 
-Move the row to **Applied** with today's date and a note on what was sent ("Tailored CV and letter; 2 questions answered"). If they'd like to follow up with a hiring manager or recruiter, BARD drafts it and they send it, after the applications are done.
+Save any answer you typed into the form that isn't already in the Templates tab, as BARD does (`references/hq.md`, *Written for applications*), word for word as submitted. Then move the row to **Applied** with today's date and a note on what was sent ("Tailored CV and letter; 2 questions answered"). If they'd like to follow up with a hiring manager or recruiter, BARD drafts it and they send it, after the applications are done.

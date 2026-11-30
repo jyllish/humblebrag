@@ -1,6 +1,6 @@
 # HUMBLEBRAG HQ: where everything lives
 
-Each person has one **HUMBLEBRAG HQ**: a private Dashboard artifact in their own Claude account, titled "HUMBLEBRAG HQ". Every helper reads it before it works and keeps it current. Tabs: **Start here** (the crew and the journey, drawn), **Jobs**, **Activity**, **To do**, **Profile**, **Stories**, **Templates** and the **Huddle**. It has a light/dark toggle, and every crew name on it shows its icon.
+Each person has one **HUMBLEBRAG HQ**: a private Dashboard artifact in their own Claude account, titled "HUMBLEBRAG HQ". Every helper reads it before it works and keeps it current. Tabs: **Start here** (the crew and the journey, drawn), **Activity**, **To do**, **Jobs**, **Profile**, **Stories**, **Templates** and the **Huddle**. It has a light/dark toggle, and every crew name on it shows its icon.
 
 ## Finding it
 
@@ -18,7 +18,7 @@ If the artifact tools aren't available in this session, say so plainly and sugge
 | `data/lore/roles/<id>` | Their work history, one document per role | LORE |
 | `data/lore/stories/<id>` | The story library: one document per story | LORE (and CHAMP after interviews) |
 | `data/brief/sections/<id>` | The Huddle: shared notes that keep every chat in sync, including chats for single jobs | Everyone |
-| `data/hq/templates/<id>` | The Templates tab: base CV and cover letter to download | BARD |
+| `data/hq/templates/<id>` | The Templates tab: base CV and cover letter, and everything written for a job | BARD (and SCOUT for form answers) |
 | `data/hq/state/progress`, `theme`, `view` | Setup progress, their colours, and which tab to show | Every helper (see **Show your work**) |
 | `datasets/apps` → a CSV file | The jobs tracker | SCOUT (and anyone applying) |
 | `files/index.html`, `files/hq.js` | The page itself (markup and its script, in two files so each write stays small) | HUMBLEBRAG at setup only. Never change them otherwise. |
@@ -116,6 +116,8 @@ To change it: read the `apps` dataset and the CSV it points to, merge your chang
 ## Templates
 
 `data/hq/templates/<id>` (ids `cv`, `letter`): `{title, order, note, pdf: {url, name}, docx: {url, name}, doc_url, updated, by}`. `pdf` and `docx` are files uploaded to the HQ as assets (their `url` is the `/_blob/...` the upload returns); `doc_url` is an optional editable Docs artifact link. The Templates tab lets them download these any time. Replace them whenever the base CV or letter changes.
+
+**Written for applications.** Keep a copy of every cover letter, tailored CV and answer written for a job, in the same collection, so they can find and reuse the good ones. Id: `<job id>-<kind>-<short slug>` (for example `j12-answer-why-us`). Fields: `{kind: letter|cv|answer|message, company, role, job: <tracker id>, title, question, text, pdf, docx, doc_url, updated, by}`. `text` is the final plain text they approved (for an answer, exactly what went in the form); `question` is the form's question, word for word. The page groups these by company and role, newest first, with a Copy button. When an answer is later rewritten for a similar question, save the new one rather than overwriting the old.
 
 ## HQ state
 

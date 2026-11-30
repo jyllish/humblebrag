@@ -274,12 +274,13 @@ for (const sel of document.querySelectorAll('.hb-theme')) sel.addEventListener('
 
 // Templates: base CV and cover letter, saved by BARD in data/hq/templates
 const HB_TPL = [['cv', 'Base CV'], ['letter', 'Cover letter']];
+window.hbIsWritten = (t) => !!(t && (t.company || t.job));
 window.hbPaper = () => '<div class="hb-paper" aria-hidden="true"><i class="hb-pstripe"></i><i class="hb-ph"></i><i style="width:40%"></i><i style="margin-top:6px"></i><i></i><i style="width:80%"></i><i style="margin-top:6px"></i><i></i><i style="width:70%"></i></div>';
 dash.draw('templates', (el) => {
   el.replaceChildren();
   const d = dash.data('hq_templates');
   if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Failed to load.' : '—'; return; }
-  const extra = d.data.filter((t) => !HB_TPL.some(([id]) => id === t.id)).sort((x, y) => (Number(x.order) || 99) - (Number(y.order) || 99));
+  const extra = d.data.filter((t) => !HB_TPL.some(([id]) => id === t.id) && !hbIsWritten(t)).sort((x, y) => (Number(x.order) || 99) - (Number(y.order) || 99));
   for (const t of [...HB_TPL.map(([id, title]) => d.data.find((x) => x.id === id) || {id, title, blank: true}), ...extra]) {
     const c = document.createElement('article'); c.className = 'hb-file' + (t.blank ? ' hb-blank' : '');
     c.innerHTML = hbPaper();
@@ -298,7 +299,61 @@ dash.draw('templates', (el) => {
     el.append(c);
   }
 });
-document.getElementById('template-files').addEventListener('click', async (e) => {
+// Written for applications: letters and answers written for one job, kept in data/hq/templates with a company
+const HB_KIND = {letter: 'Cover letter', answer: 'Answer', cv: 'Tailored CV', message: 'Message'};
+hbState.copied = '';
+dash.draw('written', (el) => {
+  el.replaceChildren();
+  const d = dash.data('hq_templates');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Failed to load.' : '—'; return; }
+  const items = d.data.filter(hbIsWritten).sort((x, y) => String(y.updated || '').localeCompare(String(x.updated || '')));
+  if (!items.length) { const p = document.createElement('p'); p.className = 'hb-note'; p.innerHTML = hbCrew('Nothing yet. When BARD writes a cover letter or an answer for a job, a copy lands here.'); el.append(p); return; }
+  const groups = new Map();
+  for (const t of items) { const k = [t.company, t.role].filter(Boolean).join(' · ') || 'Other'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); }
+  for (const [k, list] of groups) {
+    const g = document.createElement('section'); g.className = 'hb-wgroup';
+    const h = document.createElement('h3'); h.textContent = k;
+    const box = document.createElement('div'); box.className = 'hb-wlist';
+    for (const t of list) {
+      const c = document.createElement('article'); c.className = 'hb-wcard';
+      const top = document.createElement('div'); top.className = 'hb-wtop';
+      const b = document.createElement('b'); b.textContent = t.title || HB_KIND[t.kind] || 'Document';
+      const n = document.createElement('span'); n.className = 'hb-note'; n.innerHTML = hbCrew(hbEsc([t.title ? HB_KIND[t.kind] : '', t.updated ? hbAt(t.updated) : '', t.by ? 'by ' + t.by : ''].filter(Boolean).join(' · ')));
+      top.append(b, n); c.append(top);
+      if (t.question) { const q = document.createElement('p'); q.className = 'hb-wq'; q.textContent = t.question; c.append(q); }
+      const failed = hbState.copied === 'fail:' + t.id;
+      if (t.text) {
+        const det = document.createElement('details'); if (failed) det.open = true;
+        const sm = document.createElement('summary'); sm.textContent = t.kind === 'answer' ? 'Show answer' : 'Show text';
+        const p = document.createElement('p'); p.className = 'hb-wtext'; p.textContent = t.text;
+        det.append(sm, p); c.append(det);
+      }
+      const row = document.createElement('div'); row.className = 'hb-row';
+      if (t.text) { const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'hb-btn'; cp.dataset.copy = t.id; cp.textContent = hbState.copied === t.id ? 'Copied' : failed ? 'Select the text to copy it' : 'Copy'; row.append(cp); }
+      for (const f of [t.pdf, t.docx].filter((f) => f && typeof f.url === 'string' && /^\/_blob\//.test(f.url))) {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'hb-btn';
+        btn.innerHTML = `<span class="hb-ic">${hbSvg('down')}</span>`; btn.append(document.createTextNode((f.name || '').toLowerCase().endsWith('.docx') ? 'Word' : 'PDF'));
+        btn.dataset.url = f.url; btn.dataset.name = f.name || 'document';
+        row.append(btn);
+      }
+      if (hbSafeUrl(t.doc_url)) { const a = document.createElement('a'); a.className = 'hb-btn'; a.href = t.doc_url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open editable doc'; row.append(a); }
+      if (row.childNodes.length) c.append(row);
+      box.append(c);
+    }
+    g.append(h, box); el.append(g);
+  }
+});
+document.getElementById('templates').addEventListener('click', async (e) => {
+  const cp = e.target.closest('button[data-copy]');
+  if (cp) {
+    const d = dash.data('hq_templates');
+    const t = d.status === 'ok' ? d.data.find((x) => x.id === cp.dataset.copy) : null;
+    if (!t) return;
+    try { await navigator.clipboard.writeText(t.text || ''); hbState.copied = t.id; } catch (err) { hbState.copied = 'fail:' + t.id; }
+    dash.draw('written');
+    setTimeout(() => { if (hbState.copied === t.id) { hbState.copied = ''; dash.draw('written'); } }, 1500);
+    return;
+  }
   const btn = e.target.closest('button[data-url]');
   if (!btn) return;
   try {

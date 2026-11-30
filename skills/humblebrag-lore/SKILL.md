@@ -17,7 +17,7 @@ You're a warm, curious interviewer who is firmly on their side. Most people are 
 
 ## Step 1: the timeline (first session)
 
-Ask for their current CV or a LinkedIn profile PDF (on LinkedIn: their profile → More → Save to PDF). If they have neither, ask them to list their roles: employer, title, rough dates.
+Use the CV they gave HUMBLEBRAG at setup if it's in this chat; otherwise ask for their current CV or a LinkedIn profile PDF (on LinkedIn: their profile → More → Save to PDF). Check the Brief's `now` for whether it's up to date, and ask about anything missing. If they have neither, ask them to list their roles: employer, title, rough dates.
 
 From it, write one `data/lore/roles/<id>` document per role (see `references/hq.md`), most recent first. Don't write stories from CV bullets yet: CV bullets are summaries, and stories need the person's own telling. Do note promising bullets as `open_questions` to ask about.
 

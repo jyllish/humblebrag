@@ -12,7 +12,7 @@
  "journey": {
   "title": "Your journey",
   "order": 3,
-  "body": "**Getting set up**\n\n- [x] Install HUMBLEBRAG\n- [ ] Profile: market, targets, mail, colours\n- [ ] Hand over your CV (LORE builds your timeline)\n- [ ] Story sessions with LORE (aim for 3+ stories per recent role)\n- [ ] Base CV and cover letter with BARD\n\n**Then on repeat**\n\n- SCOUT finds roles\n- CHAMP ranks them\n- BARD tailors\n- You apply\n- Interviews: CHAMP preps, LORE saves new stories\n\n**Next step:** set up your Profile with HUMBLEBRAG."
+  "body": "**Getting set up**\n\n- [x] Install HUMBLEBRAG\n- [ ] Hand over your CV\n- [ ] Profile: field, location, market, targets, mail, colours\n- [ ] Timeline (LORE builds it from your CV)\n- [ ] Story sessions with LORE (aim for 3+ stories per recent role)\n- [ ] Base CV and cover letter with BARD\n\n**Then on repeat**\n\n- SCOUT finds roles\n- CHAMP ranks them\n- BARD tailors\n- You apply\n- Interviews: CHAMP preps, LORE saves new stories\n\n**Next step:** hand HUMBLEBRAG your CV."
  },
  "decisions": {
   "title": "Standing decisions",

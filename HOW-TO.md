@@ -37,17 +37,15 @@ Open a new chat and say:
 
 > Start HUMBLEBRAG
 
-HUMBLEBRAG will create your HQ and walk you through your profile: where you're looking for work, what kinds of roles, how you'd like to hear about updates, and the colours you'd like on your CV. It takes about 15 minutes, and you can skip anything and come back to it.
-
-Then it'll ask for your current CV (or your LinkedIn profile saved as a PDF: on your profile, **More → Save to PDF**).
+HUMBLEBRAG will create your HQ, then ask for your current CV (or your LinkedIn profile saved as a PDF: on your profile, **More → Save to PDF**), so it can fill in most of your profile for you. Then it walks you through the rest: where you live and want to work, what kinds of roles, how you'd like to hear about updates, and the colours you'd like on your CV. It takes about 15 minutes, and you can skip anything and come back to it.
 
 ## The journey
 
 ### Once: getting set up
 
 1. **Install** (above).
-2. **Set up with HUMBLEBRAG:** your HQ and profile.
-3. **Hand over your CV:** LORE builds your timeline and spots anything it'd like to ask about.
+2. **Hand over your CV** and **set up with HUMBLEBRAG:** your HQ and profile, mostly filled in from your CV.
+3. **Timeline:** LORE builds it from your CV and spots anything it'd like to ask about.
 4. **Story sessions with LORE:** about 15–20 minutes each, one role at a time, most recent first. LORE asks about projects you led, problems you solved, people you helped, things you learned, and draws out the detail (what you did, and what changed because of it). Aim for three or more stories for each of your last two or three roles. You can always add more.
 5. **Base documents with BARD:** a CV and cover letter you're happy with, in your colours and your voice.
 

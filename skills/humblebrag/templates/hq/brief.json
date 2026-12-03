@@ -2,7 +2,7 @@
  "how": {
   "title": "How the Huddle works",
   "order": 1,
-  "body": "The Huddle holds only what has no other home in your HQ: what's coming up this week, which chat does what, and a short log of recent changes. Every HUMBLEBRAG chat reads it before it starts, so none of them make you repeat yourself.\n\n| Looking for | Where it lives |\n| --- | --- |\n| A job's status, next steps, people and history | Its notes on the **Jobs** tab |\n| Your decisions, limits, documents and how to present you | **Profile** |\n| Setup progress | **Start here** |\n| Letters and answers written for jobs | **Templates** |\n\nWhen a job closes, anything about it here moves into its notes. You can edit any section yourself."
+  "body": "The Huddle holds only what has no other home in your HQ: what's coming up this week, which chat does what, and a short log of recent changes. Every HUMBLEBRAG chat reads it before it starts, so none of them make you repeat yourself.\n\n| Looking for | Where it lives |\n| --- | --- |\n| A job's status, next steps, people and history | Its notes on the **Jobs** tab |\n| A job's context doc (research, call and interview prep) and other links | The **Docs** line in that job's notes |\n| Your decisions, limits, documents and how to present you | **Profile** |\n| Setup progress | **Start here** |\n| Letters and answers written for jobs | **Templates** |\n\nWhen a job closes, anything about it here moves into its notes. You can edit any section yourself."
  },
  "now": {
   "title": "Where things stand",

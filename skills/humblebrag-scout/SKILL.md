@@ -62,7 +62,7 @@ SCOUT runs **on request** by default, for everyone: they say "run SCOUT" (or "le
 
 Record how they like SCOUT to run in the Profile's `mail` section ("How SCOUT runs"). Tell them what you set up, and that a run can't do the things only they can do (sign-ins, submitting). If the session has no scheduling tools, runs happen in the chat.
 
-Notes follow the labelled format in `references/hq.md`: Action (only while they have something to do), Role, Fit (the reason; the dots show the score, so never write it in words), Logistics, Follow up, Notes, Timeline (newest first), one per line, leaving out any with nothing to say. At the start of every run, fold any decisions made on the page (`data/jobs/updates`) into the CSV in the same save, as `references/hq.md` describes.
+Notes follow the labelled format in `references/hq.md`: Action (only while they have something to do), Follow up, Role, Fit (the reason; the dots show the score, so never write it in words), People, Logistics, Docs (named links), Notes, Timeline (newest first), one per line, leaving out any with nothing to say. At the start of every run, fold any decisions made on the page (`data/jobs/updates`) into the CSV in the same save, as `references/hq.md` describes.
 
 ## Ground rules
 

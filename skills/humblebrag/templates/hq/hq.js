@@ -35,7 +35,7 @@ window.hbCrew = (html) => String(html).replace(/\b(HUMBLEBRAG|LORE|BARD|SCOUT|CH
 dash.draw('icon', (el) => { el.innerHTML = hbSvg(el.dataset.icon); });
 dash.draw('crewtext', (el) => { el.innerHTML = hbCrew(hbEsc(el.dataset.crew || '')).replace(/\bYou\b/g, () => `<span class="hb-crewname" style="--hb-h: var(--color-fg)"><span class="hb-ic">${hbSvg('you')}</span>You</span>`); });
 window.hbState = {q: '', status: '', sort: 'date', theme: '', sel: new Set()};
-window.HB_PAGE_VERSION = '2026.12.03.5';
+window.HB_PAGE_VERSION = '2026.12.03.6';
 // Jobs, with any decisions made on this page (data/jobs/updates) laid over the CSV until SCOUT folds them in.
 window.hbJobs = () => {
   const a0 = dash.data('apps');
@@ -170,7 +170,7 @@ window.hbItem = (r) => {
   const tt = hbTitle(r); tt.title = (r.role || '') + (r.via ? ` (via ${r.via})` : '');
   const right = document.createElement('span'); right.className = 'hb-right'; right.append(hbFitDots(r));
   main.append(hbStatus(r), co, tt, right); li.append(d, main);
-  if (has) { const pv = document.createElement('div'); pv.className = 'hb-preview ' + nl.firstChild.className; pv.append(...nl.firstChild.cloneNode(true).childNodes); li.append(pv, nl); }
+  if (has) { const pv = document.createElement('div'); pv.className = 'hb-preview ' + nl.firstChild.className; const f0 = nl.firstChild, b0 = f0.querySelector(':scope > b'); if (b0) pv.append(b0.cloneNode(true), ' '); pv.append(f0.dataset.flat || f0.textContent); li.append(pv, nl); }
   return li;
 };
 // The badge: Found, Follow up (anything else that needs them), or the status. Its label and outline are always the same colour.
@@ -268,9 +268,30 @@ document.addEventListener('keydown', (e) => {
   const m = document.querySelector('.hb-menu'); if (!m) return;
   const b = document.querySelector('.hb-swbtn[aria-expanded="true"]'); hbCloseMenus(); if (b) b.focus();
 });
-// Notes: one labelled line per part (see hq.md), shown as bullets, Action first and highlighted; parts with nothing to say are hidden. Older notes without labels show as written.
-const HB_NOTE_PARTS = [['role', 'Role'], ['fit', 'Fit'], ['logistics', 'Logistics'], ['follow', 'Follow up'], ['other', 'Notes'], ['timeline', 'Timeline']];
-const HB_NOTE_RE = /^\s*(action|outcome|role|fit|logistics|follow up|notes|timeline)\s*:\s*/i;
+// Notes: one labelled line per part (see hq.md), shown as bullets: what's next first (Action, or how it ended), then Follow up, Role, Fit, People, Logistics, Docs, Notes and Timeline; parts with nothing to say are hidden. Follow up, People, Docs, Notes and Timeline split into sub-bullets at "; " (Timeline only before a date). [Name](https://…) shows as a named link. Older notes without labels show as written.
+const HB_NOTE_PARTS = [['follow', 'Follow up'], ['role', 'Role'], ['fit', 'Fit'], ['people', 'People'], ['logistics', 'Logistics'], ['docs', 'Docs'], ['other', 'Notes'], ['timeline', 'Timeline']];
+const HB_NOTE_SPLIT = new Set(['follow', 'people', 'docs', 'other', 'timeline']);
+// Split at "; ", but never inside brackets; Timeline only where the next step starts with a date.
+const hbSplit = (s, key) => {
+  const out = []; let d = 0, cur = '';
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '(' || c === '[') d++; else if ((c === ')' || c === ']') && d) d--;
+    if (c === ';' && !d && s[i + 1] === ' ' && (key !== 'timeline' || /^\s+(?:about\s+)?\d{1,2} [A-Z][a-z]{2}\b/.test(s.slice(i + 1)))) { out.push(cur); cur = ''; continue; }
+    cur += c;
+  }
+  out.push(cur); return out.map((x) => x.trim()).filter(Boolean);
+};
+const HB_NOTE_RE = /^\s*(action|outcome|follow up|role|fit|people|logistics|docs|notes|timeline)\s*:\s*/i;
+// Text with job names added and links made clickable: [Name](https://…) shows the name; a bare address shows as "link".
+window.hbRich = (text) => {
+  const f = document.createDocumentFragment(), s = hbRefs(text), re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s)]*[^\s).,;])/g;
+  let i = 0, m;
+  while ((m = re.exec(s))) { if (m.index > i) f.append(s.slice(i, m.index)); const a = document.createElement('a'); a.href = m[2] || m[3]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m[1] || 'link'; f.append(a); i = m.index + m[0].length; }
+  if (i < s.length) f.append(s.slice(i));
+  return f;
+};
+const hbFlat = (t) => String(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '$1').replace(/https?:\/\/\S+/g, 'link');
 window.hbNote = (note) => {
   const out = {legacy: ''};
   for (const l of String(note || '').split(/\n+/).map((x) => x.trim()).filter(Boolean)) {
@@ -286,7 +307,14 @@ window.hbNoteList = (r) => {
   // Location and work type belong under Logistics.
   const loc = [r.location, r.work_type].filter(Boolean);
   if (loc.length && !loc.some((v) => String(n.logistics || '').toLowerCase().includes(String(v).toLowerCase()))) n.logistics = [loc.join(' · '), n.logistics].filter(Boolean).join('. ');
-  const add = (label, text) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = label; li.append(b, ' ' + hbRefs(text)); ul.append(li); };
+  const add = (label, text, key) => {
+    const li = document.createElement('li'); li.dataset.flat = hbFlat(hbRefs(text));
+    const b = document.createElement('b'); b.textContent = label; li.append(b);
+    const parts = HB_NOTE_SPLIT.has(key) ? hbSplit(String(text), key) : [String(text)];
+    if (parts.length > 1) { const sub = document.createElement('ul'); for (const p of parts) { const s = document.createElement('li'); s.append(hbRich(p.replace(/[;.]$/, ''))); sub.append(s); } li.append(sub); }
+    else li.append(' ', hbRich(parts[0] || ''));
+    ul.append(li);
+  };
   // The top line says what happens next, in the job's status colour: an Action, or for a finished job, how it ended (an Outcome line, or the latest Timeline step).
   const tone = 'hb-n-action ' + hbClass(hbBadge(r));
   if (r.status === 'Found' && !n.action) n.action = "Apply, or close it if it isn't for you.";
@@ -296,8 +324,8 @@ window.hbNoteList = (r) => {
     const t = n.outcome || String(n.timeline || '').split(';')[0].trim();
     if (t) { add(r.status, t); ul.lastChild.className = tone; ul.lastChild.querySelector('b').remove(); }
   } else if (n.action) { add('Action', n.action); ul.lastChild.className = tone; }
-  for (const [k, label] of HB_NOTE_PARTS) if (n[k]) add(label, n[k]);
-  if (n.legacy) { const li = document.createElement('li'); li.textContent = hbRefs(n.legacy); ul.append(li); }
+  for (const [k, label] of HB_NOTE_PARTS) if (n[k]) add(label, n[k], k);
+  if (n.legacy) { const li = document.createElement('li'); li.append(hbRich(n.legacy)); ul.append(li); }
   return ul;
 };
 // The verb for a to-do: the Action sentence's first word when it is one, else worked out from what it says.

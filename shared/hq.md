@@ -134,12 +134,16 @@ A CSV file attached to the `apps` dataset. Columns, in this order:
 - `note`: everything else, as labelled lines in this order, one per line (a newline between them; the CSV quotes the field). The page shows each as a bullet under the job and hides any that are missing, so leave a line out rather than writing "none" or "not stated":
   - `Action: …` the one thing they need to do next, starting with a verb ("Prepare for the 5 Dec interview", "Confirm whether you applied"). Only while they have something to do, and always on a Follow up job. It's always the first line; the page shows it first and highlighted, gives the job the Follow up badge, and puts it on To do. Remove it once done.
   - `Outcome: …` only on Not selected and Closed jobs, in place of an Action: how it ended, in a few words ("rejection email", "not applying, commute"). Without it, the page shows the latest Timeline step.
+  - `Follow up: …` things to find out, check, chase or probe (straight under the Action, so it's seen)
   - `Role: …` what the role is, in a sentence
   - `Fit: …` why it fits and the main trade-off, in a sentence (the dots show the score)
+  - `People: …` who's involved, each with their role ("Karen Palmer (Talent Acquisition Partner); Ben Pisaturo (co-founder)")
   - `Logistics: …` office days or remote, location and commute, salary or rate, contract or permanent, closing date
-  - `Follow up: …` things to find out, check or probe
-  - `Notes: …` anything else worth keeping (who's involved, documents sent)
+  - `Docs: …` the job's context doc first, then any other documents and links, each as a named link: `[Context doc](https://…) (what's in it)`, `[The ad](https://…)`. Files on their computer as a path. Never a bare address.
+  - `Notes: …` anything else worth keeping. When a context doc covers something in depth, keep only the essentials here and let the doc hold the rest.
   - `Timeline: …` dated steps, newest first, separated by semicolons ("3 Dec: interview booked; 1 Dec: applied, tailored letter; 30 Nov: found")
+
+  Follow up, People, Docs, Notes and Timeline show as sub-bullets: separate their items with "; " (the page never splits inside brackets, and splits Timeline only where the next item starts with a date). Keep Role, Fit and Logistics to a sentence or two.
 
   When a note mentions another job, give its number and name, never a bare number: "job 199 (TheDriveGroup: Senior Product Manager)", or inside brackets "(job 199: TheDriveGroup, Senior Product Manager)". Leave out any bracketed extras in the company or role name.
 
@@ -169,6 +173,6 @@ People like to see things happening. Whenever you write something they'd want to
 
 ## The page
 
-**Current page version: 2026.12.03.5.** The page records the version it was built from in `data/hq/state/page` (`{version}`). Any helper that finds it older or missing (an HQ set up before an update) loads `humblebrag` to repair the page before carrying on, so everyone's HQ gets page changes when they update the crew.
+**Current page version: 2026.12.03.6.** The page records the version it was built from in `data/hq/state/page` (`{version}`). Any helper that finds it older or missing (an HQ set up before an update) loads `humblebrag` to repair the page before carrying on, so everyone's HQ gets page changes when they update the crew.
 
 `templates/hq/` in the `humblebrag` skill holds the page (`index.html`), the starting datasets, the starting Huddle and Profile sections, and the starting HQ state (`state.json`). Only setup writes the page. If the page looks broken, tell the person and suggest they ask HUMBLEBRAG to repair the HQ page; don't patch it from another helper.

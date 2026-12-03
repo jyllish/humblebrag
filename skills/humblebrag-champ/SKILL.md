@@ -47,7 +47,7 @@ When a role moves past Applied (a reply, a screening call, an interview, an asse
 - **Set it up straight away** from what's already known: the ad, the tracker row, the correspondence, the people they've dealt with, the to do list, and the fit analysis and pitch from their stories. That's cheap, so no need to ask.
 - **Offer the research, and wait for a yes.** Researching the company and the people is the expensive part. Offer it proactively when the role progresses or the focused chat starts, and whenever they ask. Before starting, say in a short list what you'd look up: the company (what it does, customers, size and stage, recent news, competitors), the key people (likely manager and interviewers, leadership in the area), and likely questions for the next step. Say it takes a fair bit of searching, so they can choose whether it's worth the energy now, or ask for a lighter version (for example, skip the people). Research only what they agree to.
 
-Link the profile in the job's notes. Then rehearse with them if they'd like: ask the likely questions one at a time, listen, and coach (structure, specifics, confidence), then let them try again.
+Link the profile first in the job's Docs line (`[Context doc](https://…) (what's in it)`), move the people involved to its People line, and trim its Notes to the essentials the doc doesn't already hold. Then rehearse with them if they'd like: ask the likely questions one at a time, listen, and coach (structure, specifics, confidence), then let them try again.
 
 ## Debrief
 

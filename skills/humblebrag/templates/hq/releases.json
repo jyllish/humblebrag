@@ -13,7 +13,8 @@
    "**Status colours.** Found in SCOUT's colour, Follow up in BARD's, In progress in CHAMP's, Applied in plain text, and Not selected and Closed muted, on badges and tiles alike.",
    "**Who to ask.** Every tab starts with a line saying what to ask the crew in the chat, and why.",
    "**A lighter Huddle.** It now holds only this week, the chats and a short log (collapsed, two weeks long). Each job's details live in its notes, your decisions and documents in Profile, and setup progress on Start here, so nothing is kept twice.",
-   "**Tidier tables.** Profile and Huddle tables share the same column widths, so they're easier to scan."
+   "**Tidier tables.** Profile and Huddle tables share the same column widths, so they're easier to scan.",
+   "**Richer job notes.** Follow up sits straight under the action; People and Docs get their own lines, with documents as named links; long lists and timelines break into sub-bullets."
   ]
  },
  "2026-12-03": {

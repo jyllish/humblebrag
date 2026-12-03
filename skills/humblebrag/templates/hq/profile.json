@@ -14,7 +14,7 @@
  "market": {
   "title": "Market",
   "order": 3,
-  "body": "| Field | Your answer |\n| --- | --- |\n| Your field | [todo] |\n| Country or countries | [todo] |\n| Job sites you use | [todo] |\n| Where to search on each site (locations, remote) | [todo] |\n| Applied-jobs lists SCOUT can check (e.g. SEEK, LinkedIn) | [todo] |\n| Other routes (recruiters, referrals) | [todo] |\n| Spelling | [todo] |\n| Work rights wording | [todo] |\n| Local conventions (CV length, photo, cover letters) | [todo] |",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Your field | [todo] |\n| Country or countries | [todo] |\n| Job sites you use | [todo] |\n| Where to search on each site (locations, remote) | [todo] |\n| Applied-jobs lists SCOUT can check (e.g. SEEK, LinkedIn) | [todo] |\n| Other routes (recruiters, referrals) | [todo] |\n| Spelling | [todo] |\n| Local conventions (CV length, photo, cover letters) | [todo] |",
   "status": "todo"
  },
  "targets": {
@@ -44,7 +44,7 @@
  "answers": {
   "title": "Standard answers",
   "order": 8,
-  "body": "| Field | Your answer |\n| --- | --- |\n| Work rights | [todo] |\n| Notice period or availability | [todo] |\n| Open to relocating? | [todo] |\n| Salary, as you'd like it written on forms (optional) | [todo] |\n| Education | [todo] |\n| Certifications or courses (optional) | [todo] |\n| Previously worked for this employer? | [todo] |\n| Declarations and background-check questions | [todo] |\n| Referees (name, relationship, how to reach them) | [todo] |",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Work rights | [todo] |\n| Notice period or availability | [todo] |\n| Open to relocating? | [todo] |\n| Salary, as you'd like it written on forms (optional) | [todo] |\n| Education | [todo] |\n| Certifications or courses (optional) | [todo] |\n| Declarations and background-check questions | [todo] |\n| Referees (name, relationship, how to reach them) | [todo] |",
   "status": "todo"
  },
  "sensitive": {

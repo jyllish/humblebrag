@@ -31,6 +31,17 @@ Pause, bring the tab to the front, and tell them exactly what to do, for:
 - voluntary survey questions that `sensitive` doesn't cover, or marks "ask me"
 - the final **Submit**
 
+## Common questions
+
+These are the same on most forms, so their Profile doesn't need to spell them out:
+
+- **Salary:** write it as their Profile's Standard answers say. Where a form only offers bands, pick the band closest to their expected salary for that kind of role.
+- **Phone:** some forms reject "+": use the local format.
+- **Location:** autocompletes often lack small towns: pick the location their Profile says to show, or the broadest true option (the state and country).
+- **Field of study:** if the form's list lacks their subject, leave it blank and tell them.
+- **"Previously worked for this employer?":** No, unless the employer is on their CV.
+- **Cover note:** when a form allows a typed cover note, ask BARD for a short tailored one.
+
 ## Declarations
 
 Never tick a declaration that isn't true. If a form asks something like "Have you applied to this company before?", answer from the tracker, accurately.

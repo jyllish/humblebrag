@@ -35,7 +35,7 @@ window.hbCrew = (html) => String(html).replace(/\b(HUMBLEBRAG|LORE|BARD|SCOUT|CH
 dash.draw('icon', (el) => { el.innerHTML = hbSvg(el.dataset.icon); });
 dash.draw('crewtext', (el) => { el.innerHTML = hbCrew(hbEsc(el.dataset.crew || '')).replace(/\bYou\b/g, () => `<span class="hb-crewname" style="--hb-h: var(--color-fg)"><span class="hb-ic">${hbSvg('you')}</span>You</span>`); });
 window.hbState = {q: '', status: '', sort: 'date', theme: '', sel: new Set()};
-window.HB_PAGE_VERSION = '2026.12.03.6';
+window.HB_PAGE_VERSION = '2026.12.03.7';
 // Jobs, with any decisions made on this page (data/jobs/updates) laid over the CSV until SCOUT folds them in.
 window.hbJobs = () => {
   const a0 = dash.data('apps');
@@ -455,6 +455,8 @@ window.hbInline = (s, line) => hbCrew(hbEsc(s))
   .replace(/\s*\[todo\]/gi, line === undefined ? ' <span class="hb-pip">To do</span>' : ' ' + hbTodoBtn(line))
   .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
   .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (m, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+// A table cell that starts with "• " is a bulleted list, its items separated by " • ".
+window.hbCell = (c) => /^•\s/.test(c) ? '<ul class="hb-clist">' + c.replace(/^•\s+/, '').split(/\s+•\s+/).map((x) => `<li>${hbInline(x)}</li>`).join('') + '</ul>' : hbInline(c);
 window.hbMd = (src, ro) => {
   const lines = String(src || '').replace(/\r/g, '').split('\n');
   const out = [];
@@ -471,7 +473,7 @@ window.hbMd = (src, ro) => {
       const status = !ro && (rest.some(([, r]) => /\[todo\]/i.test(r)) || /your answer/i.test(head[1]));
       const stCell = (n, r) => status ? `<td class="hb-stcol">${hbTodoBtn(n, !/\[todo\]/i.test(r))}</td><td class="hb-spcol"></td>` : '';
       out.push('<div class="hb-wrap"><table class="hb-table"><thead><tr>' + cells(head[1]).map((c) => `<th>${hbInline(c)}</th>`).join('') + (status ? '<th class="hb-stcol"></th><th class="hb-spcol"></th>' : '') + '</tr></thead><tbody>' +
-        rest.map(([n, r]) => '<tr>' + cells(r).map((c) => `<td>${hbInline(c.replace(/\s*\[todo\]/gi, '') || (status ? '—' : ''))}</td>`).join('') + stCell(n, r) + '</tr>').join('') + '</tbody></table></div>');
+        rest.map(([n, r]) => '<tr>' + cells(r).map((c) => `<td>${hbCell(c.replace(/\s*\[todo\]/gi, '') || (status ? '—' : ''))}</td>`).join('') + stCell(n, r) + '</tr>').join('') + '</tbody></table></div>');
       continue;
     }
     if (/^\s*[-*] /.test(l) || /^\s*\d+\. /.test(l)) {

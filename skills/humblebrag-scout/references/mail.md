@@ -27,6 +27,10 @@ Some people like SCOUT to use read and unread as a to-do list: whatever is still
 - **Mark only after the tracker save succeeds**, in one go, so nothing is marked read and then lost.
 - If the mail method can't change read status (some connectors can't), say so once and carry on without it.
 
+## Recruiter connection invites
+
+A LinkedIn connection invite ("is waiting for your response", "I'd like to join your professional network") from a recruiter, talent person or hiring manager at a company with a role in the tracker counts as an employer step, about like "application viewed". Record it on that company's rows (who, their title, the date), so a row at Applied moves to In progress, and flag it for them to accept. Leave the email unread until they say they've connected, then add that to the rows and mark it read.
+
 ## Another provider
 
 Use what the Profile's `mail` section says:

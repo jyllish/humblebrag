@@ -64,5 +64,21 @@
       "kind": "store",
       "path": "data/hq/templates"
     }
+  },
+  "datasets/hq_releases": {
+    "title": "What's new",
+    "description": "Release notes: what's changed in HUMBLEBRAG.",
+    "source": {
+      "kind": "store",
+      "path": "data/hq/releases"
+    }
+  },
+  "datasets/job_updates": {
+    "title": "Job decisions",
+    "description": "Decisions made on the page (such as closing a job), until SCOUT folds them into the jobs list.",
+    "source": {
+      "kind": "store",
+      "path": "data/jobs/updates"
+    }
   }
 }

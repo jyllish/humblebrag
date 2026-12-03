@@ -1,6 +1,6 @@
 # HUMBLEBRAG HQ: where everything lives
 
-Each person has one **HUMBLEBRAG HQ**: a private Dashboard artifact in their own Claude account, titled "HUMBLEBRAG HQ". Every helper reads it before it works and keeps it current. Tabs: **Start here** (the crew and the journey, drawn), **Activity**, **To do**, **Jobs**, **Profile**, **Stories**, **Templates** and the **Huddle**. It has a light/dark toggle, and every crew name on it shows its icon.
+Each person has one **HUMBLEBRAG HQ**: a private Dashboard artifact in their own Claude account, titled "HUMBLEBRAG HQ". Every helper reads it before it works and keeps it current. Tabs: **Start here** (the crew and the journey, drawn), **Jobs** (every job in one list, newest change first. Status tiles filter it, several at once (Found plus Follow up is the to-do list; All jobs clears them); search and sort sit above it, with a count of changes in the last 7 days. Each job shows its date, status badge, company, title (linked to the listing) and fit dots, with the first line of its notes as a preview; the date or row opens the rest. The badge is a switcher that moves the job on), **Profile**, **Stories**, **Templates**, the **Huddle** and **What's new**. It has a light/dark toggle, and every crew name on it shows its icon.
 
 ## Finding it
 
@@ -18,6 +18,7 @@ If the artifact tools aren't available in this session, say so plainly and sugge
 | `data/lore/roles/<id>` | Their work history, one document per role | LORE |
 | `data/lore/stories/<id>` | The story library: one document per story | LORE (and CHAMP after interviews) |
 | `data/brief/sections/<id>` | The Huddle: shared notes that keep every chat in sync, including chats for single jobs | Everyone |
+| `data/hq/releases/<id>` | The What's new tab: release notes for each version of HUMBLEBRAG, `{version, date, title, summary, items}` | HUMBLEBRAG, from `templates/hq/releases.json`, at setup and after each update |
 | `data/hq/templates/<id>` | The Templates tab: base CV and cover letter, and everything written for a job | BARD (and SCOUT for form answers) |
 | `data/hq/state/progress`, `theme`, `view` | Setup progress, their colours, and which tab to show | Every helper (see **Show your work**) |
 | `datasets/apps` → a CSV file | The jobs tracker | SCOUT (and anyone applying) |
@@ -27,16 +28,22 @@ Every document you write gets `updated` (UTC ISO time) and `by` (your helper's n
 
 ### Profile sections
 
-Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (not done or not confirmed yet: the page shows a To do pip) or `done` (confirmed with them). Sections start as tables of fields with `[todo]` answers, so people can fill the Profile in themselves; keep the table and replace each `[todo]` with the answer. Each row and section has a status menu (To do, Done, Clear) the person can use themselves; the page keeps `status` in step. Inside a body, put `[todo]` after any single item still to confirm; the page shows it as a pip, so don't write "(to confirm)" in words. Sections are with `body` in simple markdown (see the Huddle rules below). The page shows under each section heading which helper uses it and for what, so don't write that into the body. Section ids:
+Each is `{title, order, body, status, locked, updated, by}`, where `status` is `todo` (not done or not confirmed yet: the page shows a To do pip) or `done` (confirmed with them). Sections start as tables of fields with `[todo]` answers, so people can fill the Profile in themselves; keep the table and replace each `[todo]` with the answer. Each row and section has a status menu (To do, Done, Clear) the person can use themselves; the page keeps `status` in step. Inside a body, put `[todo]` after any single item still to confirm; the page shows it as a pip, so don't write "(to confirm)" in words. Sections are with `body` in simple markdown (see the Huddle rules below). The page shows under each section heading which helper uses it and for what, so don't write that into the body. Section ids:
 
-- `basics`: name as it should appear, LinkedIn URL (ask for it if the CV doesn't include it), preferred name, pronouns if they want them shown, email, phone, city or region, links (LinkedIn, portfolio, GitHub).
-- `market`: their field or profession, country or countries they're applying in, job sites they use, language and spelling (for example British, American or Australian English), date format, currency, how to describe their work rights, and any local application conventions they mention (photo or no photo, CV or résumé, page length).
-- `targets`: role titles, seniority, industries they want and won't work in, company size or stage, work type (remote, hybrid, on-site, with their limits), locations and commute limits, contract or permanent, salary expectations (optional), dealbreakers.
-- `mail`: how SCOUT hears about updates: `gmail` (connected), `other` (what, and how), or `manual` (they tell SCOUT).
+- `basics`: name as it should appear, legal name if forms need it and it differs, LinkedIn URL (ask for it if the CV doesn't include it), preferred name, pronouns if they want them shown, email, phone (and the format forms accept), city or region, a postal address for forms (optional), links (LinkedIn, portfolio, GitHub).
+- `market`: their field or profession, country or countries they're applying in, job sites they use, where to search on each (locations, remote), the applied-jobs lists SCOUT can check, language and spelling (for example British, American or Australian English), date format, currency, how to describe their work rights, and any local application conventions they mention (photo or no photo, CV or résumé, page length).
+- `targets`: role titles, adjacent titles worth a look (the same work under other names), the search terms SCOUT uses, kinds of role that aren't them even with a matching title, seniority, industries they want and won't work in (and any they won't work in but want flagged when seen), which they'd rather have when one company has two roles that fit, employers or agencies where two applications are fine, company size or stage, work type (remote, hybrid, on-site, with their limits), locations and commute limits, contract or permanent, salary expectations (optional), dealbreakers.
+- `mail`: how SCOUT hears about updates: `gmail` (connected), `other` (what, and how: for webmail, its address and folder), or `manual` (they tell SCOUT); whether they want the read/unread rule; and how SCOUT runs (on request by default, or a scheduled task they asked for).
 - `look` (titled **Branding**): the HQ draws their **brand colours** (up to six) and **background colours** (light and dark) as tiles they can click to change; those live in `data/hq/state/theme`, not in the text. The section's table holds their **Font** and styles they'd never want. The light background is also the paper colour for their CV and letter.
-- `voice`: LORE's notes on how they sound: phrases they use, tone, sentence length, words to avoid, how they talk about themselves, confidence notes (see principles).
-- `claims`: corrections they've made about what isn't true of them, and confidentiality limits by employer (unreleased projects, NDA work, client names, internal tools, results), e.g. "No client names from Acme", "Can mention the 40% result in interviews only".
-- `answers`: standard form answers: work rights, notice period or availability, willingness to relocate, education summary, and optional demographic answers only if they chose to store them.
+- `positioning` (titled **How to position you**): how the crew pitches them. A headline; how they work (two or three points); strengths to lead with; how to frame their experience for different kinds of role (an agency, a technical role, a sector they're moving into); how to turn gaps into strengths; and ideas or lines they use, in their own words. It grows: HUMBLEBRAG starts it from the CV, LORE adds to it from stories, CHAMP and BARD from applications and interviews. Add what they tell you or approve; never invent a claim.
+- `voice`: LORE's notes on how they sound: phrases they use, tone, sentence length, words to avoid, how they talk about themselves, sign-offs, confidence notes (see principles).
+- `claims`: corrections they've made about what isn't true of them, topics to check with them before using in any application, and confidentiality limits by employer (unreleased projects, NDA work, client names, internal tools, results), e.g. "No client names from Acme", "Can mention the 40% result in interviews only".
+- `answers`: standard form answers: work rights, notice period or availability, willingness to relocate, salary as they'd like it written on forms (optional), education, certifications, whether they've worked for an employer before (answer from their CV), how to answer declarations and background-check questions (always truthfully), and referees (name, relationship, how to reach them; ask the referee before listing them).
+- `sensitive` (titled **Sensitive answers**, `locked`): optional answers to voluntary survey questions (age band, gender and pronouns, ethnic or cultural background, Indigenous identity where forms ask, disability or health, sexual orientation, caring responsibilities) and lived experience they might draw on. A three-column table: field, answer, and **when to use it** ("fill in", "only when the employer invites it", "ask me each time", "Prefer not to say"). Lived experience defaults to "Ask first, every time". Only HUMBLEBRAG sets this up, in a chat, with their explicit choice for each; nothing goes here because they mentioned it in passing.
+- `documents` (titled **Your documents and tools**, `locked`): the CV and generic cover letter to send, each with a link SCOUT can fetch (if they set one up), the file, and its version date; their portfolio or website; files never to send; where their files live; the **document tool** (default "BARD's builder"; theirs if they have their own, with how to run it); and where their CV wording is edited (default "BARD's copy, in Templates").
+- `mail` is `locked` too.
+
+`locked` sections are set up and changed in a chat (HUMBLEBRAG explains each choice and records their answers); the page shows them read-only. Every other section the person can also edit themselves.
 
 ### Roles
 
@@ -67,7 +74,13 @@ Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (n
 
 - `themes` are the story's **Strengths tags** (what it proves about them), from the list in LORE's prompt bank: led, mentored, compromise, conflict, recovery, learned, influence, impact, initiative, customer, efficiency, quality, change, ambiguity, recognition.
 - `tags` hold the other tag facets, in this order: `company` (leave it out: the page takes it from the role's employer), `industry`, `role` (their part in it, such as Team lead or Design practitioner), `stage` (the company's or product's stage, such as New product or Scale-up), `tools` (tools, technology and methods, such as Figma, Payments or Salesforce) and `theme` (what the work was about, such as Accessibility or Pricing). Each is a list of short names in sentence case. The Stories tab shows every tag and filters by them, so reuse a name that's already in use rather than coining a near-duplicate.
-- `share`: `public` (fine in a CV or letter), `interview` (fine to say, not to write), `private` (for their own reference only).
+- `share`, from most to least open:
+  - `public`: fine anywhere, including things other people can see without applying (a base CV they post, LinkedIn, a portfolio).
+  - `applications`: fine in writing sent privately to one employer (a tailored letter, form answers, a note to a hiring manager), but not posted anywhere. The grey area: details an employer hasn't made public but the person has decided they're happy to share with a prospective employer.
+  - `interview`: fine to say, not to write down.
+  - `private`: for their own reference only.
+  
+  Only the person decides which level a detail sits at. When a story's details have limits (NDA, unreleased work, results, client or tool names), ask them directly, detail by detail if needed: "Can this go in applications you send to an employer, or only be said in interviews?" Record the decision in the Profile's `claims` section, by employer, and set each story's `share` to match. Don't decide for them, and don't widen a level later without asking again.
 - `strength`: 1 (sketchy: needs more detail), 2 (solid), 3 (strong: clear action, result and a number).
 - `open_questions`: what LORE still wants to ask. It comes back to these.
 - Optional, for a story told at length (from a portfolio, say): `headline` (one line), `year`, `product`, `audience` (list), `worked_with`, `stats` (`[{figure, label}]`, shown as big numbers), `chapters` (`[{part: situation|task|action|result, heading, body}]`, paragraphs split by a blank line; the story then shows full width with "The full story"), `figures` (`[{src: "/_blob/…", caption, part}]`, uploaded to the HQ), `related` (story ids) and `source`.
@@ -81,7 +94,7 @@ Each is `{title, order, body, status, updated, by}`, where `status` is `todo` (n
 - `journey` (3): the setup checklist and what's next (HUMBLEBRAG keeps it).
 - `decisions` (4): standing decisions the person has made.
 - `roles` (5): roles past "applied", one table row each.
-- `docs` (6): documents and links (CV versions, letters, prep docs).
+- `docs` (6): documents and links (CV versions, letters, role profiles).
 - `chats` (7): the chats they're using and what each does.
 - `log` (8): the change log, newest first.
 
@@ -104,16 +117,30 @@ A CSV file attached to the `apps` dataset. Columns, in this order:
 - `found`, `applied`, `last_update`: `YYYY-MM-DD`, the date the event happened (an email's date, a site's date), never the date you noticed it.
 - `role`: the job title only. `via`: how they applied (a job site, the company's careers page, a recruiter's name).
 - `status`: only one of these six:
-  - **To apply**: found, not applied for yet.
-  - **Unconfirmed**: they may have applied, but there's no confirmation. Shows on To do.
+  - **Found**: found, not applied for yet. It stays Found until they apply (Applied) or decide against it (Closed). Older HQs called this "To apply"; treat the two as the same and write Found.
+  - **Follow up**: the job can't move on until they do something, and no other status says so: most often they may have applied but there's no confirmation. Always has an Action line saying what. Older HQs called this "Unconfirmed" or "Your move"; treat them as the same and write Follow up.
   - **Applied**: in, nothing heard back.
-  - **In progress**: the employer has done something (viewed, replied, assessment, interview). Start the note with the step and its date ("Interview booked 3 Dec."). If they have to act, start with "Action: …".
-  - **Not selected**: the employer said no. Note who and when.
-  - **Closed**: they withdrew, decided not to apply, or the role closed. Start the note with the reason ("Not applying: …").
-- `fit`: 1–5 from CHAMP's rubric (SCOUT gives a first score when it finds a role). Empty if not scored.
-- `note`: everything else. Notes starting "Action:" or "Follow up" appear on the To do tab.
+  - **In progress**: the employer has done something (viewed, replied, assessment, interview). Put the step and its date first in the Timeline ("3 Dec: interview booked"). If they have to act, add an Action line.
+  - **Not selected**: the employer said no. Timeline: who said so, and when.
+  - **Closed**: they withdrew, decided not to apply, or the role closed. Timeline: the reason first ("3 Dec: not applying, commute").
+- `fit`: 1–5 from CHAMP's rubric (SCOUT gives a first score when it finds a role). Empty if not scored. The page draws it as dots: never write the score in words ("fit 4", "4 of 5") in the note.
+- `note`: everything else, as labelled lines in this order, one per line (a newline between them; the CSV quotes the field). The page shows each as a bullet under the job and hides any that are missing, so leave a line out rather than writing "none" or "not stated":
+  - `Action: …` the one thing they need to do next, starting with a verb ("Prepare for the 5 Dec interview", "Confirm whether you applied"). Only while they have something to do, and always on a Follow up job. It's always the first line; the page shows it first and highlighted, gives the job the Follow up badge, and puts it on To do. Remove it once done.
+  - `Outcome: …` only on Not selected and Closed jobs, in place of an Action: how it ended, in a few words ("rejection email", "not applying, commute"). Without it, the page shows the latest Timeline step.
+  - `Role: …` what the role is, in a sentence
+  - `Fit: …` why it fits and the main trade-off, in a sentence (the dots show the score)
+  - `Logistics: …` office days or remote, location and commute, salary or rate, contract or permanent, closing date
+  - `Follow up: …` things to find out, check or probe
+  - `Notes: …` anything else worth keeping (who's involved, documents sent)
+  - `Timeline: …` dated steps, newest first, separated by semicolons ("3 Dec: interview booked; 1 Dec: applied, tailored letter; 30 Nov: found")
 
-To change it: read the `apps` dataset and the CSV it points to, merge your changes into that version (never overwrite someone else's newer rows), upload the new CSV as an asset, then point the dataset at the new file and stamp `updated: {at, by}`. Put all your changes for one request into one save, so the person approves once.
+  When a note mentions another job, give its number and name, never a bare number: "job 199 (TheDriveGroup: Senior Product Manager)", or inside brackets "(job 199: TheDriveGroup, Senior Product Manager)". Leave out any bracketed extras in the company or role name.
+
+  When you change a row, keep the other helpers' and the person's lines, and add rather than rewrite. A note written before this format is fine as it is; restructure it when you next change that row. Every Found job shows an Action prompting them to apply or close it (the page adds one if the note has none). A status badge's label and outline are always the same colour, wherever it appears: Found in SCOUT's colour, Follow up in BARD's, Applied in the text colour, In progress in CHAMP's, and Not selected and Closed muted.
+
+**Decisions made on the page.** On Jobs, each job's status badge is a switcher: it lists the statuses the job can move to (Found → Applied or Closed; Follow up → Applied, In progress or Closed; Applied → In progress, Not selected or Closed; In progress → Not selected or Closed; Not selected → In progress; Closed → Found or Applied), plus "Done: clear the action" when another job has an Action line. Each choice is saved to `data/jobs/updates/<id>` (`{id, status?, last_update, reason, clear_action, at, by}`). If they move the same job twice before it's folded in, `reason` holds both steps, newest first, separated by semicolons, with a date on any older step. The page shows the result straight away. Whoever next saves the CSV (SCOUT on every run) folds these in: set the status if there is one, set `last_update`, remove the Action line if `clear_action`, add the reason to the Timeline, and delete the update documents in the same save.
+
+To change it: read the `apps` dataset and the CSV it points to (and `data/jobs/updates`), merge your changes into that version (never overwrite someone else's newer rows), upload the new CSV as an asset, then point the dataset at the new file and stamp `updated: {at, by}`. Put all your changes for one request into one save, so the person approves once.
 
 ## Templates
 
@@ -131,8 +158,10 @@ To change it: read the `apps` dataset and the CSV it points to, merge your chang
 
 ## Show your work
 
-People like to see things happening. Whenever you write something they'd want to watch appear, point the HQ at it in the same write: set `data/hq/state/view` to `{tab, at: <now, UTC ISO>}`, where `tab` is `start`, `jobs`, `recent` (Activity), `todo`, `profile`, `lore` (Stories), `templates` or `brief` (the Huddle). If they have the HQ open, it switches to that tab. For example, LORE sets `lore` when it saves a story; HUMBLEBRAG sets `profile` while filling in the profile; SCOUT sets `jobs` after adding roles. Tell them in a line where to look the first time ("Watch the Profile tab in your HQ").
+People like to see things happening. Whenever you write something they'd want to watch appear, point the HQ at it in the same write: set `data/hq/state/view` to `{tab, at: <now, UTC ISO>}`, where `tab` is `start`, `jobs`, (`recent` and `todo`, from older HQs, open Jobs; `todo` with the Found and Follow up tiles selected), `profile`, `lore` (Stories), `templates`, `brief` (the Huddle) or `news` (What's new). If they have the HQ open, it switches to that tab. For example, LORE sets `lore` when it saves a story; HUMBLEBRAG sets `profile` while filling in the profile; SCOUT sets `jobs` after adding roles. Tell them in a line where to look the first time ("Watch the Profile tab in your HQ").
 
 ## The page
+
+**Current page version: 2026.12.03.4.** The page records the version it was built from in `data/hq/state/page` (`{version}`). Any helper that finds it older or missing (an HQ set up before an update) loads `humblebrag` to repair the page before carrying on, so everyone's HQ gets page changes when they update the crew.
 
 `templates/hq/` in the `humblebrag` skill holds the page (`index.html`), the starting datasets, the starting Huddle and Profile sections, and the starting HQ state (`state.json`). Only setup writes the page. If the page looks broken, tell the person and suggest they ask HUMBLEBRAG to repair the HQ page; don't patch it from another helper.

@@ -16,6 +16,8 @@ HUMBLEBRAG is a set of five Claude skills that help you run a job search: tell y
 
 Everything personal (your profile, your stories, your jobs) lives in one private page in your own Claude account, called your **HUMBLEBRAG HQ**. The skills themselves contain nothing about you.
 
+If you'd like the crew to work a particular way just for you (a sign-off you always use, a quirk of a site you apply through), HUMBLEBRAG will offer to put it in **your own layer**: a small skill of your own that sits on top of the crew. When a new version of HUMBLEBRAG comes out, you install it as usual and your layer stays as it is.
+
 ## What you need
 
 - A paid Claude plan is recommended (the work is long-running and uses a decent number of messages).

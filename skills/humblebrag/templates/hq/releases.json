@@ -1,0 +1,58 @@
+{
+ "2026-12-03-2": {
+  "version": "2026.12.03.4",
+  "date": "2026-12-03",
+  "title": "One Jobs list, with status at your fingertips",
+  "summary": "Activity, To do and Jobs are now one list on the Jobs tab, with clearer badges and a guide line on every tab.",
+  "items": [
+   "**One list.** Every job is on the Jobs tab, newest change first. Each shows its status, company, title, fit and the first line of its notes; click the date or row to open the rest.",
+   "**Filter by status.** Pick one or more status tiles. Found plus Follow up is your to-do list; All jobs clears the filter. Search, sort and the count of recent changes sit above.",
+   "**Status switcher.** Click a job's badge to move it on, choosing from the statuses that make sense next. Each move is added to the job's Timeline.",
+   "**Follow up.** One status for anything waiting on you, such as an application that isn't confirmed. It replaces Unconfirmed.",
+   "**What's next, first.** The top line of every job says what to do next (or, for finished jobs, how it ended), in its status colour. Location and work type sit under Logistics.",
+   "**Status colours.** Found in SCOUT's colour, Follow up in BARD's, In progress in CHAMP's, Applied in plain text, and Not selected and Closed muted, on badges and tiles alike.",
+   "**Who to ask.** Every tab starts with a line saying what to ask the crew in the chat, and why."
+  ]
+ },
+ "2026-12-03": {
+  "version": "2026.12.03",
+  "date": "2026-12-03",
+  "title": "SCOUT runs when you ask, from what's in your HQ",
+  "summary": "SCOUT now reads where and what to search from your Profile every time, so changing your targets changes the next run straight away.",
+  "items": [
+   "**On request by default.** Say \"run SCOUT\" in any chat. A scheduled task is optional, and only runs on a timetable if you ask for one.",
+   "**SCOUT reports where you asked**, and switches your HQ to Activity, where every new role and update shows with its fit and the details below it.",
+   "**New roles wait on To do as Found.** A job stays Found until you apply or close it. Its title opens the listing; beside it, the fit dots and two buttons: apply (opens the application) and close. Other to-dos get done and dismiss buttons.",
+   "**Tidier job notes.** Each job's notes show as bullets: the role, the fit (as dots), logistics, things to follow up, other notes and a timeline, with empty ones hidden.",
+   "**Your HQ keeps up.** When HUMBLEBRAG is updated, it updates your HQ page too, without touching your data.",
+   "**Your search lives in your HQ.** Job sites, locations, applied-jobs lists and search terms are in your Profile's Market and What you're looking for sections; SCOUT never keeps its own copy.",
+   "**SCOUT knows more sites.** How to search SEEK and LinkedIn efficiently, check their applied-jobs lists, and read Roundcube webmail without marking anything read."
+  ]
+ },
+ "2026-12-02": {
+  "version": "2026.12.02",
+  "date": "2026-12-02",
+  "title": "Smoother hand-offs, more say over what you share, and SCOUT fills in forms",
+  "summary": "The crew now works more like a team: each helper hands work to the one who owns it, and your Profile holds more of what makes applications quick and accurate.",
+  "items": [
+   "**The right helper, every time.** Each helper hands work to the one who owns it, without you asking. BARD writes every letter and answer, even one that turns up halfway through a form.",
+   "**SCOUT fills in applications.** A field guide to Workday, SuccessFactors, Oracle, PageUp, Ashby, LinkedIn Easy Apply, SEEK and more: how they work and where they get stuck. It grows as SCOUT meets new sites.",
+   "**Recruiters and agencies.** When a recruiter turns up, the crew explains how agency recruiting works and the checks to make before you agree to be put forward.",
+   "**Share what you choose.** Stories have a new level, Applications only: details you're happy to send privately to an employer, but not post publicly. HUMBLEBRAG asks you to decide, detail by detail.",
+   "**New Profile sections.** How to position you (it grows as the crew learns about you), Sensitive answers (voluntary survey questions, filled in only the way you choose) and Your documents and tools (so SCOUT can attach your CV, and warn you if it's out of date). Sensitive answers, documents and mail are set up in a chat, so they're read-only on the page.",
+   "**Every letter kept.** BARD makes a PDF of every tailored letter, and saves it with every answer to Templates straight away. Letters open with \"Hello there,\" by default.",
+   "**BARD answers self-rating questions** (\"How would you rate your use of AI?\") with the option your stories back up, and shows you the alternatives first.",
+   "**Your own layer.** Personal rules go in a small skill of your own that sits on top of the crew, so updating HUMBLEBRAG never wipes them out. HUMBLEBRAG helps you make it.",
+   "**SCOUT searches more widely** (adjacent titles and shorthand like \"UX\"), rules roles out by reading the ad rather than the title, and can run whenever you ask instead of on a schedule.",
+   "**Who did what.** Each entry in the Huddle's change log names the helper behind it.",
+   "**This tab.** What's new in HUMBLEBRAG, from now on."
+  ]
+ },
+ "2026-11-30": {
+  "version": "2026.11.30",
+  "date": "2026-11-30",
+  "title": "HUMBLEBRAG HQ",
+  "summary": "One private page for your whole job search: your jobs, stories, profile, documents and the Huddle, kept by a crew of five helpers.",
+  "items": []
+ }
+}

@@ -3,15 +3,20 @@
 ## Before you start
 
 1. Make sure the role is in the tracker.
-2. Ask BARD (load `humblebrag-bard`) for the tailored CV, cover letter and any answers the form needs, unless they're already made. The person approves the words.
-3. Read the Profile's `answers`, `basics`, `market` and `claims` sections.
+2. Load BARD (`humblebrag-bard`) for the tailored CV, cover letter and any answers the form needs, unless they're already made. The person approves the words. Don't write them as SCOUT, and don't wait to be asked.
+3. Read the Profile's `basics`, `answers`, `sensitive`, `documents`, `market` and `claims` sections. Everything the form asks about them should come from there; if something's missing, ask once and offer to save it to the right section.
+4. **Applications first, outreach after.** When they have several roles to do, get the applications in first, then draft any notes to hiring managers, recruiters and contacts together at the end.
+5. If a recruiter or agency is involved, follow `references/recruiters.md` before anything is sent.
 
 ## In the browser
 
 - Use the browser the person prefers (the built-in browser in the Claude desktop app, or Claude in Chrome). Ask for access to each careers site as it comes up.
 - Open each application in its own tab. Don't navigate away from a tab they might be submitting in.
 - Fill in what you can from the Profile and BARD's work. Count characters for limited fields before you paste.
-- Upload the CV and letter if the site lets you; otherwise front the tab and tell them exactly which file to attach.
+- A question you didn't expect ("Why do you want to work here?", a summary of your experience, targeted questions, a referee note): load BARD to write it, then come back and paste it in.
+- **Attach their documents** from the Profile's `documents` section: the CV and letter named there, never a file it lists under "Never send". Use the link if there is one (see `references/systems.md`); otherwise front the tab and tell them exactly which file to attach. **Check the version first:** if BARD has updated the base CV or letter in Templates since the version date in `documents`, or the file at the link looks older (its date or size differs from what's recorded), say so before attaching, and offer to have BARD rebuild it and remind them to update the link.
+- **Standard questions** come from `answers` (work rights, notice, salary wording, declarations, referees), answered exactly as recorded and always truthfully.
+- **Voluntary survey questions** (age, gender, background, disability, orientation and so on) come from `sensitive`, following its "when to use it" column exactly. If a question isn't covered, or the column says to ask, ask them. If they've chosen not to store these, ask each time, or choose "Prefer not to say" if that's their standing choice.
 - "Autofill from résumé": if there's a separate place to attach the CV, skip autofill and fill the fields directly (autofill often pulls in odd content). If autofill is the only way, use it, then check and correct every field.
 - Untick marketing and job-alert boxes that are ticked by default, unless they want them.
 - Questions that don't match the role (a recruiter's form for another job, for example): say so in one line, then answer from the ad.
@@ -23,7 +28,7 @@ Pause, bring the tab to the front, and tell them exactly what to do, for:
 - passwords, signing in, creating accounts, verification codes and captchas
 - accepting terms, privacy notices, consent boxes, background-check consent
 - declarations about their own conduct or history
-- demographic questions, unless they've stored answers and asked you to use them
+- voluntary survey questions that `sensitive` doesn't cover, or marks "ask me"
 - the final **Submit**
 
 ## Declarations

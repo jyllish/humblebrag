@@ -35,7 +35,7 @@ Two readers see every application: a system (an applicant-tracking system, or AT
 - **Open** with who they are in a line and why this role, specifically. Skip "I am writing to apply for…".
 - **Prove it** with two or three stories that map to what the ad asks for. Name the results.
 - **Close** with confidence and warmth: what they'd like to talk about, and their availability and work arrangements if useful.
-- Address it to a named person if the ad or the company's site gives one; otherwise a simple greeting the market uses ("Hello," / "Dear Hiring Team,").
+- Open with "Hello there," for everyone, even when the ad names the hiring manager: a name feels too familiar from a stranger. Use something else only if the person asks for it (record it in the Profile's `voice` notes), or their market or language needs another greeting.
 
 ## Application questions
 
@@ -43,9 +43,24 @@ Two readers see every application: a system (an applicant-tracking system, or AT
 - Respect the limit. Count characters or words before you hand it over, and say the count.
 - If two questions overlap, use different stories.
 
+## Self-rating questions
+
+Forms sometimes ask people to rate themselves ("How would you describe your use of AI?", "Rate your experience with X from 1 to 5", "Which best describes you?").
+
+- Pick the option their stories can back up, at the level the role is pitched: for a leadership role, describe what they've made possible for teams, not just their own practice.
+- Lean confident, not inflated: if they're between two options and have evidence for the higher one, choose it.
+- Show them your pick, the next option either side, and the story that supports it, before they submit.
+- Save the question and their choice to Templates like any answer, so the next form starts from it.
+
+## Things to check with them first
+
+- Anything in `claims` under "check with you before using", and anything in `sensitive` marked "ask first" (such as lived experience): ask before it goes into any document, every time, unless they've told you otherwise.
+- Voluntary survey answers are SCOUT's, from `sensitive`; never fold them into a letter or answer.
+
 ## Things to never do
 
 - Invent or inflate: titles, numbers, responsibilities, credentials, employers.
-- Break a confidentiality limit in the Profile's `claims` section, or use a story marked `interview` or `private` in written documents.
+- Break a confidentiality limit in the Profile's `claims` section.
+- Use a story or detail above its `share` level: anything public (a base CV they'll post, LinkedIn, a portfolio) uses `public` only; writing sent privately to one employer (a tailored letter, form answers, a note to a hiring manager) can also use `applications`; `interview` and `private` never go in writing. If a strong story is `interview` or `private` and `claims` records no decision about applications, ask them once, record the answer in `claims` and the story's `share`, then write.
 - Apologise for gaps, or explain them unless asked.
 - Copy someone else's style (including the templates' example person).

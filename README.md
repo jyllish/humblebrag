@@ -20,6 +20,7 @@ HUMBLEBRAG ──► LORE ──► BARD ──► SCOUT ──► CHAMP
 - **Stories are the core.** Every document and answer is built from the person's own stories.
 - **Champion, accurately.** Helpers push people to own their work and reach for stretch roles, and never invent anything. See [shared/principles.md](shared/principles.md).
 - **Theirs, and portable.** Skills hold nothing personal; everything lives in the person's own HQ. No job market is assumed: setup asks.
+- **Personal rules in a layer of their own.** Anything that changes how the crew works for one person goes in a small personal skill that sits on top of the crew (HUMBLEBRAG helps them make it from `skills/humblebrag/templates/personal-layer/`), never in the crew's skills. So installing a new version of HUMBLEBRAG never wipes out their personalisation.
 
 ## Repo layout
 

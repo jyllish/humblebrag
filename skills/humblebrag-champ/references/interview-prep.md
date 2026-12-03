@@ -1,6 +1,6 @@
-# The role's prep doc
+# The role profile
 
-One Docs artifact per role that's progressing, titled "<Company>: <role>". It holds everything about the role, kept current at every stage. Sections, in this order:
+One Docs artifact per role that's progressing, titled "<Company> role profile: <role>". Set it up from what's already known; research the company and people (sections 5 and 6) only after they've agreed (see **When a role progresses** in the skill). It holds everything about the role, kept current at every stage. Sections, in this order:
 
 1. **To do:** what's on them, as tick boxes with dates. Top of the doc.
 2. **How it started and the timeline:** where they found it, when and how they applied, each step since.

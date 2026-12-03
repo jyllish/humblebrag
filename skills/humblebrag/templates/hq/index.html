@@ -59,8 +59,8 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 .hb-pip-done { border-color: var(--color-border-line); background: none; color: var(--color-fg-muted); font-weight: 400; padding-right: 8px; }
 .hb-pip-done::before { background: var(--color-ok); }
 .hb-recent { list-style: none; margin: 0; padding: 0; }
-.hb-recent li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: var(--cds-gap-xs) var(--cds-gap-sm); padding: var(--cds-pad-sm) 0; border-bottom: 1px solid var(--color-border-line); }
-.hb-recent li:last-child { border-bottom: 0; }
+.hb-recent > li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: var(--cds-gap-xs) var(--cds-gap-sm); padding: var(--cds-pad-sm) 0; border-bottom: 1px solid var(--color-border-line); }
+.hb-recent > li:last-child { border-bottom: 0; }
 .hb-recent-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cds-gap-xs) var(--cds-gap-sm); min-width: 0; }
 .hb-recent-note { grid-column: 2; }
 .hb-secs { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
@@ -127,6 +127,73 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 .hb-hsay { margin-top: auto; padding-top: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .hb-hsay q { color: var(--color-fg); }
 .hb-crewnote { margin-top: var(--cds-gap-sm); }
+.hb-whatsnew { margin: var(--cds-gap-sm) 0 0; }
+.hb-whatsnew button { font: inherit; color: var(--hb-accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.hb-rel { border-top: 1px solid var(--color-border-line); padding: var(--cds-pad-md) 0; }
+.hb-rel:first-child { border-top: 0; padding-top: 0; }
+.hb-rel h3 { margin: 0 0 4px; }
+.hb-rel ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; }
+.hb-rel li { margin: 6px 0; }
+.hb-jobacts { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 8px; vertical-align: middle; }
+.hb-jobacts .hb-btn { padding: 2px 10px; font-size: 0.85em; }
+.hb-recent-main .hb-jobacts { margin-left: auto; }
+#todo .hb-list > li { margin-bottom: var(--cds-gap-sm); }
+.hb-thead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.hb-thead .hb-jobacts, .hb-recent-main .hb-jobacts { margin-left: auto; }
+.hb-jtitle { font-weight: var(--cds-font-weight-medium); }
+.hb-nlist { margin: 4px 0 0; padding-left: 1.1em; font-size: 0.92em; color: var(--color-fg-muted); list-style: circle; }
+.hb-nlist li { margin: 2px 0; }
+.hb-nlist b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); margin-right: 2px; }
+.hb-icbtn { display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 0.85em; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 6px; padding: 3px 6px; cursor: pointer; text-decoration: none; }
+.hb-icbtn svg { width: 16px; height: 16px; }
+.hb-icbtn:hover { border-color: var(--hb-accent); color: var(--hb-accent); }
+.hb-icbtn.hb-confirm { border-color: var(--color-bad); color: var(--color-bad); }
+.hb-thead b, .hb-thead .hb-jtitle { max-width: 26ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: bottom; }
+.hb-ndet[open] > summary .hb-sumtext { display: none; }
+.hb-pill.hb-todo { border-color: var(--hb-accent); background: transparent; }
+/* Status badges: the label and the outline are always the same colour. On Activity and To do the badge is a switcher. */
+.hb-swbtn { font: inherit; font-size: var(--cds-font-size-caption); display: inline-flex; align-items: center; gap: 2px; padding: 1px 3px 1px 8px; cursor: pointer; color: var(--color-fg); background: transparent; }
+.hb-stat { border-color: currentColor; background: transparent; }
+.hb-stat.hb-s-found { color: var(--hb-c4); } .hb-stat.hb-s-follow { color: var(--hb-c3); } .hb-stat.hb-s-applied { color: var(--color-fg); } .hb-stat.hb-s-prog { color: var(--hb-c5); } .hb-stat.hb-s-muted { color: var(--color-fg-muted); }
+.hb-swbtn svg { width: 14px; height: 14px; opacity: .8; }
+.hb-swbtn:hover, .hb-swbtn[aria-expanded="true"] { background: color-mix(in srgb, currentColor 10%, transparent); }
+.hb-swbtn:focus-visible, .hb-tog:focus-visible, .hb-menu button:focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
+.hb-sw { position: relative; display: inline-flex; }
+.hb-menu { position: fixed; z-index: 1000; top: 0; left: 0; min-width: 12em; padding: 4px; display: flex; flex-direction: column; background: var(--color-panel, var(--color-bg)); border: 1px solid var(--color-border-line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.hb-mhead { font-size: 11px; color: var(--color-fg-muted); padding: 4px 8px 2px; }
+.hb-menu button { font: inherit; font-size: var(--cds-font-size-caption); display: flex; align-items: center; gap: 6px; text-align: left; background: none; border: 0; border-radius: 6px; padding: 5px 8px; cursor: pointer; color: var(--color-fg); }
+.hb-menu button:hover { background: color-mix(in srgb, var(--hb-accent) 10%, transparent); }
+.hb-menu button:disabled { opacity: .5; cursor: progress; }
+.hb-menu button svg { width: 14px; height: 14px; color: var(--hb-accent); }
+.hb-menu hr { border: 0; border-top: 1px solid var(--color-border-line); margin: 4px 0; }
+/* Activity and To do items open and close; the date is the toggle */
+.hb-recent > li { grid-template-columns: 5.4em minmax(0, 1fr); }
+.hb-recent > li:has(.hb-tog) { cursor: pointer; }
+.hb-recent > li .hb-recent-note { cursor: auto; }
+.hb-tog { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: baseline; gap: 3px; text-align: left; white-space: nowrap; }
+.hb-tog svg { width: 12px; height: 12px; align-self: center; transition: transform .15s; }
+.hb-shut .hb-tog svg { transform: rotate(-90deg); }
+.hb-recent > li > span.hb-date { padding-left: 15px; }
+.hb-shut .hb-recent-note { display: none; }
+.hb-n-action { --hb-t: var(--hb-c3); } .hb-n-action.hb-s-found { --hb-t: var(--hb-c4); } .hb-n-action.hb-s-applied { --hb-t: var(--color-fg); } .hb-n-action.hb-s-prog { --hb-t: var(--hb-c5); } .hb-n-action.hb-s-muted { --hb-t: var(--color-fg-muted); }
+.hb-nlist li.hb-n-action, .hb-nlist li.hb-n-action b { color: var(--hb-t); }
+.hb-recent-main { align-items: center; }
+.hb-guide { margin: 0 0 var(--cds-gap-md); }
+#crew .hb-lede { margin: 0 0 var(--cds-gap-lg); }
+/* Collapsed jobs show their first note line as a preview */
+.hb-preview { display: none; grid-column: 2; font-size: .92em; color: var(--color-fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hb-preview b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); margin-right: 2px; }
+.hb-shut .hb-preview { display: block; }
+.hb-preview.hb-n-action, .hb-preview.hb-n-action b { color: var(--hb-t); }
+/* Tiles take their status colour: the number, and the outline when selected */
+.hb-tile[data-status="Found"] { --hb-t: var(--hb-c4); } .hb-tile[data-status="Follow up"] { --hb-t: var(--hb-c3); } .hb-tile[data-status="Applied"] { --hb-t: var(--color-fg); } .hb-tile[data-status="In progress"] { --hb-t: var(--hb-c5); } .hb-tile[data-status="Not selected"], .hb-tile[data-status="Closed"] { --hb-t: var(--color-fg-muted); }
+.hb-tile .hb-tile-num { color: var(--hb-t, inherit); }
+.hb-tile.hb-active { border-color: var(--hb-t, var(--hb-accent)); box-shadow: inset 0 0 0 1px var(--hb-t, var(--hb-accent)); }
+.hb-right { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
+.hb-right .hb-fit { min-width: 5.2em; }
+.hb-right .hb-jobacts { margin-left: 0; width: 4.8em; justify-content: flex-end; }
+.hb-recent-main .hb-co, .hb-recent-main .hb-jtitle { max-width: 26ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: bottom; }
+.hb-applytext { display: block; white-space: normal; user-select: all; margin-top: 4px; }
 .hb-phase-h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--cds-gap-sm); margin: 0 0 var(--cds-gap-md); }
 .hb-phase-h b { font-weight: var(--cds-font-weight-medium); }
 .hb-phase-h .hb-ic { color: var(--color-fg-muted); }
@@ -279,6 +346,46 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 .hb-rtags .hb-flabel, .hb-rrel .hb-flabel { padding-top: 0; }
 .hb-pnext { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--color-border-line); }
 @media (max-width: 560px) { .hb-frow { grid-template-columns: 1fr; } .hb-flabel { padding-top: 0; } }
+/* Jobs: notes fold to one line */
+.hb-ndet summary { list-style: none; cursor: pointer; max-width: 34ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hb-ndet summary::-webkit-details-marker { display: none; }
+.hb-ndet summary::before { content: "\25B8\00A0"; }
+.hb-ndet[open] summary { white-space: normal; max-width: 48ch; }
+.hb-ndet[open] summary::before { content: "\25BE\00A0"; }
+/* Jobs: Updated, Status, Company, Role, Fit, Notes. Company stays compact so Notes get the room */
+#jobs .hb-table td:nth-child(3) { min-width: 12ch; max-width: 20ch; }
+#jobs .hb-table td:nth-child(4) { min-width: 22ch; }
+#jobs .hb-table td:nth-child(6), #jobs .hb-table th:nth-child(6) { width: 42%; min-width: 34ch; }
+#jobs .hb-ndet summary { max-width: 60ch; }
+#jobs .hb-ndet[open] summary { max-width: none; }
+/* Jobs: closed and not-selected rows dim to the muted tint */
+#jobs tr.hb-dim td, #jobs tr.hb-dim td a, #jobs tr.hb-dim .hb-note, #jobs tr.hb-dim .hb-fit { color: var(--color-fg-muted); }
+/* Huddle and Profile: room for the first column so words don't split */
+#brief .hb-md .hb-table td:first-child, #brief .hb-md .hb-table th:first-child, #profile .hb-md .hb-table td:first-child, #profile .hb-md .hb-table th:first-child { min-width: 16ch; overflow-wrap: normal; word-break: normal; hyphens: none; }
+/* To do */
+#todo .hb-list { list-style: disc; }
+#todo .hb-list .hb-date { display: inline-block; min-width: 4.5em; }
+#todo .hb-act { margin-right: 8px; font-weight: var(--cds-font-weight-medium); color: var(--hb-accent); border-color: color-mix(in srgb, var(--hb-accent) 55%, transparent); }
+/* Branding swatches: even columns, name and hex on their own lines */
+.hb-swatches { display: grid; grid-auto-flow: column; grid-auto-columns: 96px; gap: var(--cds-gap-sm); overflow-x: auto; max-width: 100%; }
+.hb-swatch { align-items: center; text-align: center; }
+.hb-swatch em { font-style: normal; color: var(--color-fg); }
+.hb-swatch code { font: inherit; font-variant-numeric: tabular-nums; }
+.hb-swatch input { height: 100%; }
+/* Templates: previews, viewer, written tiles */
+.hb-thumb { padding: 0; border: 1px solid var(--color-border-line); border-radius: 6px; background: #fff; cursor: zoom-in; max-width: 150px; overflow: hidden; }
+.hb-thumb img { display: block; width: 100%; }
+.hb-viewer { width: min(900px, 94vw); max-height: 92vh; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel, var(--color-bg)); color: var(--color-fg); padding: var(--cds-pad-md); }
+.hb-viewer::backdrop { background: rgb(0 0 0 / .55); }
+.hb-vhead { position: sticky; top: calc(-1 * var(--cds-pad-md)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); padding: var(--cds-pad-sm) 0; background: inherit; z-index: 1; }
+.hb-vhead > b { flex: 1 1 auto; }
+.hb-vpage { display: block; width: 100%; margin-top: var(--cds-gap-sm); border-radius: 4px; }
+.hb-vtext { white-space: pre-wrap; max-width: 70ch; margin-top: var(--cds-gap-sm); line-height: 1.55; }
+.hb-wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: var(--cds-gap-sm); margin-top: var(--cds-gap-xs); }
+.hb-wtile { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; background: var(--color-bg); }
+.hb-wtile b { font-weight: var(--cds-font-weight-medium); }
+.hb-wrole { font-size: var(--cds-font-size-caption); }
+.hb-wtile .hb-row { margin-top: auto; padding-top: 4px; }
 </style>
 
 <div class="hb" id="hq">
@@ -294,29 +401,30 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 
   <nav class="hb-tabs" id="tabs" role="tablist" aria-label="Views">
     <button type="button" class="hb-tab hb-on" id="tab-start" role="tab" data-tab="start" aria-controls="start" aria-selected="true"><span class="hb-ic" data-draw="icon" data-icon="home"></span><span class="hb-tl">Start here</span></button>
-    <button type="button" class="hb-tab" id="tab-recent" role="tab" data-tab="recent" aria-controls="recent" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="activity"></span><span class="hb-tl">Activity</span></button>
-    <button type="button" class="hb-tab" id="tab-todo" role="tab" data-tab="todo" aria-controls="todo" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="todo"></span><span class="hb-tl">To do</span></button>
     <button type="button" class="hb-tab" id="tab-jobs" role="tab" data-tab="jobs" aria-controls="jobs" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="jobs"></span><span class="hb-tl">Jobs</span></button>
     <button type="button" class="hb-tab" id="tab-profile" role="tab" data-tab="profile" aria-controls="profile" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="profile"></span><span class="hb-tl">Profile</span></button>
     <button type="button" class="hb-tab" id="tab-lore" role="tab" data-tab="lore" aria-controls="lore" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="stories"></span><span class="hb-tl">Stories</span></button>
     <button type="button" class="hb-tab" id="tab-templates" role="tab" data-tab="templates" aria-controls="templates" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="file"></span><span class="hb-tl">Templates</span></button>
     <button type="button" class="hb-tab" id="tab-brief" role="tab" data-tab="brief" aria-controls="brief" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="huddle"></span><span class="hb-tl">Huddle</span></button>
+    <button type="button" class="hb-tab" id="tab-news" role="tab" data-tab="news" aria-controls="news" aria-selected="false"><span class="hb-ic" data-draw="icon" data-icon="news"></span><span class="hb-tl">What's new</span></button>
   </nav>
   <section class="hb-tiles" id="tiles" data-source="summary" aria-label="Filter jobs by status" hidden>
-    <button type="button" class="hb-tile hb-active" data-status="" aria-pressed="true"><span class="hb-tile-label">All jobs</span><span class="hb-tile-num" data-draw="tile" data-source="summary" data-field="value" data-where="metric=All">—</span></button>
-    <button type="button" class="hb-tile" data-status="To apply" aria-pressed="false"><span class="hb-tile-label">To apply</span><span class="hb-tile-num" data-draw="tile" data-source="summary" data-field="value" data-where="metric=To apply">—</span></button>
-    <button type="button" class="hb-tile" data-status="Unconfirmed" aria-pressed="false"><span class="hb-tile-label">Unconfirmed</span><span class="hb-tile-num" data-draw="tile" data-source="summary" data-field="value" data-where="metric=Unconfirmed">—</span></button>
+    <button type="button" class="hb-tile" data-status="Found" aria-pressed="false"><span class="hb-tile-label">Found</span><span class="hb-tile-num" data-draw="tile" data-source="summary" data-field="value" data-where="metric=Found">—</span></button>
+    <button type="button" class="hb-tile" data-status="Follow up" aria-pressed="false"><span class="hb-tile-label">Follow up</span><span class="hb-tile-num" data-draw="tile" data-source="summary" data-field="value" data-where="metric=Follow up">—</span></button>
     <button type="button" class="hb-tile" data-status="Applied" aria-pressed="false"><span class="hb-tile-label">Applied</span><span class="hb-tile-num" data-draw="tile" data-source="summary" data-field="value" data-where="metric=Applied">—</span></button>
     <button type="button" class="hb-tile" data-status="In progress" aria-pressed="false"><span class="hb-tile-label">In progress</span><span class="hb-tile-num" data-draw="tile" data-source="summary" data-field="value" data-where="metric=In progress">—</span></button>
     <button type="button" class="hb-tile" data-status="Not selected" aria-pressed="false"><span class="hb-tile-label">Not selected</span><span class="hb-tile-num" data-draw="tile" data-source="summary" data-field="value" data-where="metric=Not selected">—</span></button>
     <button type="button" class="hb-tile" data-status="Closed" aria-pressed="false"><span class="hb-tile-label">Closed</span><span class="hb-tile-num" data-draw="tile" data-source="summary" data-field="value" data-where="metric=Closed">—</span></button>
+    <button type="button" class="hb-tile hb-active" data-status="" aria-pressed="true"><span class="hb-tile-label">All jobs</span><span class="hb-tile-num" data-draw="tile" data-source="summary" data-field="value" data-where="metric=All">—</span></button>
   </section>
 
   <section class="hb-card hb-start" id="start" role="tabpanel" aria-labelledby="tab-start">
-    <p class="hb-lede">A small crew that gets to know your career, finds roles that fit, and helps you apply with confidence.<br>They're in your corner.</p>
+    <p class="hb-guide" data-draw="guide" data-page="start" data-source="hq_state"></p>
     <p class="hb-next" id="next-step"><b>Next step</b><span data-draw="next" data-source="hq_state">—</span></p>
+    <p class="hb-note hb-whatsnew" data-draw="whatsnew" data-source="hq_releases" hidden></p>
     <section id="crew" aria-labelledby="crew-h">
       <h2 class="hb-h2" id="crew-h">Meet your crew</h2>
+      <p class="hb-lede">A small crew that gets to know your career, finds roles that fit, and helps you apply with confidence.</p>
       <div class="hb-crew">
         <article class="hb-helper" style="--hb-h: var(--hb-c1)"><span class="hb-hicon" data-draw="icon" data-icon="HUMBLEBRAG"></span><span class="hb-hname">HUMBLEBRAG</span><span class="hb-hacro"><b>H</b>elps <b>U</b>nassuming, <b>M</b>odest <b>B</b>uilders <b>L</b>ay out <b>E</b>xperience, <b>B</b>rilliantly <b>R</b>eaching <b>A</b>nd <b>G</b>etting hired</span><span class="hb-hjob">Your guide</span><span>Sets things up and suggests what's next.</span><span class="hb-hsay"><q>What should I do next?</q></span></article>
         <article class="hb-helper" style="--hb-h: var(--hb-c2)"><span class="hb-hicon" data-draw="icon" data-icon="LORE"></span><span class="hb-hname">LORE</span><span class="hb-hacro"><b>L</b>ibrary <b>O</b>f <b>R</b>eal <b>E</b>xperience</span><span class="hb-hjob">Your historian</span><span>Turns your work into strong stories.</span><span class="hb-hsay"><q>LORE, let's talk about my last role.</q></span></article>
@@ -346,6 +454,7 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
   </section>
 
   <section class="hb-card" id="jobs" role="tabpanel" aria-labelledby="tab-jobs" hidden>
+    <p class="hb-guide" data-draw="guide" data-page="jobs" data-source="hq_state"></p>
     <div class="hb-controls">
       <input class="hb-input hb-search" type="search" placeholder="Search before you apply…" aria-label="Search company or job title">
       <select class="dash-select hb-sort" aria-label="Sort by">
@@ -356,33 +465,11 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
       <button type="button" class="hb-btn hb-clear" hidden>Clear filter</button>
     </div>
     <p class="hb-match" data-draw="match">—</p>
-    <div class="hb-wrap">
-      <table class="hb-table" data-source="apps" data-row-key="id">
-        <thead><tr>
-          <th>Updated</th>
-          <th data-field="company">Company</th>
-          <th data-field="role">Role</th>
-          <th data-field="fit">Fit</th>
-          <th data-field="status">Status</th>
-          <th data-field="via">Via</th>
-          <th data-field="note">Notes</th>
-          <th data-field="link">Listing</th>
-        </tr></thead>
-        <tbody data-draw="rows"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="hb-card" id="recent" role="tabpanel" aria-labelledby="tab-recent" hidden>
-    <p class="hb-match" data-draw="recent-sub">—</p>
-    <ul class="hb-recent" data-draw="recent" data-source="apps"></ul>
-  </section>
-
-  <section class="hb-card" id="todo" role="tabpanel" aria-labelledby="tab-todo" hidden>
-    <ul class="hb-list" data-draw="todo" data-source="apps"></ul>
+    <ul class="hb-recent hb-jobs" data-draw="joblist" data-source="apps"></ul>
   </section>
 
   <section class="hb-card" id="profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+    <p class="hb-guide" data-draw="guide" data-page="profile" data-source="hq_state"></p>
     <p class="hb-next hb-intro"><b>Fill it in yourself?</b><span>Press Edit and replace each <code>[todo]</code>.<br>Or set any status from its menu: To do, Done, or Clear to start again.</span></p>
     <form class="hb-form" data-for="profile" hidden>
       <label>Editing <select class="dash-select hb-fsel" data-draw="profile-sel" data-source="profile" aria-label="Section to edit"></select></label>
@@ -397,17 +484,21 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
   </section>
 
   <section class="hb-card" id="lore" role="tabpanel" aria-labelledby="tab-lore" hidden>
+    <p class="hb-guide" data-draw="guide" data-page="lore" data-source="hq_state"></p>
     <p class="hb-match" data-draw="stories-sub" data-source="lore_roles lore_stories"></p>
     <div class="hb-filter" data-draw="stories-filter" data-source="lore_roles lore_stories"></div>
     <div id="lore-roles" data-draw="stories" data-source="lore_roles lore_stories"></div>
   </section>
 
   <section class="hb-card" id="templates" role="tabpanel" aria-labelledby="tab-templates" hidden>
+    <p class="hb-guide" data-draw="guide" data-page="templates" data-source="hq_state"></p>
     <h2 class="hb-h2">Your base documents</h2>
     <div class="hb-files" id="template-files" data-draw="templates" data-source="hq_templates"></div>
     <h2 class="hb-h2 hb-h2-gap">Written for applications</h2>
     <p class="hb-note hb-intro">Every cover letter and answer written for a job is kept here, so you can reuse the good ones.</p>
+    <div class="hb-controls"><input class="hb-input hb-wsearch" type="search" placeholder="Search by company, role or words in the letter…" aria-label="Search written documents"></div>
     <div class="hb-written" data-draw="written" data-source="hq_templates"></div>
+    <dialog class="hb-viewer" aria-label="Document viewer"></dialog>
   </section>
 
   <section class="hb-card" id="brief" role="tabpanel" aria-labelledby="tab-brief" hidden>
@@ -422,6 +513,11 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
       </div>
     </form>
     <div class="hb-secs" id="brief-sections" data-draw="brief" data-source="brief"></div>
+  </section>
+
+  <section class="hb-card" id="news" role="tabpanel" aria-labelledby="tab-news" hidden>
+    <p class="hb-note hb-intro">What's changed in HUMBLEBRAG, newest first.</p>
+    <div class="hb-news" data-draw="news" data-source="hq_releases"></div>
   </section>
 </div>
 

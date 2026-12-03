@@ -16,6 +16,9 @@ SKIP = {".DS_Store", "__pycache__"}
 
 
 def check(skill_dir):
+    extra = [f for f in skill_dir.rglob("*") if f.name.lower() == "skill.md" and f != skill_dir / "SKILL.md"]
+    if extra:
+        sys.exit(f"{skill_dir.name}: only one SKILL.md allowed per skill (uploads reject the zip). Rename: " + ", ".join(str(f.relative_to(skill_dir)) for f in extra))
     text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
     m = re.match(r"---\nname: (.+)\ndescription: (.+)\n---\n", text)
     if not m:

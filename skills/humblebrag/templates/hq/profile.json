@@ -2,25 +2,7 @@
  "basics": {
   "title": "Basics",
   "order": 1,
-  "body": "| Field | Your answer |\n| --- | --- |\n| Name on applications | [todo] |\n| Preferred name | [todo] |\n| Pronouns (optional) | [todo] |\n| Email | [todo] |\n| Phone | [todo] |\n| Where you live | [todo] |\n| Location to show on your CV | [todo] |\n| LinkedIn URL | [todo] |\n| Portfolio or website (optional) | [todo] |",
-  "status": "todo"
- },
- "market": {
-  "title": "Market",
-  "order": 3,
-  "body": "| Field | Your answer |\n| --- | --- |\n| Your field | [todo] |\n| Country or countries | [todo] |\n| Job sites you use | [todo] |\n| Other routes (recruiters, referrals) | [todo] |\n| Spelling | [todo] |\n| Work rights wording | [todo] |\n| Local conventions (CV length, photo, cover letters) | [todo] |",
-  "status": "todo"
- },
- "targets": {
-  "title": "What you're looking for",
-  "order": 4,
-  "body": "| Field | Your answer |\n| --- | --- |\n| Role titles | [todo] |\n| Level | [todo] |\n| Industries you'd love | [todo] |\n| Industries you won't work in | [todo] |\n| Company size or stage | [todo] |\n| Remote, hybrid or on-site | [todo] |\n| Most office days a week | [todo] |\n| Commute limit | [todo] |\n| Contract, permanent or either | [todo] |\n| Salary or day rate (optional) | [todo] |\n| Dealbreakers | [todo] |",
-  "status": "todo"
- },
- "mail": {
-  "title": "Mail",
-  "order": 5,
-  "body": "| Field | Your answer |\n| --- | --- |\n| Gmail, another inbox, or tell SCOUT yourself | [todo] |\n| Email provider, if not Gmail | [todo] |",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Name on applications | [todo] |\n| Legal name, if forms need it and it differs | [todo] |\n| Preferred name | [todo] |\n| Pronouns (optional) | [todo] |\n| Email | [todo] |\n| Phone (and the format forms accept) | [todo] |\n| Where you live | [todo] |\n| Postal address for forms (optional) | [todo] |\n| Location to show on your CV | [todo] |\n| LinkedIn URL | [todo] |\n| Portfolio or website (optional) | [todo] |",
   "status": "todo"
  },
  "look": {
@@ -29,22 +11,61 @@
   "body": "| Field | Your answer |\n| --- | --- |\n| Font | (starting font) [todo] |\n| Styles you'd never want | [todo] |",
   "status": "todo"
  },
+ "market": {
+  "title": "Market",
+  "order": 3,
+  "body": "| Field | Your answer |\n| --- | --- |\n| Your field | [todo] |\n| Country or countries | [todo] |\n| Job sites you use | [todo] |\n| Where to search on each site (locations, remote) | [todo] |\n| Applied-jobs lists SCOUT can check (e.g. SEEK, LinkedIn) | [todo] |\n| Other routes (recruiters, referrals) | [todo] |\n| Spelling | [todo] |\n| Work rights wording | [todo] |\n| Local conventions (CV length, photo, cover letters) | [todo] |",
+  "status": "todo"
+ },
+ "targets": {
+  "title": "What you're looking for",
+  "order": 4,
+  "body": "| Field | Your answer |\n| --- | --- |\n| Role titles | [todo] |\n| Adjacent titles worth a look (the same work under other names) | [todo] |\n| Search terms (what SCOUT types into job sites) | [todo] |\n| Level | [todo] |\n| Industries you'd love | [todo] |\n| Industries you won't work in | [todo] |\n| Kinds of role that aren't you (even with a matching title) | [todo] |\n| Company size or stage | [todo] |\n| Remote, hybrid or on-site | [todo] |\n| Most office days a week | [todo] |\n| Commute limit | [todo] |\n| Contract, permanent or either | [todo] |\n| Salary or day rate (optional) | [todo] |\n| Dealbreakers | [todo] |\n| Industries you won't work in, but want to hear about (flagged, never shortlisted) | [todo] |\n| When one company has two roles that fit, which you'd rather have | [todo] |\n| Employers or agencies where two applications are fine | [todo] |",
+  "status": "todo"
+ },
+ "positioning": {
+  "title": "How to position you",
+  "order": 5,
+  "body": "Grows as the crew learns about you: HUMBLEBRAG starts it from your CV, LORE adds to it from your stories, and CHAMP and BARD from your applications and interviews.\n\n| Field | Your answer |\n| --- | --- |\n| Headline (who you are, in one line) | [todo] |\n| How you work (two or three points) | [todo] |\n| Strengths to lead with | [todo] |\n| How to frame your experience for different kinds of role | [todo] |\n| Turning gaps into strengths | [todo] |\n| Ideas and lines you use, in your own words | [todo] |",
+  "status": "todo"
+ },
  "voice": {
   "title": "Voice",
   "order": 6,
-  "body": "LORE fills this in as you tell your stories.\n\n| Field | Your answer |\n| --- | --- |\n| Words you'd never put on a CV (optional) | [todo] |",
+  "body": "LORE fills this in as you tell your stories.\n\n| Field | Your answer |\n| --- | --- |\n| Words you'd never put on a CV (optional) | [todo] |\n| Sign-offs (applications, and your own messages) | [todo] |",
   "status": "todo"
  },
  "claims": {
   "title": "What not to claim, and what to keep private",
   "order": 7,
-  "body": "Share confidential work with LORE anyway: it'll help you talk about the skills, not the details.\n\n| Field | Your answer |\n| --- | --- |\n| Things people often assume about you that aren't true | [todo] |\n| Confidential work, by employer (unreleased, NDA, clients, internal tools, results) | [todo] |",
+  "body": "Share confidential work with LORE anyway: it'll help you talk about the skills, not the details.\n\n| Field | Your answer |\n| --- | --- |\n| Things people often assume about you that aren't true | [todo] |\n| Confidential work, by employer (unreleased, NDA, clients, internal tools, results) | [todo] |\n| What you've decided can go in applications you send to an employer (not posted publicly), by employer | [todo] |\n| Topics to check with you before using in any application | [todo] |",
   "status": "todo"
  },
  "answers": {
   "title": "Standard answers",
   "order": 8,
-  "body": "| Field | Your answer |\n| --- | --- |\n| Work rights | [todo] |\n| Notice period or availability | [todo] |\n| Open to relocating? | [todo] |\n| Education | [todo] |\n| Certifications or courses (optional) | [todo] |\n| Demographic questions: store answers, or answer each time? (optional) | [todo] |",
+  "body": "| Field | Your answer |\n| --- | --- |\n| Work rights | [todo] |\n| Notice period or availability | [todo] |\n| Open to relocating? | [todo] |\n| Salary, as you'd like it written on forms (optional) | [todo] |\n| Education | [todo] |\n| Certifications or courses (optional) | [todo] |\n| Previously worked for this employer? | [todo] |\n| Declarations and background-check questions | [todo] |\n| Referees (name, relationship, how to reach them) | [todo] |",
   "status": "todo"
+ },
+ "sensitive": {
+  "title": "Sensitive answers",
+  "order": 9,
+  "locked": true,
+  "body": "Optional, and set up with HUMBLEBRAG in a chat, so it can explain each one and record your choices. Many forms ask these in voluntary surveys. For each, choose whether the crew fills it in for you, asks you each time, or always answers \"Prefer not to say\".\n\n| Field | Your answer | When to use it |\n| --- | --- | --- |\n| How to handle these questions overall | [todo] | |\n| Age (or age band) | [todo] | |\n| Gender, and pronouns | [todo] | |\n| Ethnic or cultural background | [todo] | |\n| Indigenous identity (where forms ask) | [todo] | |\n| Disability or health condition | [todo] | |\n| Sexual orientation | [todo] | |\n| Caring responsibilities | [todo] | |\n| Lived experience you might draw on in applications | [todo] | Ask first, every time, unless you say otherwise |",
+  "status": "todo"
+ },
+ "documents": {
+  "title": "Your documents and tools",
+  "order": 10,
+  "locked": true,
+  "body": "Set up with HUMBLEBRAG in a chat. A link SCOUT can fetch lets it attach your files to forms for you; without one, it tells you which file to attach.\n\n| Field | Your answer |\n| --- | --- |\n| CV to send (link, file and version date) | [todo] |\n| Cover letter, generic (link, file and version date) | [todo] |\n| Portfolio or website | [todo] |\n| Never send (old versions, files with confidential details) | [todo] |\n| Where your files live | [todo] |\n| Document tool (what makes your CV and letters) | BARD's builder |\n| Where your CV wording is edited | BARD's copy, in Templates |",
+  "status": "todo"
+ },
+ "mail": {
+  "title": "Mail",
+  "order": 11,
+  "body": "| Field | Your answer |\n| --- | --- |\n| Gmail, another inbox, or tell SCOUT yourself | [todo] |\n| Email provider, if not Gmail | [todo] |\n| Webmail address and folder (if SCOUT reads it in the browser) | [todo] |\n| How SCOUT runs | On request (\"run SCOUT\") |",
+  "status": "todo",
+  "locked": true
  }
 }

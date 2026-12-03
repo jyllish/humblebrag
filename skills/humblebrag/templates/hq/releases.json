@@ -1,6 +1,6 @@
 {
  "2026-12-03-2": {
-  "version": "2026.12.03.7",
+  "version": "2026.12.03.8",
   "date": "2026-12-03",
   "title": "One Jobs list, with status at your fingertips",
   "summary": "Activity, To do and Jobs are now one list on the Jobs tab, with clearer badges and a guide line on every tab.",
@@ -15,7 +15,7 @@
    "**A lighter Huddle.** It now holds only this week, the chats and a short log (collapsed, two weeks long). Each job's details live in its notes, your decisions and documents in Profile, and setup progress on Start here, so nothing is kept twice.",
    "**Tidier tables.** Profile and Huddle tables share the same column widths, so they're easier to scan.",
    "**Richer job notes.** Follow up sits straight under the action; People and Docs get their own lines, with documents as named links; long lists and timelines break into sub-bullets.",
-   "**A tidier Profile.** Long answers show as bullets, and each fact lives in one place. General know-how about forms and mail now lives with SCOUT, so your Profile holds only what's yours."
+   "**Tidier tables and a tidy HQ.** Profile and Huddle tables share the same column widths, and HUMBLEBRAG keeps the Profile and Huddle in this shape as they grow."
   ]
  },
  "2026-12-03": {

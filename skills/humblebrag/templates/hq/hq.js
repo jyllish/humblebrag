@@ -35,7 +35,7 @@ window.hbCrew = (html) => String(html).replace(/\b(HUMBLEBRAG|LORE|BARD|SCOUT|CH
 dash.draw('icon', (el) => { el.innerHTML = hbSvg(el.dataset.icon); });
 dash.draw('crewtext', (el) => { el.innerHTML = hbCrew(hbEsc(el.dataset.crew || '')).replace(/\bYou\b/g, () => `<span class="hb-crewname" style="--hb-h: var(--color-fg)"><span class="hb-ic">${hbSvg('you')}</span>You</span>`); });
 window.hbState = {q: '', status: '', sort: 'date', theme: '', sel: new Set()};
-window.HB_PAGE_VERSION = '2026.12.03.7';
+window.HB_PAGE_VERSION = '2026.12.03.8';
 // Jobs, with any decisions made on this page (data/jobs/updates) laid over the CSV until SCOUT folds them in.
 window.hbJobs = () => {
   const a0 = dash.data('apps');

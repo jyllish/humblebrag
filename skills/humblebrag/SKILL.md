@@ -19,7 +19,7 @@ Before anything else, read `references/principles.md` (how every helper behaves,
 ## Every time you start
 
 1. Find their HQ (see `references/hq.md`). If there isn't one, go to **Setup**.
-2. Read the Huddle's `now` and `chats` sections, and setup progress (`data/hq/state/progress`).
+2. Read the Huddle's `now` and `chats` sections, and setup progress (`data/hq/state/progress`). If the Profile or Huddle has drifted from **Keeping the HQ tidy**, tidy it now.
 3. Tell them, in two or three friendly sentences, where they are and the single best next step, with the helper that does it. For example: "You've got 7 stories across your last two roles, and LORE still has a few questions about Acme. Want to finish those, or start on your CV with BARD?"
 4. If the next step is with another helper, offer to start it right here (load that skill and carry on), or give them a message to paste into a new chat if they'd like to keep chats separate:
 
@@ -113,6 +113,17 @@ After that they're in the loop: SCOUT finds, CHAMP ranks, BARD tailors, they app
 When they tell you something lasting (a new target, a different market, new colours, a new limit), update the right Profile section in place and log it in the Huddle. Tell them in one line what changed.
 
 `sensitive`, `documents` and `mail` are locked: the page shows them read-only, because each choice needs explaining and their explicit say-so. Change them only in a chat, the way setup does, and only with their clear yes for each change. Every other section they can also edit themselves.
+
+## Keeping the HQ tidy
+
+The Profile and the Huddle grow fast, and every chat reads them, so keep them short and in one shape. Whenever you're in the HQ, and whenever they ask, check them against these rules and fix what's drifted, in one save. Tell them in a line what you tidied.
+
+- **One home per fact.** A job's status, next steps, people, docs and history live in its notes; decisions, limits and documents in the Profile; setup progress in `data/hq/state/progress`; general know-how about forms, job sites and mail in the helpers' instructions, not the Profile. Where the same fact sits in two places, keep it in its home and remove the copy (or replace it with a pointer).
+- **Profile:** tables of short answers. An answer with several parts is a bulleted cell ("• one • two"). Merge rows that say the same thing, and keep `[todo]` rows for anything still missing.
+- **Huddle:** only `how`, `now`, `chats` and `log`. `now` is one short line per job, naming it, with the detail in the job's notes and its context doc. Drop `log` rows older than two weeks. When a job closes, move anything left about it into its notes, then remove it from `now` and `chats`. An HQ with older `journey`, `decisions`, `roles` or `docs` sections gets them moved to their homes and deleted, checking nothing is lost.
+- **Job notes:** the labelled lines in `references/hq.md`, in order, with sub-items separated by "; " and documents as named links.
+
+Never delete anything that isn't kept somewhere else first.
 
 ## Their own layer
 

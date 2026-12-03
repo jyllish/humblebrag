@@ -173,6 +173,6 @@ People like to see things happening. Whenever you write something they'd want to
 
 ## The page
 
-**Current page version: 2026.12.03.7.** The page records the version it was built from in `data/hq/state/page` (`{version}`). Any helper that finds it older or missing (an HQ set up before an update) loads `humblebrag` to repair the page before carrying on, so everyone's HQ gets page changes when they update the crew.
+**Current page version: 2026.12.03.8.** The page records the version it was built from in `data/hq/state/page` (`{version}`). Any helper that finds it older or missing (an HQ set up before an update) loads `humblebrag` to repair the page before carrying on, so everyone's HQ gets page changes when they update the crew.
 
 `templates/hq/` in the `humblebrag` skill holds the page (`index.html`), the starting datasets, the starting Huddle and Profile sections, and the starting HQ state (`state.json`). Only setup writes the page. If the page looks broken, tell the person and suggest they ask HUMBLEBRAG to repair the HQ page; don't patch it from another helper.

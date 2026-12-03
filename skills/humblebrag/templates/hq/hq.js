@@ -158,6 +158,7 @@ window.hbRefs = (text) => String(text).replace(/\bjob (\d+)\b(?!\s*[(:])/gi, (m,
 hbState.open = (() => { try { return new Set(JSON.parse(localStorage.getItem('hb-open') || '[]')); } catch (e) { return new Set(); } })();
 window.hbItem = (r) => {
   const li = document.createElement('li');
+  if (r.status === 'Not selected' || r.status === 'Closed') li.classList.add('hb-done');
   const nl = hbNoteList(r); nl.classList.add('hb-recent-note');
   const has = nl.childNodes.length > 0, shut = has && !hbState.open.has(String(r.id));
   const d = document.createElement(has ? 'button' : 'span'); d.className = 'hb-date' + (has ? ' hb-tog' : '');

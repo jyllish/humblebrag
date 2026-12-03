@@ -180,6 +180,12 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 .hb-recent-main { align-items: center; }
 .hb-guide { margin: 0 0 var(--cds-gap-md); }
 #crew .hb-lede { margin: 0 0 var(--cds-gap-lg); }
+/* Job rows line up in columns: badge, company, title, fit */
+.hb-recent-main { display: grid; grid-template-columns: 8.6em minmax(0, 20ch) minmax(0, 1fr) auto; align-items: center; }
+.hb-recent-main .hb-co, .hb-recent-main .hb-jtitle { max-width: 100%; display: block; }
+.hb-recent-main .hb-sw { justify-self: start; }
+.hb-recent-main .hb-right { margin-left: 0; }
+@media (max-width: 640px) { .hb-recent-main { display: flex; flex-wrap: wrap; } .hb-recent-main .hb-co, .hb-recent-main .hb-jtitle { max-width: 26ch; display: inline-block; } .hb-recent-main .hb-right { margin-left: auto; } }
 /* Collapsed jobs show their first note line as a preview */
 .hb-preview { display: none; grid-column: 2; font-size: .92em; color: var(--color-fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hb-preview b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); margin-right: 2px; }

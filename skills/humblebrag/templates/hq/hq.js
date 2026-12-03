@@ -116,27 +116,6 @@ dash.draw('match', (el) => {
     : hbEsc(q ? (n ? `${n} match${n === 1 ? '' : 'es'} for "${q}": you may already have this one.` : `No jobs match "${q}".`) : `${n} of ${a.data.length} jobs${hbState.status ? `: ${hbState.status}` : ''}. ${hbRecent().length} change${hbRecent().length === 1 ? '' : 's'} in the last ${HB_RECENT_DAYS} days.`);
 });
 
-dash.draw('rows-table', (tb) => {
-  tb.replaceChildren();
-  const a = hbJobs();
-  if (a.status !== 'ok') { if (a.status === 'error') { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.textContent = 'Failed to load'; } return; }
-  for (const r of hbFiltered()) {
-    const tr = tb.insertRow();
-    tr.dataset.key = encodeURIComponent(r.id);
-    if (r.status === 'Closed' || r.status === 'Not selected') tr.className = 'hb-dim';
-    const c1 = tr.insertCell(); c1.className = 'hb-date'; c1.textContent = hbLast(r) ? hbDate(hbLast(r)) : '—';
-    const c4 = tr.insertCell(); const pill = document.createElement('span'); pill.className = 'hb-pill hb-stat ' + hbClass(r.status); pill.textContent = r.status || ''; c4.append(pill);
-    const c2 = tr.insertCell(); c2.className = 'hb-co'; c2.textContent = r.company || '';
-    // The title links to the listing; how they applied shows on hover.
-    const c3 = tr.insertCell(); const t3 = hbTitle(r); if (r.via) t3.title = 'Via ' + r.via; c3.append(t3);
-    if (r.location || r.work_type) { const s = document.createElement('div'); s.className = 'hb-note'; s.textContent = [r.location, r.work_type].filter(Boolean).join(' · '); c3.append(s); }
-    const cf = tr.insertCell(); cf.className = 'hb-fit'; cf.textContent = hbFit(r); cf.title = r.fit ? `Fit ${r.fit} of 5` : 'Not scored yet';
-    // Notes fold to their first line; open them to read every part as bullets.
-    const c6 = tr.insertCell(); c6.className = 'hb-note';
-    const nt = [r.applied && hbLast(r) !== r.applied ? 'Applied ' + hbDate(r.applied) : '', String(r.note || '').split('\n')[0].replace(/^\s*(action|role|fit|logistics|follow up|notes|timeline)\s*:\s*/i, '')].filter(Boolean).join(' · ');
-    if (nt) { const det = document.createElement('details'); det.className = 'hb-ndet'; const sm = document.createElement('summary'); const st = document.createElement('span'); st.className = 'hb-sumtext'; st.textContent = nt; sm.append(st); det.append(sm, hbNoteList(r)); c6.append(det); }
-  }
-});
 
 const HB_RECENT_DAYS = 7;
 // Jobs: one list for everything. Tiles filter it (several at once; All jobs clears them); each job opens to show its notes.
@@ -154,18 +133,6 @@ window.hbRecent = () => {
   const cutoff = d3.utcFormat('%Y-%m-%d')(d3.utcDay.offset(hbParse(latest), -(HB_RECENT_DAYS - 1)));
   return a.data.filter((r) => hbLast(r) >= cutoff).sort((x, y) => d3.descending(hbLast(x), hbLast(y)) || d3.descending(Number(x.id), Number(y.id)));
 };
-dash.draw('recent-sub', (el) => {
-  const a = hbJobs();
-  if (a.status !== 'ok') { el.textContent = '—'; return; }
-  const n = hbRecent().length;
-  el.textContent = n ? `${n} change${n === 1 ? '' : 's'} in the last ${HB_RECENT_DAYS} days.` : 'No activity yet.';
-});
-dash.draw('recent', (el) => {
-  el.replaceChildren();
-  const a = hbJobs();
-  if (a.status !== 'ok') return;
-  for (const r of hbRecent().slice(0, 20)) el.append(hbItem(r));
-});
 // A job's title links to its listing; Found jobs get two icon buttons: apply (open the listing) and close (not applying).
 window.hbTitle = (r) => {
   if (hbSafeUrl(r.link)) { const a = document.createElement('a'); a.className = 'hb-jtitle'; a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Open the listing'; a.textContent = r.role || 'Listing'; return a; }
@@ -346,14 +313,6 @@ window.hbAct = (r) => {
   for (const [re, v] of rules) if (re.test(t)) return v;
   return 'Do';
 };
-dash.draw('todo', (el) => {
-  el.replaceChildren();
-  const a = hbJobs();
-  if (a.status !== 'ok') return;
-  const items = a.data.filter(hbNeeds).sort((x, y) => d3.descending(hbLast(x), hbLast(y)));
-  for (const r of items) el.append(hbItem(r));
-  if (!items.length) { const li = document.createElement('li'); li.className = 'hb-note'; li.textContent = 'Nothing waiting on you.'; el.append(li); }
-});
 
 // Lore
 window.hbArr = (v) => Array.isArray(v) ? v : (typeof v === 'string' && v.trim() ? (() => { try { const p = JSON.parse(v); return Array.isArray(p) ? p : [v]; } catch (e) { return v.split(',').map((x) => x.trim()).filter(Boolean); } })() : []);

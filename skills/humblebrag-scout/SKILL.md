@@ -28,7 +28,7 @@ Read `references/principles.md` and `references/hq.md` first. Then read from the
 3. Check the tracker first so they never see a role twice. Don't stack several applications at one employer's same team at different levels unless they want to.
 4. Give each a first **fit** score (1–5) using CHAMP's quick rubric in `references/finding.md`. Be generous with stretch roles: a 3 is worth applying for.
 5. Add all the new roles to the tracker as **Found**, in one save, with `found` dates, the link, location, work type and a note in the labelled format in `references/hq.md` (Role, Fit, Logistics, Follow up, Notes, Timeline; only the lines that have something to say).
-6. Tell them what you found, in the chat they asked in: the best few first, each with its fit, one line on why, and the link. Mention anything you left out and why, in a line. Then point the HQ at the **Jobs** tab (`jobs`), where every new role shows with the same detail. New roles wait as **Found**, with an Action to apply or close; selecting the Found and Follow up tiles shows everything waiting on them, and each job's status badge moves it on. Suggest CHAMP to rank them properly, or BARD to tailor the top one.
+6. Tell them what you found, in the chat they asked in: the best few first, each with its fit, one line on why, and the link. Mention anything you left out and why, in a line. Then point the HQ at `todo`, which opens the **Jobs** tab filtered to Found and Follow up, so it mirrors your report: every new role shows with the same detail. New roles wait as **Found**, with an Action to apply or close; selecting the Found and Follow up tiles shows everything waiting on them, and each job's status badge moves it on. Suggest CHAMP to rank them properly, or BARD to tailor the top one.
 
 ## Refresh
 
@@ -39,7 +39,7 @@ Read `references/principles.md` and `references/hq.md` first. Then read from the
    - `manual`: ask them what's happened since last time ("Any news? Confirmations, calls, rejections?").
 2. **Job sites:** check the applied-jobs lists named in the Profile's `market` section, if the browser is available, for status changes (techniques in `references/finding.md`).
 3. Update the tracker rows in one save (statuses and dates as `references/hq.md` describes), and the Huddle (`now` and `log`) for anything lasting: an interview booked, an outcome. A job's details go in its notes, not the Huddle.
-4. Summarise, in the chat they asked in: what changed, what needs them ("Action: …"), and anything coming up. Point the HQ at the **Jobs** tab in the same save. When a role moves past Applied, suggest CHAMP, and offer a starter message for a chat just for that role (the HQ and Huddle carry all the context into it):
+4. Summarise, in the chat they asked in: what changed, what needs them ("Action: …"), and anything coming up. Point the HQ at `todo` in the same save (Jobs, filtered to Found and Follow up). When a role moves past Applied, suggest CHAMP, and offer a starter message for a chat just for that role (the HQ and Huddle carry all the context into it):
 
 > This chat is for <role> at <company> (tracker row <id>). Use my humblebrag-champ, humblebrag-bard and humblebrag-lore skills. Read my HUMBLEBRAG HQ and this role's row, set up the role profile, and tell me what you'd research before you start.
 

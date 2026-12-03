@@ -169,7 +169,7 @@ To change it: read the `apps` dataset and the CSV it points to (and `data/jobs/u
 
 ## Show your work
 
-People like to see things happening. Whenever you write something they'd want to watch appear, point the HQ at it in the same write: set `data/hq/state/view` to `{tab, at: <now, UTC ISO>}`, where `tab` is `start`, `jobs`, (`recent` and `todo`, from older HQs, open Jobs; `todo` with the Found and Follow up tiles selected), `profile`, `lore` (Stories), `templates`, `brief` (the Huddle) or `news` (What's new). If they have the HQ open, it switches to that tab. For example, LORE sets `lore` when it saves a story; HUMBLEBRAG sets `profile` while filling in the profile; SCOUT sets `jobs` after adding roles. Tell them in a line where to look the first time ("Watch the Profile tab in your HQ").
+People like to see things happening. Whenever you write something they'd want to watch appear, point the HQ at it in the same write: set `data/hq/state/view` to `{tab, at: <now, UTC ISO>}`, where `tab` is `start`, `jobs`, `todo` (Jobs, filtered to Found and Follow up: what's waiting on them; SCOUT ends every run here), `profile`, `lore` (Stories), `templates`, `brief` (the Huddle) or `news` (What's new). If they have the HQ open, it switches to that tab. For example, LORE sets `lore` when it saves a story; HUMBLEBRAG sets `profile` while filling in the profile; SCOUT sets `jobs` after adding roles. Tell them in a line where to look the first time ("Watch the Profile tab in your HQ").
 
 ## The page
 

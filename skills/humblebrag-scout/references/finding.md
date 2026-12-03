@@ -11,7 +11,7 @@ Use the sites in the Profile's `market` section, in the order they gave. If they
 - specialist boards for their field (tech, health, government, non-profit, creative, academic…)
 - government and public-sector job portals
 - the careers pages of companies on their wish list (ask if they have one; record it in `targets`)
-- recruiters they work with (record names in the Huddle's `decisions` or `roles`)
+- recruiters they work with (record them in the job's notes, and anything standing in the Profile's `targets`)
 
 ## How to search
 

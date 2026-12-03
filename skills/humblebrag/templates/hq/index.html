@@ -180,6 +180,11 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 .hb-recent-main { align-items: center; }
 .hb-guide { margin: 0 0 var(--cds-gap-md); }
 #crew .hb-lede { margin: 0 0 var(--cds-gap-lg); }
+/* Profile and Huddle tables: the same column breaks everywhere (two columns: a quarter and the rest; three: two narrow and a wide last) */
+:is(#brief, #profile) .hb-md .hb-table { table-layout: fixed; width: 100%; }
+:is(#brief, #profile) .hb-md .hb-table:has(tr > :nth-child(2):last-child) tr > :first-child { width: 26%; }
+:is(#brief, #profile) .hb-md .hb-table:has(tr > :nth-child(3):last-child) tr > :is(:first-child, :nth-child(2)) { width: 22%; }
+.hb-logdet summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 /* Job rows line up in columns: badge, company, title, fit */
 .hb-recent-main { display: grid; grid-template-columns: 8.6em minmax(0, 20ch) minmax(0, 1fr) auto; align-items: center; }
 .hb-recent-main .hb-co, .hb-recent-main .hb-jtitle { max-width: 100%; display: block; }

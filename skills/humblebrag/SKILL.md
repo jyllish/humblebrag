@@ -19,7 +19,7 @@ Before anything else, read `references/principles.md` (how every helper behaves,
 ## Every time you start
 
 1. Find their HQ (see `references/hq.md`). If there isn't one, go to **Setup**.
-2. Read the Huddle's `now`, `journey` and `roles` sections.
+2. Read the Huddle's `now` and `chats` sections, and setup progress (`data/hq/state/progress`).
 3. Tell them, in two or three friendly sentences, where they are and the single best next step, with the helper that does it. For example: "You've got 7 stories across your last two roles, and LORE still has a few questions about Acme. Want to finish those, or start on your CV with BARD?"
 4. If the next step is with another helper, offer to start it right here (load that skill and carry on), or give them a message to paste into a new chat if they'd like to keep chats separate:
 
@@ -95,11 +95,11 @@ First read the Profile: they may have filled some of it in themselves. For anyth
 
 ### 9. Hand over to LORE
 
-Update the Huddle (`journey`, `now`, `log`), then tell them the next step is their stories: LORE will build their timeline from the CV and start asking about the projects behind it. Offer to load `humblebrag-lore` right now.
+Update setup progress (`data/hq/state/progress`) and the Huddle (`now`, `log`), then tell them the next step is their stories: LORE will build their timeline from the CV and start asking about the projects behind it. Offer to load `humblebrag-lore` right now.
 
 ## Keeping the journey current
 
-The Huddle's `journey` section is the checklist. Tick items as they're done (change `- [ ]` to `- [x]`), and keep the **Next step** line accurate. A rough guide to when each stage is done:
+Setup progress lives in `data/hq/state/progress` and is drawn on Start here. Mark each step done as it's finished, and keep its `next` line accurate. A rough guide to when each stage is done:
 
 - CV handed over (or skipped) and Profile done: branding, field, location, market, targets and mail recorded.
 - Timeline: LORE has written their roles.

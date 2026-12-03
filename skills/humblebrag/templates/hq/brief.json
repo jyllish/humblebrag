@@ -2,41 +2,21 @@
  "how": {
   "title": "How the Huddle works",
   "order": 1,
-  "body": "Shared notes that keep every chat in sync, including chats for single jobs. Every chat reads this first and updates it when something lasting changes. Edit any section yourself."
+  "body": "The Huddle holds only what has no other home in your HQ: what's coming up this week, which chat does what, and a short log of recent changes. Every HUMBLEBRAG chat reads it before it starts, so none of them make you repeat yourself.\n\n| Looking for | Where it lives |\n| --- | --- |\n| A job's status, next steps, people and history | Its notes on the **Jobs** tab |\n| Your decisions, limits, documents and how to present you | **Profile** |\n| Setup progress | **Start here** |\n| Letters and answers written for jobs | **Templates** |\n\nWhen a job closes, anything about it here moves into its notes. You can edit any section yourself."
  },
  "now": {
   "title": "Where things stand",
   "order": 2,
   "body": "Just getting started."
  },
- "journey": {
-  "title": "Your journey",
-  "order": 3,
-  "body": "**Getting set up**\n\n- [x] Install HUMBLEBRAG\n- [ ] Hand over your CV\n- [ ] Profile: field, location, market, targets, mail, colours\n- [ ] Timeline (LORE builds it from your CV)\n- [ ] Story sessions with LORE (aim for 3+ stories per recent role)\n- [ ] Base CV and cover letter with BARD\n\n**Then on repeat**\n\n- SCOUT finds roles\n- CHAMP ranks them\n- BARD tailors\n- You apply\n- Interviews: CHAMP preps, LORE saves new stories\n\n**Next step:** hand HUMBLEBRAG your CV."
- },
- "decisions": {
-  "title": "Standing decisions",
-  "order": 4,
-  "body": "| Topic | Decision |\n| --- | --- |\n| Yours to do | Passwords, accounts, codes, consent boxes, the final Submit, and sending messages. |"
- },
- "roles": {
-  "title": "Active roles",
-  "order": 5,
-  "body": "Roles past \"applied\" (a callback, a screening call, an interview), one row each.\n\n| Role | Where it's at | People | Next step |\n| --- | --- | --- | --- |"
- },
- "docs": {
-  "title": "Documents and links",
-  "order": 6,
-  "body": "| What | Where |\n| --- | --- |"
- },
  "chats": {
   "title": "The chats",
-  "order": 7,
+  "order": 3,
   "body": "| Chat | What it does |\n| --- | --- |"
  },
  "log": {
   "title": "Change log",
-  "order": 8,
-  "body": "Newest first.\n\n| Date | Who | Change |\n| --- | --- | --- |"
+  "order": 4,
+  "body": "Newest first; the last two weeks only.\n\n| Date | Who | Change |\n| --- | --- | --- |"
  }
 }

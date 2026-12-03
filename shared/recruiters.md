@@ -21,7 +21,7 @@ Record the agency, the employer (once known) and each consent in the tracker row
 
 ## Every time
 
-- **Written consent for each submission.** Suggest they tell the agency, once, that nothing is to be sent anywhere without their written okay each time. Note it in the Huddle's `decisions`.
+- **Written consent for each submission.** Suggest they tell the agency, once, that nothing is to be sent anywhere without their written okay each time. Note it in the Profile's `targets` (Recruiters row).
 - **Declarations must be true.** If a form or agency asks "Have you applied to this employer before?" or "Have you been submitted for this role by anyone else?", answer from the tracker, exactly. A different role at the same employer is still "yes, for another role". Never let them tick something untrue.
 - **Documents.** Agencies often ask for Word so they can reformat. Send the PDF as the version of record plus a plain Word copy, and ask to see their formatted version before it goes to the client.
 - **Their own application first?** If they've already applied directly, tell the agency so before anything is sent.

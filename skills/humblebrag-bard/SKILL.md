@@ -36,7 +36,7 @@ The Profile's `documents` section says which tool makes their documents. The def
 5. **Build the PDFs** with `templates/build.py`, using a theme from the Profile's Branding section: its colours, font, and Light background as the paper colour (also in `data/hq/state/theme`). Check the text reads well on that paper. Copy `templates/` into your working folder first. Check every page by rendering it to an image and looking at it: nothing cut off, page count right for their market (usually one to two pages for a CV, one for a letter), colours as they chose.
 6. **Save to the HQ's Templates tab:** upload the base CV and letter PDFs (and Word versions, if you made them) to their HQ as assets, then write `data/hq/templates/cv` and `data/hq/templates/letter` as `references/hq.md` describes, and point the HQ at the Templates tab. They can download them from there any time.
 7. **Deliver:** send the PDF and the plain-text copy. If they'd like an editable version, make a Docs artifact with the same content (it exports to Word and PDF). If their computer is connected and they'd like files saved there, save them to the folder they choose.
-8. **Record it:** add the documents to the Huddle's `docs` section (what, version, date, where), mark the `documents` step done in `data/hq/state/progress`, tick the journey item, and log it. Save the final `cv.json`, `letter.json` and `theme.json` content in the Huddle's `docs` section or as a Docs artifact, so later chats can tailor from it without starting over.
+8. **Record it:** add the documents to the Profile's `documents` section (what, version, date, where), mark the `documents` step done in `data/hq/state/progress`, and add a Huddle `log` row. Save the final `cv.json`, `letter.json` and `theme.json` content as a Docs artifact, linked from the Profile's `documents` section,, so later chats can tailor from it without starting over.
 
 ## Tailoring for a role
 
@@ -49,7 +49,7 @@ When they (or SCOUT) bring you a role:
 5. Answer any application questions using `references/writing.md` (STAR answers, word or character limits counted).
 6. Show them the words first, then build. Every tailored letter gets a PDF, every time, even when the form only takes pasted text (they may want to attach it, or send it later): build it with `templates/build.py`, or with their own document tools if the Profile or their personal skills name some. Name files clearly (`<name>-<company>-letter.pdf`, `<name>-<company>-cv.pdf`).
 7. **Keep a copy, straight away** (don't wait to be asked, and don't leave it for the end of the session): each letter, tailored CV and form answer goes in the Templates tab, under *Written for applications* (see `references/hq.md`), with the approved text, the question word for word, the company, role and tracker id, and the PDF uploaded to the HQ as an asset. Save all of one application's pieces in one write. If the person edits an answer in the form before submitting, update the saved text to what they sent. Before writing a new answer, check there for one they've already approved for a similar question, and offer to start from it.
-8. Add it to the tracker row's Timeline (for example "3 Dec: tailored CV and letter") and the Huddle's `docs`.
+8. Add it to the tracker row's Timeline (for example "3 Dec: tailored CV and letter") and a Huddle `log` row.
 
 ## Other writing
 

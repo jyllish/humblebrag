@@ -40,14 +40,14 @@ When they have a call or message with a recruiter or agency, prep them with `ref
 
 When a role moves past Applied (a reply, a screening call, an interview, an assessment), do two things, in this order.
 
-**1. Offer a focused chat.** Suggest they start a new chat just for this role, so the conversation stays on it. Tell them nothing is lost: the HQ and the Huddle hold the role's history, so the new chat picks up everything. Give them the line to open it with, for example "CHAMP, let's work on the <Company> role". Before they go, make sure the tracker row and the Huddle's `roles` row are current, so the new chat starts from the latest.
+**1. Offer a focused chat.** Suggest they start a new chat just for this role, so the conversation stays on it. Tell them nothing is lost: the HQ and the Huddle hold the role's history, so the new chat picks up everything. Give them the line to open it with, for example "CHAMP, let's work on the <Company> role". Before they go, make sure the job's notes are current (Action, Follow up, people and Timeline), so the new chat starts from the latest.
 
 **2. Start the role profile, then offer the research.** The role profile is one Docs artifact per role, titled "<Company> role profile: <role>", following `references/interview-prep.md`. It's a reference for everything about the role, useful whether or not a call ever happens.
 
 - **Set it up straight away** from what's already known: the ad, the tracker row, the correspondence, the people they've dealt with, the to do list, and the fit analysis and pitch from their stories. That's cheap, so no need to ask.
 - **Offer the research, and wait for a yes.** Researching the company and the people is the expensive part. Offer it proactively when the role progresses or the focused chat starts, and whenever they ask. Before starting, say in a short list what you'd look up: the company (what it does, customers, size and stage, recent news, competitors), the key people (likely manager and interviewers, leadership in the area), and likely questions for the next step. Say it takes a fair bit of searching, so they can choose whether it's worth the energy now, or ask for a lighter version (for example, skip the people). Research only what they agree to.
 
-Link the profile in the tracker row's note and the Huddle's `roles` and `docs`. Then rehearse with them if they'd like: ask the likely questions one at a time, listen, and coach (structure, specifics, confidence), then let them try again.
+Link the profile in the job's notes. Then rehearse with them if they'd like: ask the likely questions one at a time, listen, and coach (structure, specifics, confidence), then let them try again.
 
 ## Debrief
 
@@ -75,4 +75,4 @@ Look across the roles they want and the gaps CHAMP keeps noting. Suggest a short
 
 ## Keep the Huddle current
 
-Log rankings, role profiles, interview outcomes and decisions in the Huddle, and keep `now` and `roles` accurate.
+Record rankings, role profiles and interview outcomes in each job's notes, decisions in the Profile, and keep the Huddle's `now` and `log` accurate.

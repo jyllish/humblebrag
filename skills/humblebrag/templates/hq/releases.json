@@ -1,6 +1,6 @@
 {
  "2026-12-03-2": {
-  "version": "2026.12.03.4",
+  "version": "2026.12.03.5",
   "date": "2026-12-03",
   "title": "One Jobs list, with status at your fingertips",
   "summary": "Activity, To do and Jobs are now one list on the Jobs tab, with clearer badges and a guide line on every tab.",
@@ -11,7 +11,9 @@
    "**Follow up.** One status for anything waiting on you, such as an application that isn't confirmed. It replaces Unconfirmed.",
    "**What's next, first.** The top line of every job says what to do next (or, for finished jobs, how it ended), in its status colour. Location and work type sit under Logistics.",
    "**Status colours.** Found in SCOUT's colour, Follow up in BARD's, In progress in CHAMP's, Applied in plain text, and Not selected and Closed muted, on badges and tiles alike.",
-   "**Who to ask.** Every tab starts with a line saying what to ask the crew in the chat, and why."
+   "**Who to ask.** Every tab starts with a line saying what to ask the crew in the chat, and why.",
+   "**A lighter Huddle.** It now holds only this week, the chats and a short log (collapsed, two weeks long). Each job's details live in its notes, your decisions and documents in Profile, and setup progress on Start here, so nothing is kept twice.",
+   "**Tidier tables.** Profile and Huddle tables share the same column widths, so they're easier to scan."
   ]
  },
  "2026-12-03": {

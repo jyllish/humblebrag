@@ -87,25 +87,32 @@ Each is `{title, order, body, status, locked, updated, by}`, where `status` is `
 
 ### Huddle sections
 
-`data/brief/sections/<id>`, each `{title, order, body, updated, by}`:
+`data/brief/sections/<id>`, each `{title, order, body, updated, by}`. The Huddle holds only what has no other home: every fact has one place in the HQ, and the Huddle points to it rather than repeating it.
 
-- `how` (1): how the Huddle works.
-- `now` (2): where things stand, dates coming up, what's waiting on whom.
-- `journey` (3): the setup checklist and what's next (HUMBLEBRAG keeps it).
-- `decisions` (4): standing decisions the person has made.
-- `roles` (5): roles past "applied", one table row each.
-- `docs` (6): documents and links (CV versions, letters, role profiles).
-- `chats` (7): the chats they're using and what each does.
-- `log` (8): the change log, newest first.
+- `how` (1): how the Huddle works, and where everything else lives.
+- `now` (2): this week: what's coming up, what's waiting on whom, what's back-burnered. One short line per job, naming it ("Novo Nordisk (job 229): interview about Mon 7 Dec"); the detail is in the job's notes.
+- `chats` (3): the chats they're using and what each does.
+- `log` (4): the change log, newest first, one short line per change naming the job or section. The page shows it collapsed.
+
+Where things live instead (one home each, so nothing is read or written twice or falls out of sync):
+
+| What | Its home |
+| --- | --- |
+| A job's status, next steps, people, context doc and history | That job's row in the tracker (its note's Action, Follow up, Notes and Timeline lines) |
+| Standing decisions: pay, location, office days, recruiters, what not to claim, how to present them | Profile (`targets`, `claims`, `positioning`, `voice`) |
+| Documents, files and tools | Profile `documents`, and the Templates tab |
+| Setup progress and the next step | `data/hq/state/progress` (drawn on Start here) |
 
 Rules for the Huddle:
 
-- Read `now`, `journey` and `roles` before any work. It wins over anything stale in your chat history. If it conflicts with what the person just told you, they win, and you update it.
-- Update it straight away when something lasting changes: an interview booked, an outcome, a decision, a new document, a role becoming active or ending.
-- Change the section in place (str_replace, pinned to the version you read; on a conflict, read again and redo). It should read as the current picture, not a diary.
-- Add one row at the top of the `log` table: date, who, what changed.
+- Read `now` and `chats` before any work, then the job rows and Profile sections the task needs. The HQ wins over anything stale in your chat history. If it conflicts with what the person just told you, they win, and you update it.
+- When something lasting changes, update its home first (the job's note, the Profile), then `now` if it changes the week, then one `log` row: date, who, what changed, in a line.
+- When a job closes (Closed or Not selected), make sure anything about it in the Huddle is in its notes, then remove it from `now` and its row from `chats`.
+- Remove `log` rows older than two weeks whenever you add one.
+- Change a section in place (str_replace, pinned to the version you read; on a conflict, read again and redo). It should read as the current picture, not a diary.
 - `body` is simple markdown: blank lines between paragraphs, `- ` bullets, `1.` lists, `**bold**`, `[text](https://...)` links, and pipe tables with a `| --- |` row under the header. Nothing else renders.
 - No passwords, codes or other secrets, ever.
+- Older HQs may still have `journey`, `decisions`, `roles` and `docs` sections. When you find them, move what's in them to their homes (above), check nothing is lost, then delete them, in one save.
 
 ### The jobs tracker
 
@@ -162,6 +169,6 @@ People like to see things happening. Whenever you write something they'd want to
 
 ## The page
 
-**Current page version: 2026.12.03.4.** The page records the version it was built from in `data/hq/state/page` (`{version}`). Any helper that finds it older or missing (an HQ set up before an update) loads `humblebrag` to repair the page before carrying on, so everyone's HQ gets page changes when they update the crew.
+**Current page version: 2026.12.03.5.** The page records the version it was built from in `data/hq/state/page` (`{version}`). Any helper that finds it older or missing (an HQ set up before an update) loads `humblebrag` to repair the page before carrying on, so everyone's HQ gets page changes when they update the crew.
 
 `templates/hq/` in the `humblebrag` skill holds the page (`index.html`), the starting datasets, the starting Huddle and Profile sections, and the starting HQ state (`state.json`). Only setup writes the page. If the page looks broken, tell the person and suggest they ask HUMBLEBRAG to repair the HQ page; don't patch it from another helper.

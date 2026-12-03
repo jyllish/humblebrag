@@ -35,7 +35,7 @@ window.hbCrew = (html) => String(html).replace(/\b(HUMBLEBRAG|LORE|BARD|SCOUT|CH
 dash.draw('icon', (el) => { el.innerHTML = hbSvg(el.dataset.icon); });
 dash.draw('crewtext', (el) => { el.innerHTML = hbCrew(hbEsc(el.dataset.crew || '')).replace(/\bYou\b/g, () => `<span class="hb-crewname" style="--hb-h: var(--color-fg)"><span class="hb-ic">${hbSvg('you')}</span>You</span>`); });
 window.hbState = {q: '', status: '', sort: 'date', theme: '', sel: new Set()};
-window.HB_PAGE_VERSION = '2026.12.03.4';
+window.HB_PAGE_VERSION = '2026.12.03.5';
 // Jobs, with any decisions made on this page (data/jobs/updates) laid over the CSV until SCOUT folds them in.
 window.hbJobs = () => {
   const a0 = dash.data('apps');
@@ -501,7 +501,7 @@ function hbDrawSections(source, empty) {
       const st = source === 'profile' && s.status && !s.locked ? hbTodoBtn('all', s.status === 'done', true) : '';
       return `<section class="hb-sec" id="${source}-${hbEsc(s.id)}" data-sec="${hbEsc(s.id)}">
         <div class="hb-shead"><h3>${hbEsc(s.title || s.id)}</h3><span class="hb-stcell">${st}</span>${s.locked ? '<span class="hb-note">Set up in a chat</span>' : `<button type="button" class="hb-btn" data-edit="${hbEsc(s.id)}">Edit</button>`}</div>
-        ${source === 'profile' ? hbUses(s.id) : ''}${source === 'profile' && s.id === 'look' ? hbBrandTiles() : ''}<div class="hb-md">${hbMd(s.body, s.locked)}</div>
+        ${source === 'profile' ? hbUses(s.id) : ''}${source === 'profile' && s.id === 'look' ? hbBrandTiles() : ''}${source === 'brief' && s.id === 'log' ? `<details class="hb-logdet"><summary>Show recent changes</summary><div class="hb-md">${hbMd(s.body, s.locked)}</div></details>` : `<div class="hb-md">${hbMd(s.body, s.locked)}</div>`}
         ${s.updated ? `<p class="hb-note">${hbCrew(hbEsc(`Updated ${hbAt(s.updated)}${s.by ? ' by ' + s.by : ''}`))}</p>` : ''}
       </section>`;
     }).join('');

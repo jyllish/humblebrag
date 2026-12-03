@@ -186,7 +186,7 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 :is(#brief, #profile) .hb-md .hb-table:has(thead th:nth-child(3):not(.hb-stcol)) tr > :is(:first-child, :nth-child(2)) { width: 20%; }
 .hb-nlist ul { margin: 2px 0 2px; padding-left: 1.1em; list-style: disc; }
 .hb-nlist a { color: var(--hb-accent); }
-.hb-clist { margin: 0; padding-left: 1.1em; } .hb-clist li { margin: 0 0 3px; }
+.hb-clist { margin: 0; padding: 0; list-style: disc outside; } .hb-clist li { display: list-item; margin: 0 0 3px; } .hb-clist li::marker { color: var(--color-fg-muted); }
 .hb-logdet summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 /* Job rows line up in columns: badge, company, title, fit */
 .hb-recent-main { display: grid; grid-template-columns: 8.6em minmax(0, 20ch) minmax(0, 1fr) auto; align-items: center; }

@@ -88,6 +88,10 @@ python3 build.py both example-letter.json /tmp/out/application.pdf --cv example-
 
 ## Status
 
-Early days: in use by its maker and a few friends. Feedback and issues welcome.
+Early days: in use by its maker and a few friends.
+
+## Feedback
+
+I'm very keen to hear feedback on any part of the system— the experience of using it, the HQ, the writing, the architecture, how the skills are split up and how they share context. What worked, what confused you, what you'd do differently. [Open an issue](https://github.com/jyllish/humblebrag/issues), or get in touch through [jyllian.net](https://jyllian.net).
 
 Designed by [Jyllian Thibodeau](https://jyllian.net), built with Claude Code. Licence: MIT (see [LICENSE](LICENSE)).

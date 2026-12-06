@@ -100,3 +100,7 @@ You can do everything in one chat, but long job searches go better with a few: o
 - **Say "I".** You can credit the team and still be clear about your part.
 - **Edit BARD's drafts.** It learns your voice from what you change.
 - **Apply for stretch roles.** Job ads are wish lists.
+
+## Feedback
+
+HUMBLEBRAG is new, and its maker, Jyllian, is very keen to hear feedback on any part of it— the experience, the HQ, the writing or the architecture. Open an issue at github.com/jyllish/humblebrag/issues, or get in touch through jyllian.net.

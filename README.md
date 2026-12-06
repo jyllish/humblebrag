@@ -26,6 +26,19 @@ They share one private page in your own Claude account, your **HUMBLEBRAG HQ**: 
 
 In the morning, SCOUT checks your inbox and job sites for news and new roles (on request, or on a schedule you set). You spend twenty minutes on the shortlist, pick the best and apply, with BARD tailoring each application and SCOUT filling in the form (the final Submit is always yours). When someone wants to talk, CHAMP and BARD brief you on the company, the people and what to ask.
 
+<table>
+<tr>
+<td width="50%"><img src="docs/images/hq-jobs.png" alt="Jobs: every role in one list, with status tiles, fit dots and the next action for each"></td>
+<td width="50%"><img src="docs/images/hq-story.png" alt="A story page: situation, task, action and result, tagged by strength, industry, role and tools"></td>
+</tr>
+<tr>
+<td><b>Jobs.</b> Every role in one list, each with its status, fit and what to do next.</td>
+<td><b>Stories.</b> Your work as STAR stories, tagged so the right one is easy to find.</td>
+</tr>
+</table>
+
+*Screenshots are from a demo HQ: Avery, their jobs and their stories are made up.*
+
 ## Get started
 
 1. **Download** `humblebrag-bundle.zip` from the [latest release](https://github.com/jyllish/humblebrag/releases/latest).

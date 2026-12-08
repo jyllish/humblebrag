@@ -47,7 +47,7 @@ Read `references/principles.md` and `references/hq.md` first. Then read from the
 
 When they tell you something happened, update the row (or add one) with the right status, the date it happened, and a note. Confirm in one line.
 
-**Follow-ups.** Whenever you record a reply, a message or an agreed circle-back, set, reset or clear the job's `due` date as `references/hq.md` describes under **Follow-ups**: only where a person is involved, never for automated mail. Say in your summary when each new follow-up falls due. When they ask to snooze one ("snooze Brightwire"), move `due` by the period they give, or offer one that fits if they don't. If it's an interview or a callback, put the details in the job's notes, add a line to the Huddle's `now`, and suggest CHAMP.
+**Follow-ups.** Whenever you record a reply, a message or an agreed circle-back, set, reset or clear the job's `due` date as `references/hq.md` describes under **Follow-ups**: only where a person is involved, never for automated mail. Say in your summary when each new follow-up falls due. They can snooze anything in Follow up, however it got there ("snooze Brightwire"): move `due` by the period they give, or offer one that fits if they don't, and take the job out of Follow up until then. If it's an interview or a callback, put the details in the job's notes, add a line to the Huddle's `now`, and suggest CHAMP.
 
 ## Apply
 

@@ -163,6 +163,7 @@ window.hbNeeds = (r) => {
 window.hbApplyUpdate = (r, x) => {
   let note = String(r.note || '');
   if (x.clear_action) note = note.includes('\n') ? note.split('\n').filter((l) => !/^\s*action\s*:/i.test(l)).join('\n') : note.replace(/^\s*(action|follow up)\s*:[^.]*\.?\s*/i, '');
+  if (x.follow) note = /^\s*follow up\s*:/im.test(note) ? note.replace(/^(\s*follow up\s*:\s*)/im, `$1${x.follow}; `) : ['Follow up: ' + x.follow, note].filter(Boolean).join('\n');
   if (x.reason) { const step = `${hbDate(x.last_update) || x.last_update}: ${x.reason}`; note = /^\s*timeline\s*:/im.test(note) ? note.replace(/^(\s*timeline\s*:\s*)/im, `$1${step}; `) : [note, 'Timeline: ' + step].filter(Boolean).join('\n'); }
   return Object.assign({}, r, {status: x.status || r.status, last_update: x.last_update || r.last_update, note, due: x.due !== undefined ? x.due : r.due});
 };
@@ -212,6 +213,7 @@ window.hbSaveMove = async (id, spec) => {
   const doc = {id: String(id), last_update: today, reason, clear_action: !!(spec.clear_action || (old && old.clear_action)), at: new Date().toISOString(), by: 'You'};
   const status = spec.status || (old && old.status); if (status) doc.status = status;
   const due = spec.due !== undefined ? spec.due : old ? old.due : undefined; if (due !== undefined) doc.due = due;
+  const follow = spec.follow || (old && old.follow); if (follow) doc.follow = follow;
   await db.doc('data/jobs/updates/' + id).set(doc);
 };
 // The menu floats above the page, so no card clips it, and stays with its badge when the lists redraw.
@@ -241,9 +243,11 @@ const hbOpenMenu = (b) => {
     const i = document.createElement('button'); i.type = 'button'; i.setAttribute('role', 'menuitem'); i.dataset.swdone = '1'; i.innerHTML = hbSvg('tick'); i.append('Done: clear the action'); m.append(i);
   }
   if (r.stage) { const i = document.createElement('button'); i.type = 'button'; i.setAttribute('role', 'menuitem'); i.dataset.swfu = '1'; i.innerHTML = hbSvg('tick'); i.append('Done: I followed up'); m.append(document.createElement('hr'), i); }
-  if (r.due && ['Applied', 'In progress'].includes(r.stage || r.status)) {
+  // Snooze works for anything in Follow up, however it got there, and moves a set follow-up date.
+  const fu = hbBadge(r) === 'Follow up';
+  if (fu || (r.due && ['Applied', 'In progress'].includes(r.status))) {
     m.append(document.createElement('hr'));
-    const sh = document.createElement('div'); sh.className = 'hb-mhead'; sh.textContent = r.stage ? 'Snooze for' : `Follow up due ${hbDate(r.due)}. Move to`; m.append(sh);
+    const sh = document.createElement('div'); sh.className = 'hb-mhead'; sh.textContent = fu ? 'Snooze for' : `Follow up due ${hbDate(r.due)}. Move to`; m.append(sh);
     for (const [label, v] of [['3 working days', 'w3'], ['1 week', 'd7'], ['2 weeks', 'd14']]) { const i = document.createElement('button'); i.type = 'button'; i.setAttribute('role', 'menuitem'); i.dataset.snooze = v; i.textContent = label; m.append(i); }
     const row = document.createElement('div'); row.className = 'hb-snzrow';
     const inp = document.createElement('input'); inp.type = 'date'; inp.className = 'hb-snzdate'; inp.min = hbToday(); inp.setAttribute('aria-label', 'Snooze until');
@@ -269,7 +273,9 @@ window.addEventListener('click', async (e) => {
     if (sz) {
       const due = sz === 'date' ? hbHoliday(m.querySelector('.hb-snzdate').value || '') : sz[0] === 'w' ? hbAddWork(Number(sz.slice(1))) : hbAddDays(Number(sz.slice(1)));
       if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) { const d = m.querySelector('.hb-snzdate'); if (d) d.focus(); return; }
-      spec = {reason: 'follow-up snoozed to ' + hbDate(due), due, clear_action: false};
+      // A snoozed job leaves Follow up until the day: its Action becomes the thing to follow up, and a job in Follow up itself waits as Applied.
+      const act = r.stage ? '' : ((String(r.note || '').match(/^\s*action\s*:\s*(.*)$/im) || [])[1] || '').trim();
+      spec = {reason: 'follow-up snoozed to ' + hbDate(due), due, clear_action: !!act, follow: act || undefined, status: r.status === 'Follow up' && !r.stage ? 'Applied' : undefined};
     } else if (pick.dataset.swfu) {
       // Two chases with no reply is enough: after the second, no more reminders, and CHAMP suggests letting it rest.
       const again = /followed up/i.test(String(r.note || ''));

@@ -98,7 +98,7 @@ Where things live instead (one home each, so nothing is read or written twice or
 
 | What | Its home |
 | --- | --- |
-| A job's status, next steps, people, context doc and history | That job's row in the tracker (its note's Action, Follow up, Notes and Timeline lines) |
+| A job's status, next steps, people, context doc and history | That job's row in the tracker (its note's Action, Follow up, Clarify, Notes and Timeline lines) |
 | Standing decisions: pay, location, office days, recruiters, what not to claim, how to present them | Profile (`targets`, `claims`, `positioning`, `voice`) |
 | Documents, files and tools | Profile `documents`, and the Templates tab |
 | Setup progress and the next step | `data/hq/state/progress` (drawn on Start here) |
@@ -134,7 +134,10 @@ A CSV file attached to the `apps` dataset. Columns, in this order:
 - `note`: everything else, as labelled lines in this order, one per line (a newline between them; the CSV quotes the field). The page shows each as a bullet under the job and hides any that are missing, so leave a line out rather than writing "none" or "not stated":
   - `Action: …` the one thing they need to do next, starting with a verb ("Prepare for the 5 Dec interview", "Confirm whether you applied"). Only while they have something to do, and always on a Follow up job. It's always the first line; the page shows it first and highlighted, gives the job the Follow up badge, and puts it on To do. Remove it once done.
   - `Outcome: …` only on Not selected and Closed jobs, in place of an Action: how it ended, in a few words ("rejection email", "not applying, commute"). Without it, the page shows the latest Timeline step.
-  - `Follow up: …` things to find out, check, chase or probe (straight under the Action, so it's seen). Don't write the due date here: it lives in `due`, and the page shows it in this line's label ("Follow up by 12 Dec").
+  - `Follow up: …` what they're waiting on and will chase when the follow-up date comes: a reply, a decision, a date someone promised (straight under the Action, so it's seen). Don't write the due date here: it lives in `due`, and the page shows it in this line's label ("Follow up by 12 Dec").
+  - `Clarify: …` questions to ask or things to check if the conversation moves on (the client's name, the salary band, office days). These are passive: they never put a job in Follow up or on To do.
+
+    Keep the three apart: something they need to do now is an **Action**; a chase tied to the `due` date is **Follow up**; a question for when the chance comes is **Clarify**. Only the first two put a job in Follow up.
   - `Role: …` what the role is, in a sentence
   - `Fit: …` why it fits and the main trade-off, in a sentence (the dots show the score)
   - `People: …` who's involved, each with their role ("Karen Palmer (Talent Acquisition Partner); Ben Pisaturo (co-founder)")
@@ -143,7 +146,7 @@ A CSV file attached to the `apps` dataset. Columns, in this order:
   - `Notes: …` anything else worth keeping. When a context doc covers something in depth, keep only the essentials here and let the doc hold the rest.
   - `Timeline: …` dated steps, newest first, separated by semicolons ("3 Dec: interview booked; 1 Dec: applied, tailored letter; 30 Nov: found")
 
-  Follow up, People, Docs, Notes and Timeline show as sub-bullets: separate their items with "; " (the page never splits inside brackets, and splits Timeline only where the next item starts with a date). Keep Role, Fit and Logistics to a sentence or two.
+  Follow up, Clarify, People, Docs, Notes and Timeline show as sub-bullets: separate their items with "; " (the page never splits inside brackets, and splits Timeline only where the next item starts with a date). Keep Role, Fit and Logistics to a sentence or two.
 
   When a note mentions another job, give its number and name, never a bare number: "job 199 (TheDriveGroup: Senior Product Manager)", or inside brackets "(job 199: TheDriveGroup, Senior Product Manager)". Leave out any bracketed extras in the company or role name.
 

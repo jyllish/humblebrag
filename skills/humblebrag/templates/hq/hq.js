@@ -313,9 +313,9 @@ document.addEventListener('keydown', (e) => {
   const m = document.querySelector('.hb-menu'); if (!m) return;
   const b = document.querySelector('.hb-swbtn[aria-expanded="true"]'); hbCloseMenus(); if (b) b.focus();
 });
-// Notes: one labelled line per part (see hq.md), shown as bullets: what's next first (Action, or how it ended), then Follow up, Role, Fit, People, Logistics, Docs, Notes and Timeline; parts with nothing to say are hidden. Follow up, People, Docs, Notes and Timeline split into sub-bullets at "; " (Timeline only before a date). [Name](https://…) shows as a named link. Older notes without labels show as written.
-const HB_NOTE_PARTS = [['follow', 'Follow up'], ['role', 'Role'], ['fit', 'Fit'], ['people', 'People'], ['logistics', 'Logistics'], ['docs', 'Docs'], ['other', 'Notes'], ['timeline', 'Timeline']];
-const HB_NOTE_SPLIT = new Set(['follow', 'people', 'docs', 'other', 'timeline']);
+// Notes: one labelled line per part (see hq.md), shown as bullets: what's next first (Action, or how it ended), then Follow up, Clarify, Role, Fit, People, Logistics, Docs, Notes and Timeline; parts with nothing to say are hidden. Follow up, Clarify, People, Docs, Notes and Timeline split into sub-bullets at "; " (Timeline only before a date). [Name](https://…) shows as a named link. Older notes without labels show as written.
+const HB_NOTE_PARTS = [['follow', 'Follow up'], ['clarify', 'Clarify'], ['role', 'Role'], ['fit', 'Fit'], ['people', 'People'], ['logistics', 'Logistics'], ['docs', 'Docs'], ['other', 'Notes'], ['timeline', 'Timeline']];
+const HB_NOTE_SPLIT = new Set(['follow', 'clarify', 'people', 'docs', 'other', 'timeline']);
 // Split at "; ", but never inside brackets; Timeline only where the next step starts with a date.
 const hbSplit = (s, key) => {
   const out = []; let d = 0, cur = '';
@@ -327,7 +327,7 @@ const hbSplit = (s, key) => {
   }
   out.push(cur); return out.map((x) => x.trim()).filter(Boolean);
 };
-const HB_NOTE_RE = /^\s*(action|outcome|follow up|role|fit|people|logistics|docs|notes|timeline)\s*:\s*/i;
+const HB_NOTE_RE = /^\s*(action|outcome|follow up|clarify|role|fit|people|logistics|docs|notes|timeline)\s*:\s*/i;
 // Text with job names added and links made clickable: [Name](https://…) shows the name; a bare address shows as "link".
 window.hbRich = (text) => {
   const f = document.createDocumentFragment(), s = hbRefs(text), re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s)]*[^\s).,;])/g;

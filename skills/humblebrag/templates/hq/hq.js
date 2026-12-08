@@ -27,6 +27,8 @@ const HB_P = {
   open: '<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
   chev: '<path d="m6 9 6 6 6-6"/>',
+  act: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12.5 8.5 16 12l-3.5 3.5"/>',
+  later: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
 };
 window.hbSvg = (k) => HB_P[k] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HB_P[k]}</svg>` : '';
 window.hbEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
@@ -358,6 +360,8 @@ window.hbNoteList = (r) => {
     else li.append(' ', hbRich(parts[0] || ''));
     ul.append(li);
   };
+  // The lines that ask something of the person (Action, Follow up) get an icon in place of the bullet.
+  const ico = (k) => { const li = ul.lastChild, s = document.createElement('span'); li.classList.add('hb-n-ico'); s.className = 'hb-ic hb-n-i'; s.innerHTML = hbSvg(k); li.prepend(s); };
   // The top line says what happens next, in the job's status colour: an Action, or for a finished job, how it ended (an Outcome line, or the latest Timeline step).
   const tone = 'hb-n-action ' + hbClass(hbBadge(r));
   if (r.status === 'Found' && !n.action) n.action = "Apply, or close it if it isn't for you.";
@@ -366,9 +370,9 @@ window.hbNoteList = (r) => {
     if (m && !n.outcome) { n.outcome = m[2] || m[1]; n.legacy = ''; }
     const t = n.outcome || String(n.timeline || '').split(';')[0].trim();
     if (t) { add(r.status, t); ul.lastChild.className = tone; ul.lastChild.querySelector('b').remove(); }
-  } else if (n.action) { add('Action', n.action); ul.lastChild.className = tone; }
+  } else if (n.action) { add('Action', n.action); ul.lastChild.className = tone; ico('act'); }
   if (r.due && !n.follow && ['Applied', 'In progress'].includes(r.stage || r.status)) n.follow = 'Check in';
-  for (const [k, label] of HB_NOTE_PARTS) if (n[k]) add(k === 'follow' && r.due ? `Follow up by ${hbDate(r.due)}` : label, n[k], k);
+  for (const [k, label] of HB_NOTE_PARTS) if (n[k]) { add(k === 'follow' && r.due ? `Follow up by ${hbDate(r.due)}` : label, n[k], k); if (k === 'follow') ico('later'); }
   if (n.legacy) { const li = document.createElement('li'); li.append(hbRich(n.legacy)); ul.append(li); }
   return ul;
 };

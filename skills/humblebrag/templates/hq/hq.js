@@ -50,7 +50,7 @@ window.hbJobs = () => {
   const m = new Map(u.data.map((x) => [String(x.id), x]));
   return Object.assign({}, a, {data: a.data.map((r) => { const x = m.get(String(r.id)); return hbDue(x ? hbApplyUpdate(r, x) : r); })});
 };
-// Follow-ups: the hidden `due` column holds the day to follow up (YYYY-MM-DD). When it comes, an Applied or In progress job
+// Follow-ups: the hidden `due` column holds the day to follow up (YYYY-MM-DD). When it comes, the job, whatever its status,
 // becomes Follow up, with its stage kept underneath (r.stage), so a snooze or a reply puts it back.
 window.hbToday = () => d3.timeFormat('%Y-%m-%d')(new Date());
 // Dates in the end-of-year break (22 Dec to 12 Jan) move to 13 Jan, when most teams are back.
@@ -58,7 +58,7 @@ window.hbHoliday = (s) => { const md = s.slice(5); return md >= '12-22' ? `${Num
 window.hbAddWork = (n, from) => { const d = from ? new Date(from + 'T12:00:00') : new Date(); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6) k++; } return hbHoliday(d3.timeFormat('%Y-%m-%d')(d)); };
 window.hbAddDays = (n, from) => { const d = from ? new Date(from + 'T12:00:00') : new Date(); d.setDate(d.getDate() + n); return hbHoliday(d3.timeFormat('%Y-%m-%d')(d)); };
 window.hbDue = (r) => {
-  if (!r.due || !['Applied', 'In progress'].includes(r.status) || r.due > hbToday()) return r;
+  if (!r.due || r.status === 'Follow up' || r.due > hbToday()) return r;
   const note = String(r.note || ''), f = (note.match(/^\s*follow up\s*:\s*(.*)$/im) || [])[1] || '';
   const what = f.split(/;\s+/)[0].replace(/[.;]\s*$/, '');
   const act = /^\s*action\s*:/im.test(note) ? note : ['Action: Follow up' + (what ? ': ' + what : ' on this one'), note].filter(Boolean).join('\n');
@@ -246,16 +246,17 @@ const hbOpenMenu = (b) => {
     const i = document.createElement('button'); i.type = 'button'; i.setAttribute('role', 'menuitem'); i.dataset.swdone = '1'; i.innerHTML = hbSvg('tick'); i.append('Done: clear the action'); m.append(i);
   }
   if (r.stage) { const i = document.createElement('button'); i.type = 'button'; i.setAttribute('role', 'menuitem'); i.dataset.swfu = '1'; i.innerHTML = hbSvg('tick'); i.append('Done: I followed up'); m.append(document.createElement('hr'), i); }
-  // Snooze works for anything in Follow up, however it got there, and moves a set follow-up date.
+  // Follow-up dates, for any job: snooze anything in Follow up (however it got there), move a date that's set, or set one.
   const fu = hbBadge(r) === 'Follow up';
-  if (fu || (r.due && ['Applied', 'In progress'].includes(r.status))) {
+  {
     m.append(document.createElement('hr'));
-    const sh = document.createElement('div'); sh.className = 'hb-mhead'; sh.textContent = fu ? 'Snooze for' : `Follow up due ${hbDate(r.due)}. Move to`; m.append(sh);
+    const sh = document.createElement('div'); sh.className = 'hb-mhead'; sh.textContent = fu ? 'Snooze for' : r.due ? `Follow up due ${hbDate(r.due)}. Move to` : 'Follow up in'; m.append(sh);
     for (const [label, v] of [['3 working days', 'w3'], ['1 week', 'd7'], ['2 weeks', 'd14']]) { const i = document.createElement('button'); i.type = 'button'; i.setAttribute('role', 'menuitem'); i.dataset.snooze = v; i.textContent = label; m.append(i); }
     const row = document.createElement('div'); row.className = 'hb-snzrow';
     const inp = document.createElement('input'); inp.type = 'date'; inp.className = 'hb-snzdate'; inp.min = hbToday(); if (r.due && r.due >= hbToday()) inp.value = r.due; inp.setAttribute('aria-label', 'Snooze until');
-    const go = document.createElement('button'); go.type = 'button'; go.dataset.snooze = 'date'; go.textContent = 'Until this day';
+    const go = document.createElement('button'); go.type = 'button'; go.dataset.snooze = 'date'; go.textContent = fu ? 'Until this day' : 'On this day';
     row.append(inp, go); m.append(row);
+    if (r.due && !r.stage) { const i = document.createElement('button'); i.type = 'button'; i.setAttribute('role', 'menuitem'); i.dataset.snooze = 'none'; i.textContent = 'No follow-up'; m.append(i); }
   }
   (document.querySelector('.hb') || document.body).append(m);
   const list = b.closest('[data-draw]');
@@ -273,19 +274,23 @@ window.addEventListener('click', async (e) => {
     const m = pick.closest('.hb-menu'), r = hbJob(m.dataset.job); if (!r) return;
     const to = pick.dataset.swto, sz = pick.dataset.snooze;
     let spec;
-    if (sz) {
+    if (sz === 'none') spec = {reason: 'follow-up cleared', due: ''};
+    else if (sz) {
       // A day they pick is used as picked; the quick choices count on from a follow-up date that's still ahead, or from today.
       const base = r.due && r.due > hbToday() ? r.due : '';
       const due = sz === 'date' ? (m.querySelector('.hb-snzdate').value || '') : sz[0] === 'w' ? hbAddWork(Number(sz.slice(1)), base) : hbAddDays(Number(sz.slice(1)), base);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) { const d = m.querySelector('.hb-snzdate'); if (d) d.focus(); return; }
       // A snoozed job leaves Follow up until the day: its Action becomes the thing to follow up, and a job in Follow up itself waits as Applied.
-      const act = r.stage ? '' : ((String(r.note || '').match(/^\s*action\s*:\s*(.*)$/im) || [])[1] || '').trim();
-      spec = {reason: 'follow-up snoozed to ' + hbDate(due), due, clear_action: !!act, follow: act || undefined, status: r.status === 'Follow up' && !r.stage ? 'Applied' : undefined};
+      // Setting a date on a job that isn't in Follow up leaves its Action where it is.
+      const fu = hbBadge(r) === 'Follow up', verb = fu ? 'snoozed to' : r.due ? 'moved to' : 'set for';
+      const act = r.stage || !fu ? '' : ((String(r.note || '').match(/^\s*action\s*:\s*(.*)$/im) || [])[1] || '').trim();
+      spec = {reason: `follow-up ${verb} ${hbDate(due)}`, due, clear_action: !!act, follow: act || undefined, status: r.status === 'Follow up' && !r.stage ? 'Applied' : undefined};
     } else if (pick.dataset.swfu) {
       // Two chases with no reply is enough: after the second, no more reminders, and CHAMP suggests letting it rest.
+      // A reminder on a job that isn't Applied or In progress is a one-off: done means done.
       const again = /followed up/i.test(String(r.note || ''));
-      spec = again ? {reason: 'followed up again; no more reminders', clear_action: true, due: ''} : {reason: 'followed up', clear_action: true, due: hbAddWork(5)};
-    } else spec = to ? {status: to, reason: hbWhy(r.stage || r.status, to), clear_action: !['In progress', 'Follow up'].includes(to), due: r.stage ? '' : undefined} : {reason: 'action done', clear_action: true};
+      spec = !['Applied', 'In progress'].includes(r.stage) ? {reason: 'followed up', clear_action: true, due: ''} : again ? {reason: 'followed up again; no more reminders', clear_action: true, due: ''} : {reason: 'followed up', clear_action: true, due: hbAddWork(5)};
+    } else spec = to ? {status: to, reason: hbWhy(r.stage || r.status, to), clear_action: !['In progress', 'Follow up'].includes(to), due: r.due && (r.stage || ['Closed', 'Not selected'].includes(to)) ? '' : undefined} : {reason: 'action done', clear_action: true};
     m.querySelectorAll('button').forEach((x) => { x.disabled = true; });
     try { await hbSaveMove(r.id, spec); hbCloseMenus(); }
     catch (err) { m.querySelectorAll('button').forEach((x) => { x.disabled = false; }); m.querySelector('.hb-mhead').textContent = 'Not saved. Try again in a moment.'; }

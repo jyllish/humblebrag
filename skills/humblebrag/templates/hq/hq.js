@@ -52,8 +52,8 @@ window.hbJobs = () => {
 window.hbToday = () => d3.timeFormat('%Y-%m-%d')(new Date());
 // Dates in the end-of-year break (22 Dec to 12 Jan) move to 13 Jan, when most teams are back.
 window.hbHoliday = (s) => { const md = s.slice(5); return md >= '12-22' ? `${Number(s.slice(0, 4)) + 1}-01-13` : md <= '01-12' ? `${s.slice(0, 4)}-01-13` : s; };
-window.hbAddWork = (n) => { const d = new Date(); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6) k++; } return hbHoliday(d3.timeFormat('%Y-%m-%d')(d)); };
-window.hbAddDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return hbHoliday(d3.timeFormat('%Y-%m-%d')(d)); };
+window.hbAddWork = (n, from) => { const d = from ? new Date(from + 'T12:00:00') : new Date(); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6) k++; } return hbHoliday(d3.timeFormat('%Y-%m-%d')(d)); };
+window.hbAddDays = (n, from) => { const d = from ? new Date(from + 'T12:00:00') : new Date(); d.setDate(d.getDate() + n); return hbHoliday(d3.timeFormat('%Y-%m-%d')(d)); };
 window.hbDue = (r) => {
   if (!r.due || !['Applied', 'In progress'].includes(r.status) || r.due > hbToday()) return r;
   const note = String(r.note || ''), f = (note.match(/^\s*follow up\s*:\s*(.*)$/im) || [])[1] || '';
@@ -209,7 +209,7 @@ window.hbSaveMove = async (id, spec) => {
   const today = d3.timeFormat('%Y-%m-%d')(new Date());
   const u = dash.data('job_updates'); const old = u && u.status === 'ok' ? u.data.find((x) => String(x.id) === String(id)) : null;
   let reason = spec.reason + ' (on HQ)';
-  if (old && old.reason) reason += '; ' + (old.last_update && old.last_update !== today ? (hbDate(old.last_update) || old.last_update) + ': ' : '') + old.reason;
+  if (old && old.reason && !old.reason.startsWith(reason)) reason += '; ' + (old.last_update && old.last_update !== today ? (hbDate(old.last_update) || old.last_update) + ': ' : '') + old.reason;
   const doc = {id: String(id), last_update: today, reason, clear_action: !!(spec.clear_action || (old && old.clear_action)), at: new Date().toISOString(), by: 'You'};
   const status = spec.status || (old && old.status); if (status) doc.status = status;
   const due = spec.due !== undefined ? spec.due : old ? old.due : undefined; if (due !== undefined) doc.due = due;
@@ -250,7 +250,7 @@ const hbOpenMenu = (b) => {
     const sh = document.createElement('div'); sh.className = 'hb-mhead'; sh.textContent = fu ? 'Snooze for' : `Follow up due ${hbDate(r.due)}. Move to`; m.append(sh);
     for (const [label, v] of [['3 working days', 'w3'], ['1 week', 'd7'], ['2 weeks', 'd14']]) { const i = document.createElement('button'); i.type = 'button'; i.setAttribute('role', 'menuitem'); i.dataset.snooze = v; i.textContent = label; m.append(i); }
     const row = document.createElement('div'); row.className = 'hb-snzrow';
-    const inp = document.createElement('input'); inp.type = 'date'; inp.className = 'hb-snzdate'; inp.min = hbToday(); inp.setAttribute('aria-label', 'Snooze until');
+    const inp = document.createElement('input'); inp.type = 'date'; inp.className = 'hb-snzdate'; inp.min = hbToday(); if (r.due && r.due >= hbToday()) inp.value = r.due; inp.setAttribute('aria-label', 'Snooze until');
     const go = document.createElement('button'); go.type = 'button'; go.dataset.snooze = 'date'; go.textContent = 'Until this day';
     row.append(inp, go); m.append(row);
   }
@@ -271,7 +271,9 @@ window.addEventListener('click', async (e) => {
     const to = pick.dataset.swto, sz = pick.dataset.snooze;
     let spec;
     if (sz) {
-      const due = sz === 'date' ? hbHoliday(m.querySelector('.hb-snzdate').value || '') : sz[0] === 'w' ? hbAddWork(Number(sz.slice(1))) : hbAddDays(Number(sz.slice(1)));
+      // A day they pick is used as picked; the quick choices count on from a follow-up date that's still ahead, or from today.
+      const base = r.due && r.due > hbToday() ? r.due : '';
+      const due = sz === 'date' ? (m.querySelector('.hb-snzdate').value || '') : sz[0] === 'w' ? hbAddWork(Number(sz.slice(1)), base) : hbAddDays(Number(sz.slice(1)), base);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) { const d = m.querySelector('.hb-snzdate'); if (d) d.focus(); return; }
       // A snoozed job leaves Follow up until the day: its Action becomes the thing to follow up, and a job in Follow up itself waits as Applied.
       const act = r.stage ? '' : ((String(r.note || '').match(/^\s*action\s*:\s*(.*)$/im) || [])[1] || '').trim();

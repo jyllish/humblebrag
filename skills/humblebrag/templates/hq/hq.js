@@ -362,7 +362,7 @@ window.hbNoteList = (r) => {
     ul.append(li);
   };
   // The lines that ask something of the person, now or later (Action, Follow up, Clarify), get an icon in place of the bullet.
-  const ico = (k) => { const li = ul.lastChild, s = document.createElement('span'); li.classList.add('hb-n-ico'); s.className = 'hb-ic hb-n-i'; s.innerHTML = hbSvg(k); li.prepend(s); };
+  const ico = (k) => { const li = ul.lastChild, s = document.createElement('span'); li.classList.add('hb-n-ico', 'hb-n-' + k); s.className = 'hb-ic hb-n-i'; s.innerHTML = hbSvg(k); li.prepend(s); };
   // The top line says what happens next, in the job's status colour: an Action, or for a finished job, how it ended (an Outcome line, or the latest Timeline step).
   const tone = 'hb-n-action ' + hbClass(hbBadge(r));
   if (r.status === 'Found' && !n.action) n.action = "Apply, or close it if it isn't for you.";

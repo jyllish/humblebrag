@@ -1,4 +1,25 @@
 {
+ "2026-12-09-2": {
+  "version": "2026.12.09.2",
+  "date": "2026-12-09",
+  "title": "Follow-ups that come back when they're due",
+  "summary": "When someone says they'll get back to you, or goes quiet after a conversation, the job comes back to Follow up on the right day.",
+  "items": [
+   "**Only for people.** Follow-ups are set for personal messages, agreed circle-backs and conversations, never for automated emails or plain applications.",
+   "**On the right day.** A day they named, or 5 working days after a message or interview (7 after a recruiter submits you). Dates in the end-of-year break move to 13 January.",
+   "**Back to Follow up.** On the day, the job moves to Follow up with what to chase, and goes back to its stage when you hear back or snooze it.",
+   "**Snooze or done.** In a job's status menu, snooze it for 3 working days, a week, two weeks or until a day you pick, or mark that you followed up. After two follow-ups with no reply, CHAMP suggests letting it rest."
+  ]
+ },
+ "2026-12-09": {
+  "version": "2026.12.09",
+  "date": "2026-12-09",
+  "title": "Links you can click",
+  "summary": "Web and email addresses in the documents BARD makes are now clickable.",
+  "items": [
+   "**Clickable links.** When BARD puts a web or email address in a CV or letter, it's a real link in the PDF or Word file. The address still shows, so it reads well in print too."
+  ]
+ },
  "2026-12-03-2": {
   "version": "2026.12.03.9",
   "date": "2026-12-03",

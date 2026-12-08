@@ -35,7 +35,7 @@ window.hbCrew = (html) => String(html).replace(/\b(HUMBLEBRAG|LORE|BARD|SCOUT|CH
 dash.draw('icon', (el) => { el.innerHTML = hbSvg(el.dataset.icon); });
 dash.draw('crewtext', (el) => { el.innerHTML = hbCrew(hbEsc(el.dataset.crew || '')).replace(/\bYou\b/g, () => `<span class="hb-crewname" style="--hb-h: var(--color-fg)"><span class="hb-ic">${hbSvg('you')}</span>You</span>`); });
 window.hbState = {q: '', status: '', sort: 'date', theme: '', sel: new Set()};
-window.HB_PAGE_VERSION = '2026.12.03.9';
+window.HB_PAGE_VERSION = '2026.12.09.2';
 // Jobs, with any decisions made on this page (data/jobs/updates) laid over the CSV until SCOUT folds them in.
 window.hbJobs = () => {
   const a0 = dash.data('apps');
@@ -43,9 +43,23 @@ window.hbJobs = () => {
   // Older names: "To apply" is now Found, and "Unconfirmed" (later "Your move") is now Follow up.
   const a = Object.assign({}, a0, {data: a0.data.map((r) => HB_OLD[r.status] ? Object.assign({}, r, {status: HB_OLD[r.status]}) : r)});
   const u = dash.data('job_updates');
-  if (!u || u.status !== 'ok' || !u.data.length) return a;
+  if (!u || u.status !== 'ok' || !u.data.length) return Object.assign({}, a, {data: a.data.map(hbDue)});
   const m = new Map(u.data.map((x) => [String(x.id), x]));
-  return Object.assign({}, a, {data: a.data.map((r) => { const x = m.get(String(r.id)); return x ? hbApplyUpdate(r, x) : r; })});
+  return Object.assign({}, a, {data: a.data.map((r) => { const x = m.get(String(r.id)); return hbDue(x ? hbApplyUpdate(r, x) : r); })});
+};
+// Follow-ups: the hidden `due` column holds the day to follow up (YYYY-MM-DD). When it comes, an Applied or In progress job
+// becomes Follow up, with its stage kept underneath (r.stage), so a snooze or a reply puts it back.
+window.hbToday = () => d3.timeFormat('%Y-%m-%d')(new Date());
+// Dates in the end-of-year break (22 Dec to 12 Jan) move to 13 Jan, when most teams are back.
+window.hbHoliday = (s) => { const md = s.slice(5); return md >= '12-22' ? `${Number(s.slice(0, 4)) + 1}-01-13` : md <= '01-12' ? `${s.slice(0, 4)}-01-13` : s; };
+window.hbAddWork = (n) => { const d = new Date(); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6) k++; } return hbHoliday(d3.timeFormat('%Y-%m-%d')(d)); };
+window.hbAddDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return hbHoliday(d3.timeFormat('%Y-%m-%d')(d)); };
+window.hbDue = (r) => {
+  if (!r.due || !['Applied', 'In progress'].includes(r.status) || r.due > hbToday()) return r;
+  const note = String(r.note || ''), f = (note.match(/^\s*follow up\s*:\s*(.*)$/im) || [])[1] || '';
+  const what = f.split(/;\s+/)[0].replace(/[.;]\s*$/, '');
+  const act = /^\s*action\s*:/im.test(note) ? note : ['Action: Follow up' + (what ? ': ' + what : ' on this one'), note].filter(Boolean).join('\n');
+  return Object.assign({}, r, {status: 'Follow up', stage: r.status, note: act});
 };
 
 dash.calc('summary', {
@@ -150,7 +164,7 @@ window.hbApplyUpdate = (r, x) => {
   let note = String(r.note || '');
   if (x.clear_action) note = note.includes('\n') ? note.split('\n').filter((l) => !/^\s*action\s*:/i.test(l)).join('\n') : note.replace(/^\s*(action|follow up)\s*:[^.]*\.?\s*/i, '');
   if (x.reason) { const step = `${hbDate(x.last_update) || x.last_update}: ${x.reason}`; note = /^\s*timeline\s*:/im.test(note) ? note.replace(/^(\s*timeline\s*:\s*)/im, `$1${step}; `) : [note, 'Timeline: ' + step].filter(Boolean).join('\n'); }
-  return Object.assign({}, r, {status: x.status || r.status, last_update: x.last_update || r.last_update, note});
+  return Object.assign({}, r, {status: x.status || r.status, last_update: x.last_update || r.last_update, note, due: x.due !== undefined ? x.due : r.due});
 };
 // Mentions of another job ("job 199") get its name, unless the note already gives it in brackets.
 window.hbRefs = (text) => String(text).replace(/\bjob (\d+)\b(?!\s*[(:])/gi, (m, id) => { const a = dash.data('apps'); const j = a.status === 'ok' ? a.data.find((x) => String(x.id) === id) : null; return j ? `${m} (${[j.company, j.role].filter(Boolean).join(': ')})` : m; });
@@ -197,6 +211,7 @@ window.hbSaveMove = async (id, spec) => {
   if (old && old.reason) reason += '; ' + (old.last_update && old.last_update !== today ? (hbDate(old.last_update) || old.last_update) + ': ' : '') + old.reason;
   const doc = {id: String(id), last_update: today, reason, clear_action: !!(spec.clear_action || (old && old.clear_action)), at: new Date().toISOString(), by: 'You'};
   const status = spec.status || (old && old.status); if (status) doc.status = status;
+  const due = spec.due !== undefined ? spec.due : old ? old.due : undefined; if (due !== undefined) doc.due = due;
   await db.doc('data/jobs/updates/' + id).set(doc);
 };
 // The menu floats above the page, so no card clips it, and stays with its badge when the lists redraw.
@@ -225,6 +240,16 @@ const hbOpenMenu = (b) => {
     m.append(document.createElement('hr'));
     const i = document.createElement('button'); i.type = 'button'; i.setAttribute('role', 'menuitem'); i.dataset.swdone = '1'; i.innerHTML = hbSvg('tick'); i.append('Done: clear the action'); m.append(i);
   }
+  if (r.stage) { const i = document.createElement('button'); i.type = 'button'; i.setAttribute('role', 'menuitem'); i.dataset.swfu = '1'; i.innerHTML = hbSvg('tick'); i.append('Done: I followed up'); m.append(document.createElement('hr'), i); }
+  if (r.due && ['Applied', 'In progress'].includes(r.stage || r.status)) {
+    m.append(document.createElement('hr'));
+    const sh = document.createElement('div'); sh.className = 'hb-mhead'; sh.textContent = r.stage ? 'Snooze for' : `Follow up due ${hbDate(r.due)}. Move to`; m.append(sh);
+    for (const [label, v] of [['3 working days', 'w3'], ['1 week', 'd7'], ['2 weeks', 'd14']]) { const i = document.createElement('button'); i.type = 'button'; i.setAttribute('role', 'menuitem'); i.dataset.snooze = v; i.textContent = label; m.append(i); }
+    const row = document.createElement('div'); row.className = 'hb-snzrow';
+    const inp = document.createElement('input'); inp.type = 'date'; inp.className = 'hb-snzdate'; inp.min = hbToday(); inp.setAttribute('aria-label', 'Snooze until');
+    const go = document.createElement('button'); go.type = 'button'; go.dataset.snooze = 'date'; go.textContent = 'Until this day';
+    row.append(inp, go); m.append(row);
+  }
   (document.querySelector('.hb') || document.body).append(m);
   const list = b.closest('[data-draw]');
   hbState.menu = {job: String(b.dataset.swjob), list: list ? list.dataset.draw : ''};
@@ -239,8 +264,17 @@ window.addEventListener('click', async (e) => {
   if (pick) {
     e.stopPropagation(); e.preventDefault();
     const m = pick.closest('.hb-menu'), r = hbJob(m.dataset.job); if (!r) return;
-    const to = pick.dataset.swto;
-    const spec = to ? {status: to, reason: hbWhy(r.status, to), clear_action: !['In progress', 'Follow up'].includes(to)} : {reason: 'action done', clear_action: true};
+    const to = pick.dataset.swto, sz = pick.dataset.snooze;
+    let spec;
+    if (sz) {
+      const due = sz === 'date' ? hbHoliday(m.querySelector('.hb-snzdate').value || '') : sz[0] === 'w' ? hbAddWork(Number(sz.slice(1))) : hbAddDays(Number(sz.slice(1)));
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) { const d = m.querySelector('.hb-snzdate'); if (d) d.focus(); return; }
+      spec = {reason: 'follow-up snoozed to ' + hbDate(due), due, clear_action: false};
+    } else if (pick.dataset.swfu) {
+      // Two chases with no reply is enough: after the second, no more reminders, and CHAMP suggests letting it rest.
+      const again = /followed up/i.test(String(r.note || ''));
+      spec = again ? {reason: 'followed up again; no more reminders', clear_action: true, due: ''} : {reason: 'followed up', clear_action: true, due: hbAddWork(5)};
+    } else spec = to ? {status: to, reason: hbWhy(r.stage || r.status, to), clear_action: !['In progress', 'Follow up'].includes(to), due: r.stage ? '' : undefined} : {reason: 'action done', clear_action: true};
     m.querySelectorAll('button').forEach((x) => { x.disabled = true; });
     try { await hbSaveMove(r.id, spec); hbCloseMenus(); }
     catch (err) { m.querySelectorAll('button').forEach((x) => { x.disabled = false; }); m.querySelector('.hb-mhead').textContent = 'Not saved. Try again in a moment.'; }
@@ -324,7 +358,8 @@ window.hbNoteList = (r) => {
     const t = n.outcome || String(n.timeline || '').split(';')[0].trim();
     if (t) { add(r.status, t); ul.lastChild.className = tone; ul.lastChild.querySelector('b').remove(); }
   } else if (n.action) { add('Action', n.action); ul.lastChild.className = tone; }
-  for (const [k, label] of HB_NOTE_PARTS) if (n[k]) add(label, n[k], k);
+  if (r.due && !n.follow && ['Applied', 'In progress'].includes(r.stage || r.status)) n.follow = 'Check in';
+  for (const [k, label] of HB_NOTE_PARTS) if (n[k]) add(k === 'follow' && r.due ? `Follow up by ${hbDate(r.due)}` : label, n[k], k);
   if (n.legacy) { const li = document.createElement('li'); li.append(hbRich(n.legacy)); ul.append(li); }
   return ul;
 };

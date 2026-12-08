@@ -54,7 +54,8 @@ Link the profile first in the job's Docs line (`[Context doc](https://…) (what
 After every conversation, ask how it went: what they were asked, what went well, what they'd do differently, what they learned about the role and the people, and any next steps. Then:
 
 - add the notes and follow-ups to the role profile
-- update the tracker row and the Huddle
+- update the tracker row and the Huddle, and set the job's follow-up date (`due`, see **Follow-ups** in `references/hq.md`): the day they said they'd be in touch, or 5 working days if they didn't say
+- after two follow-ups with no reply, suggest letting the role rest or closing it, kindly
 - give LORE any new or better stories (load `humblebrag-lore`, or note them as `open_questions`)
 - tell them what they did well. Specifically.
 

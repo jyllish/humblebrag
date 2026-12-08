@@ -118,14 +118,14 @@ Rules for the Huddle:
 
 A CSV file attached to the `apps` dataset. Columns, in this order:
 
-`id,found,applied,company,role,location,work_type,via,status,last_update,fit,note,link`
+`id,found,applied,company,role,location,work_type,via,status,last_update,fit,note,link,due`
 
 - `id`: a whole number, never reused.
 - `found`, `applied`, `last_update`: `YYYY-MM-DD`, the date the event happened (an email's date, a site's date), never the date you noticed it.
 - `role`: the job title only. `via`: how they applied (a job site, the company's careers page, a recruiter's name).
 - `status`: only one of these six:
   - **Found**: found, not applied for yet. It stays Found until they apply (Applied) or decide against it (Closed). Older HQs called this "To apply"; treat the two as the same and write Found.
-  - **Follow up**: the job can't move on until they do something, and no other status says so: most often they may have applied but there's no confirmation. Always has an Action line saying what. Older HQs called this "Unconfirmed" or "Your move"; treat them as the same and write Follow up.
+  - **Follow up**: the job can't move on until they do something, and no other status says so: most often they may have applied but there's no confirmation, or a follow-up has come due (see **Follow-ups** below). Always has an Action line saying what. Older HQs called this "Unconfirmed" or "Your move"; treat them as the same and write Follow up.
   - **Applied**: in, nothing heard back.
   - **In progress**: the employer has done something (viewed, replied, assessment, interview). Put the step and its date first in the Timeline ("3 Dec: interview booked"). If they have to act, add an Action line.
   - **Not selected**: the employer said no. Timeline: who said so, and when.
@@ -134,7 +134,7 @@ A CSV file attached to the `apps` dataset. Columns, in this order:
 - `note`: everything else, as labelled lines in this order, one per line (a newline between them; the CSV quotes the field). The page shows each as a bullet under the job and hides any that are missing, so leave a line out rather than writing "none" or "not stated":
   - `Action: …` the one thing they need to do next, starting with a verb ("Prepare for the 5 Dec interview", "Confirm whether you applied"). Only while they have something to do, and always on a Follow up job. It's always the first line; the page shows it first and highlighted, gives the job the Follow up badge, and puts it on To do. Remove it once done.
   - `Outcome: …` only on Not selected and Closed jobs, in place of an Action: how it ended, in a few words ("rejection email", "not applying, commute"). Without it, the page shows the latest Timeline step.
-  - `Follow up: …` things to find out, check, chase or probe (straight under the Action, so it's seen)
+  - `Follow up: …` things to find out, check, chase or probe (straight under the Action, so it's seen). Don't write the due date here: it lives in `due`, and the page shows it in this line's label ("Follow up by 12 Dec").
   - `Role: …` what the role is, in a sentence
   - `Fit: …` why it fits and the main trade-off, in a sentence (the dots show the score)
   - `People: …` who's involved, each with their role ("Karen Palmer (Talent Acquisition Partner); Ben Pisaturo (co-founder)")
@@ -149,7 +149,14 @@ A CSV file attached to the `apps` dataset. Columns, in this order:
 
   When you change a row, keep the other helpers' and the person's lines, and add rather than rewrite. A note written before this format is fine as it is; restructure it when you next change that row. Every Found job shows an Action prompting them to apply or close it (the page adds one if the note has none). A status badge's label and outline are always the same colour, wherever it appears: Found in SCOUT's colour, Follow up in BARD's, Applied in the text colour, In progress in CHAMP's, and Not selected and Closed muted.
 
-**Decisions made on the page.** On Jobs, each job's status badge is a switcher: it lists the statuses the job can move to (Found → Applied or Closed; Follow up → Applied, In progress or Closed; Applied → In progress, Not selected or Closed; In progress → Not selected or Closed; Not selected → In progress; Closed → Found or Applied), plus "Done: clear the action" when another job has an Action line. Each choice is saved to `data/jobs/updates/<id>` (`{id, status?, last_update, reason, clear_action, at, by}`). If they move the same job twice before it's folded in, `reason` holds both steps, newest first, separated by semicolons, with a date on any older step. The page shows the result straight away. Whoever next saves the CSV (SCOUT on every run) folds these in: set the status if there is one, set `last_update`, remove the Action line if `clear_action`, add the reason to the Timeline, and delete the update documents in the same save.
+**Follow-ups.** `due` (`YYYY-MM-DD`, usually empty) is the day to follow up. When it comes, the page shows an Applied or In progress job as **Follow up**, with an Action line made from the first Follow up item, and keeps its stage underneath, so a reply or a snooze puts it back. It's a real status change as far as the person sees it (badge, tiles and filter); leave the CSV status as the stage, and don't copy the page's Action line into the note.
+
+- **Only for people.** Set `due` only when a person is involved: a personal email or message to or from a recruiter, hiring manager or referral; a circle-back someone agreed ("we'll be in touch by Friday", "let's talk after the holidays"); or a conversation (screen, interview, coffee chat) followed by silence. Never for automated confirmations, auto-replies, job alerts, an application with no human contact, or a Found, Not selected or Closed job. If you're not sure a message counts, ask them.
+- **When.** A day they named: the next working day after it. A personal message with no reply, or silence after a conversation: 5 working days. A recruiter's submission: 7 working days. Any date from 22 Dec to 12 Jan moves to 13 Jan, when most teams are back.
+- **Clear or reset it** when they hear back (set a new `due` only if another circle-back was agreed), when the job closes or is not selected, and when they follow up: the next check is 5 working days later. After two follow-ups with no reply, leave `due` empty and CHAMP suggests letting the role rest or closing it.
+- **Snooze.** When they ask to snooze a follow-up, move `due` by the period they give. If they give none, offer one that fits ("3 working days, or 13 Jan after the break?"). Note it in the Timeline ("9 Dec: follow-up snoozed to 16 Dec").
+
+**Decisions made on the page.** On Jobs, each job's status badge is a switcher: it lists the statuses the job can move to (Found → Applied or Closed; Follow up → Applied, In progress or Closed; Applied → In progress, Not selected or Closed; In progress → Not selected or Closed; Not selected → In progress; Closed → Found or Applied), plus "Done: clear the action" when another job has an Action line. A job with a follow-up date also gets "Done: I followed up" (once it's due) and snooze choices (3 working days, 1 week, 2 weeks, or a day they pick). Each choice is saved to `data/jobs/updates/<id>` (`{id, status?, last_update, reason, clear_action, due?, at, by}`). If they move the same job twice before it's folded in, `reason` holds both steps, newest first, separated by semicolons, with a date on any older step. The page shows the result straight away. Whoever next saves the CSV (SCOUT on every run) folds these in: set the status if there is one, set `last_update`, set `due` if the update has one (an empty `due` clears it), remove the Action line if `clear_action`, add the reason to the Timeline, and delete the update documents in the same save.
 
 To change it: read the `apps` dataset and the CSV it points to (and `data/jobs/updates`), merge your changes into that version (never overwrite someone else's newer rows), upload the new CSV as an asset, then point the dataset at the new file and stamp `updated: {at, by}`. Put all your changes for one request into one save, so the person approves once.
 
@@ -173,6 +180,6 @@ People like to see things happening. Whenever you write something they'd want to
 
 ## The page
 
-**Current page version: 2026.12.03.9.** The page records the version it was built from in `data/hq/state/page` (`{version}`). Any helper that finds it older or missing (an HQ set up before an update) loads `humblebrag` to repair the page before carrying on, so everyone's HQ gets page changes when they update the crew.
+**Current page version: 2026.12.09.2.** The page records the version it was built from in `data/hq/state/page` (`{version}`). Any helper that finds it older or missing (an HQ set up before an update) loads `humblebrag` to repair the page before carrying on, so everyone's HQ gets page changes when they update the crew.
 
 `templates/hq/` in the `humblebrag` skill holds the page (`index.html`), the starting datasets, the starting Huddle and Profile sections, and the starting HQ state (`state.json`). Only setup writes the page. If the page looks broken, tell the person and suggest they ask HUMBLEBRAG to repair the HQ page; don't patch it from another helper.

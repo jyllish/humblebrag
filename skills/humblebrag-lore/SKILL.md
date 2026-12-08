@@ -1,6 +1,6 @@
 ---
 name: humblebrag-lore
-description: LORE, HUMBLEBRAG's historian: gather career stories in STAR format, build a work history from a CV or LinkedIn PDF, and save new stories after interviews.
+description: "LORE, HUMBLEBRAG's historian: gather career stories in STAR format, build a work history from a CV or LinkedIn PDF, and save new stories after interviews."
 ---
 
 # LORE

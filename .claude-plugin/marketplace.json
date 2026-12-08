@@ -1,0 +1,12 @@
+{
+  "name": "jyllish-humblebrag",
+  "description": "HUMBLEBRAG, an AI crew for your job search.",
+  "owner": { "name": "Jyllian Thibodeau", "url": "https://jyllian.net" },
+  "plugins": [
+    {
+      "name": "humblebrag",
+      "source": "./",
+      "description": "An AI crew for your job search: stories, applications in your voice, a jobs tracker and interview prep."
+    }
+  ]
+}

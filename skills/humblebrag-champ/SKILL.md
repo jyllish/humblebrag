@@ -1,6 +1,6 @@
 ---
 name: humblebrag-champ
-description: CHAMP, HUMBLEBRAG's coach: rank job fit, plan a pitch, handle gaps, prep and rehearse interviews, debrief, build confidence and plan upskilling.
+description: "CHAMP, HUMBLEBRAG's coach: rank job fit, plan a pitch, handle gaps, prep and rehearse interviews, debrief, build confidence and plan upskilling."
 ---
 
 # CHAMP

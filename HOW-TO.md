@@ -16,24 +16,31 @@ HUMBLEBRAG is a set of five Claude skills that help you run a job search: tell y
 
 Everything personal (your profile, your stories, your jobs) lives in one private page in your own Claude account, called your **HUMBLEBRAG HQ**. The skills themselves contain nothing about you.
 
-If you'd like the crew to work a particular way just for you (a sign-off you always use, a quirk of a site you apply through), HUMBLEBRAG will offer to put it in **your own layer**: a small skill of your own that sits on top of the crew. When a new version of HUMBLEBRAG comes out, you install it as usual and your layer stays as it is.
+If you'd like the crew to work a particular way just for you (a sign-off you always use, a quirk of a site you apply through), HUMBLEBRAG will offer to put it in **your own layer**: a small skill of your own that sits on top of the crew. When HUMBLEBRAG updates, your layer stays as it is.
 
 ## What you need
 
-- A paid Claude plan is recommended (the work is long-running and uses a decent number of messages).
+- A paid Claude plan. Your HQ is a Claude dashboard, which the Free plan doesn't include, and a job search uses a decent number of messages.
 - **Code execution and file creation** turned on (Settings → Capabilities). Skills and artifacts both need it.
 - The **Claude desktop app** if you want SCOUT to search job sites in a browser or fill in application forms. Everything else works on the web too.
 - Optional: the **Gmail connector**, so SCOUT can spot confirmations, interview invites and rejections. You can use another inbox, or just tell SCOUT what's happened.
 
 ## Install
 
-**Easiest:** drop `humblebrag-bundle.zip` into a new Claude chat and say "Help me install these and start HUMBLEBRAG". Claude will walk you through the steps below.
+1. In Claude, open **Customize → Plugins**.
+2. Choose **Add → Add marketplace → Add from a repository**, and enter `jyllish/humblebrag`.
+3. Turn on **Sync automatically** if you see it. That's what brings you new versions.
+4. Find **HUMBLEBRAG** in the list and select **Add**. All five helpers come together.
 
-1. Get the five skill ZIPs: either download them from the project's releases, or build them yourself with `python3 tools/package.py` (they appear in `dist/`).
-2. In Claude, open the skills settings. In most accounts that's **Settings → Capabilities**, in the Skills section; in newer layouts it's **Customize → Skills** in the left sidebar. Choose to upload a skill (in the newer layout: **+ → Create skill → Upload a skill**), and upload each ZIP: `humblebrag.zip`, `humblebrag-lore.zip`, `humblebrag-bard.zip`, `humblebrag-scout.zip`, `humblebrag-champ.zip`.
-3. Make sure all five are switched on.
+**Moving from the ZIPs?** Once the plugin is in, remove the five old HUMBLEBRAG skills in **Customize → Skills**, so you don't have two of everything. Keep your own layer if you made one. Your HQ isn't touched.
 
-(Menus move around; if these names don't match, search Claude's help centre for "upload a skill".)
+**Can't add a marketplace?** Download `humblebrag-plugin.zip` from the [latest release](https://github.com/jyllish/humblebrag/releases/latest), then **Customize → Plugins → Add → Upload plugin**. This copy won't update itself, so you'd upload the new file each time.
+
+(Menus move around; if these names don't match, tell Claude what you see and ask for help.)
+
+## Updates
+
+With **Sync automatically** on, there's nothing to do. To get the latest straight away, open the marketplace in **Customize → Plugins** and choose **Check for updates**. Next time you say "Start HUMBLEBRAG", it brings your HQ up to date and shows you what's new.
 
 ## Start
 
@@ -92,6 +99,7 @@ You can do everything in one chat, but long job searches go better with a few: o
 
 - Your HQ is private to you unless you share it.
 - Salary, demographic questions and anything sensitive are optional. HUMBLEBRAG asks once, and stores only what you choose.
+- There's no server and no tracking: nobody else, including HUMBLEBRAG's maker, can see your HQ. The full details are at github.com/jyllish/humblebrag/blob/main/PRIVACY.md.
 - HUMBLEBRAG never stores passwords, ID numbers or bank details, never submits an application, and never sends a message for you without your yes.
 
 ## Tips

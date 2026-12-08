@@ -1,6 +1,6 @@
 ---
 name: <first-name>-humblebrag
-description: <First name>'s own layer on top of HUMBLEBRAG: use with the humblebrag-* skills whenever working on <first name>'s job search, applications or career writing.
+description: "<First name>'s own layer on top of HUMBLEBRAG: use with the humblebrag-* skills whenever working on <first name>'s job search, applications or career writing."
 ---
 
 # <First name>'s HUMBLEBRAG layer

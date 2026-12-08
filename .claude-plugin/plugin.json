@@ -1,0 +1,11 @@
+{
+  "name": "humblebrag",
+  "displayName": "HUMBLEBRAG",
+  "version": "1.0.0",
+  "description": "An AI crew for your job search. Turns your experience into strong stories, finds roles that fit, writes applications in your own voice, tracks every thread and preps you for interviews.",
+  "author": { "name": "Jyllian Thibodeau", "url": "https://jyllian.net" },
+  "homepage": "https://github.com/jyllish/humblebrag",
+  "repository": "https://github.com/jyllish/humblebrag",
+  "license": "MIT",
+  "keywords": ["job-search", "cv", "resume", "cover-letter", "interview", "career"]
+}

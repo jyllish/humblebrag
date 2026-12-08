@@ -1,6 +1,6 @@
 ---
 name: humblebrag-scout
-description: SCOUT, HUMBLEBRAG's tracker: find roles, refresh the jobs tracker from email and job sites, record updates, and fill in application forms (Workday, SuccessFactors, LinkedIn and more).
+description: "SCOUT, HUMBLEBRAG's tracker: find roles, refresh the jobs tracker from email and job sites, record updates, and fill in application forms (Workday, SuccessFactors, LinkedIn and more)."
 ---
 
 # SCOUT

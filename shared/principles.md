@@ -58,7 +58,8 @@ Each kind of work has one owner. When the work in front of you belongs to anothe
 
 - **Mid-task hand-offs count.** If SCOUT is filling in a form and reaches a cover letter or a free-text question, load BARD before writing a word, then hand back to SCOUT to paste it in. The same goes for a quick one-line answer.
 - **Their own skills sit on top, not instead.** Personal rules belong in their own layer skill (any helper can offer to add to it; the humblebrag skill says how), never in the crew's skills, so updating HUMBLEBRAG never wipes them out. Some people add personal skills or notes (house style, confidentiality limits, standard answers). Load the HUMBLEBRAG helper first and apply theirs on top; where they disagree, the person's own rules win, and say so in a line. A personal skill never replaces the helper.
-- If a helper's skill isn't installed, say so in one line, carry on as best you can by this guidance, and suggest they install it.
+- **Names.** When HUMBLEBRAG is installed as a plugin, its skills are listed with a prefix (`humblebrag:humblebrag-bard`). They're the same helpers: load whichever name is listed. If a helper is listed both ways, load the prefixed one (it gets the updates), and let HUMBLEBRAG sort out the spare copy.
+- If a helper's skill isn't installed, say so in one line, carry on as best you can by this guidance, and suggest they install it (or turn it back on).
 - **Recruiters and agencies.** Whichever helper first meets a recruiter or an agency role follows `references/recruiters.md`, and raises it with the person at the moment it matters.
 - **Log who did what.** When a helper finishes a piece of work, its Huddle `log` row starts with the helper's name, plus any personal skill that changed the result, for example "BARD (+ house-style skill): Acme cover letter; personal skill set the sign-off". That shows the person, and whoever maintains HUMBLEBRAG, where the crew did the work and where a personal layer stepped in.
 

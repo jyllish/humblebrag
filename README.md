@@ -26,32 +26,42 @@ They share one private page in your own Claude account, your **HUMBLEBRAG HQ**: 
 
 In the morning, SCOUT checks your inbox and job sites for news and new roles (on request, or on a schedule you set). You spend twenty minutes on the shortlist, pick the best and apply, with BARD tailoring each application and SCOUT filling in the form (the final Submit is always yours). When someone wants to talk, CHAMP and BARD brief you on the company, the people and what to ask.
 
-<table>
-<tr>
-<td width="50%"><img src="docs/images/hq-jobs.png" alt="Jobs: every role in one list, with status tiles, fit dots and the next action for each"></td>
-<td width="50%"><img src="docs/images/hq-story.png" alt="A story page: situation, task, action and result, tagged by strength, industry, role and tools"></td>
-</tr>
-<tr>
-<td><b>Jobs.</b> Every role in one list, each with its status, fit and what to do next.</td>
-<td><b>Stories.</b> Your work as STAR stories, tagged so the right one is easy to find.</td>
-</tr>
-</table>
+| Jobs | Stories |
+| --- | --- |
+| ![Jobs: every role in one list, with status tiles, fit dots and the next action for each](docs/images/hq-jobs.png) | ![A story page: situation, task, action and result, tagged by strength, industry, role and tools](docs/images/hq-story.png) |
+| Every role in one list, each with its status, fit and what to do next. | Your work as STAR stories, tagged so the right one is easy to find. |
 
 *Screenshots are from a demo HQ: Avery, their jobs and their stories are made up.*
 
 ## Get started
 
-1. **Download** `humblebrag-bundle.zip` from the [latest release](https://github.com/jyllish/humblebrag/releases/latest).
-2. **Drop it into a new Claude chat** and say *"Help me install these and start HUMBLEBRAG"*. Claude walks you through installing the five skills.
-3. **Open a new chat and say "Start HUMBLEBRAG"**. Setup starts from your CV and takes about an hour in all, over as many chats as you like.
+In Claude, on the web or in the desktop app:
 
-You'll need a paid Claude plan with **Code execution and file creation** turned on. The Claude desktop app lets SCOUT search job sites and fill in forms in a browser; everything else works on the web too. [HOW-TO.md](HOW-TO.md) has the details.
+1. Open **Customize → Plugins**, then **Add → Add marketplace → Add from a repository**.
+2. Enter `jyllish/humblebrag`, and turn on **Sync automatically** if you see it, so updates arrive by themselves.
+3. Find **HUMBLEBRAG** in the list and select **Add**.
+4. Open a new chat and say **"Start HUMBLEBRAG"**. Setup starts from your CV and takes about 15 minutes; story sessions come after, over as many chats as you like.
+
+You'll need a paid Claude plan (the HQ is a Claude dashboard, which Free doesn't include) with **Code execution and file creation** turned on. The Claude desktop app lets SCOUT search job sites and fill in forms in a browser; everything else works on the web too.
+
+**Already using HUMBLEBRAG from the ZIPs?** Add the plugin, then remove the five old skills in **Customize → Skills**. Your HQ and everything in it stays.
+
+Stuck, or can't add a marketplace? [HOW-TO.md](HOW-TO.md) has the details and another way in.
+
+## Things to try
+
+- *"Start HUMBLEBRAG. Here's my CV."*
+- *"LORE, let's do a story session about my last job."*
+- *"SCOUT, find me some roles that fit."*
+- *"BARD, write a cover letter for this job ad."*
+- *"CHAMP, help me prep for my interview on Thursday."*
 
 ## What it believes
 
 - **Your stories are the core.** Every CV, letter and answer is built from your own experience, and nothing is invented.
 - **A champion, honestly.** The crew helps you own your work and reach for stretch roles, and is straight with you about the gaps. See [the principles](shared/principles.md).
 - **Yours, and private.** The skills hold nothing about you. Everything lives in your own HQ, and no field, country or job market is assumed: setup asks.
+- **Nothing behind your back.** There's no server and no tracking. It reads your email only if you connect it, never sends a message without your yes, and leaves the final Submit to you. [What it keeps, and where](PRIVACY.md).
 - **Efficient, not more.** Apply where you fit, and keep every thread in view, rather than applying for everything.
 
 ## For developers
@@ -66,14 +76,19 @@ You'll need a paid Claude plan with **Code execution and file creation** turned 
 | `skills/humblebrag-bard/` | BARD, with writing guidance and `templates/build.py` (CV and letter PDFs from JSON). |
 | `skills/humblebrag-scout/` | SCOUT, with finding, mail and form-filling guidance. |
 | `skills/humblebrag-champ/` | CHAMP, with fit scoring and interview prep. |
-| `shared/` | `principles.md` and `hq.md`: copied into every skill when packaged. Edit them here. |
-| `tools/package.py` | Builds one uploadable ZIP per skill, plus the bundle, into `dist/`. |
+| `shared/` | Guides every helper reads. Edit them here, never the copies in each skill's `references/`. |
+| `.claude-plugin/` | Makes this repo a Claude plugin, and a marketplace that lists it. |
+| `tools/package.py` | Copies `shared/` into every skill, checks everything, and builds the ZIPs into `dist/`. |
+| `RELEASING.md` | How a new version goes out. |
 
-**Build the ZIPs**
+**After any change**
 
 ```
 python3 tools/package.py
+claude plugin validate --strict .
 ```
+
+**In Claude Code:** `claude plugin marketplace add jyllish/humblebrag`, then `claude plugin install humblebrag@jyllish-humblebrag`.
 
 **Personal rules** go in a small skill of your own that sits on top of the crew (HUMBLEBRAG helps you make one from `skills/humblebrag/templates/personal-layer/`), never in the crew's skills, so updating HUMBLEBRAG never wipes them out.
 

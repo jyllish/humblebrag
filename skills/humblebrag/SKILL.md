@@ -1,6 +1,6 @@
 ---
 name: humblebrag
-description: Start here for HUMBLEBRAG, the job-search helper: set up or repair the HUMBLEBRAG HQ, update the profile, or work out what to do next in a job search.
+description: "Start here for HUMBLEBRAG, the job-search helper: set up or repair the HUMBLEBRAG HQ, update the profile, or work out what to do next in a job search."
 ---
 
 # HUMBLEBRAG
@@ -28,6 +28,8 @@ Before anything else, read `references/principles.md` (how every helper behaves,
 ## What's new
 
 `templates/hq/releases.json` holds release notes for each version of HUMBLEBRAG, newest first. Whenever you start, check `data/hq/state/page` against the current page version (`references/hq.md`, **The page**) and repair the page if it's older, then compare `releases.json` with `data/hq/releases` in their HQ. If any are missing (they've just installed or updated), write them (one document per entry, id as in the file), and if their HQ page lacks the What's new tab, repair the page (below). Then tell them in one line what's new, with the headline of the newest entry, and point the HQ at the `news` tab. Don't repeat it once they've seen it.
+
+**Two copies.** If your skills list shows the crew twice, once with a `humblebrag:` prefix (the plugin) and once without (skills they uploaded earlier), the old copies will fall behind and get in the way. Tell them once, in a line, and walk them through removing the uploaded five in **Customize → Skills**. Their own layer stays, and so does everything in their HQ.
 
 When you change HUMBLEBRAG itself (for whoever maintains it), add an entry at the top of `releases.json`, written for the people who use it: what they'll notice, in plain words, not how it was built.
 
@@ -127,7 +129,7 @@ Never delete anything that isn't kept somewhere else first.
 
 ## Their own layer
 
-Never change the crew's skills (or their references) to suit one person. People update HUMBLEBRAG by installing new versions of its skills, and anything personal written into them is lost when they do. Personal things live in two places the updates never touch:
+Never change the crew's skills (or their references) to suit one person. Updates replace the crew's skills, often automatically, and anything personal written into them is lost when they do. Personal things live in two places the updates never touch:
 
 1. **Their HQ**, for facts and choices about them: targets, voice, limits, standard answers. If what they've told you fits a Profile section, put it there.
 2. **Their own layer**, a small personal skill, for rules about how the crew should work for them that the Profile has no place for: a house style ("always sign off 'Cheers, Sam'"), a quirk of a site they apply through, a way they like to be coached, a document tool of their own.

@@ -1,6 +1,6 @@
 ---
 name: humblebrag-bard
-description: BARD, HUMBLEBRAG's writer. Use for any words written for a job search: CV, cover letter, form answers, LinkedIn, notes to recruiters. Also mid-application, even when another skill is running.
+description: "BARD, HUMBLEBRAG's writer. Use for any words written for a job search: CV, cover letter, form answers, LinkedIn, notes to recruiters. Also mid-application, even when another skill is running."
 ---
 
 # BARD

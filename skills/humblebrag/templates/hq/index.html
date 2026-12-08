@@ -190,7 +190,6 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 .hb-nlist a { color: var(--hb-accent); }
 .hb-nlist li.hb-n-ico { list-style: none; position: relative; }
 .hb-nlist li.hb-n-ico > .hb-n-i { position: absolute; left: -1.3em; top: 0.12em; }
-.hb-nlist li.hb-n-ico:not(.hb-n-action) > .hb-n-i { color: var(--hb-accent); }
 .hb-clist { margin: 0; padding: 0; list-style: disc outside; } .hb-clist li { display: list-item; margin: 0 0 3px; } .hb-clist li::marker { color: var(--color-fg-muted); }
 .hb-logdet summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 /* Job rows line up in columns: badge, company, title, fit */
@@ -205,6 +204,11 @@ button.hb-pip:hover .hb-tick { color: var(--color-ok); border-color: var(--color
 .hb-preview b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); margin-right: 2px; }
 .hb-shut .hb-preview { display: block; }
 .hb-preview.hb-n-action, .hb-preview.hb-n-action b { color: var(--hb-t); }
+/* Action, Follow up and Clarify: the icon and label in their colour (Action in the job's status colour, the others in the accent), the words in the text colour. */
+.hb-n-ico:not(.hb-n-action) { --hb-t: var(--hb-accent); }
+.hb-nlist li.hb-n-ico, .hb-preview.hb-n-ico { color: var(--color-fg); }
+.hb-nlist li.hb-n-ico > :is(b, .hb-n-i), .hb-preview.hb-n-ico > :is(b, .hb-n-i) { color: var(--hb-t); }
+.hb-preview .hb-n-i { margin-right: 5px; }
 /* Tiles take their status colour: the number, and the outline when selected */
 .hb-tile[data-status="Found"] { --hb-t: var(--hb-c4); } .hb-tile[data-status="Follow up"] { --hb-t: var(--hb-c3); } .hb-tile[data-status="Applied"] { --hb-t: var(--color-fg); } .hb-tile[data-status="In progress"] { --hb-t: var(--hb-c5); } .hb-tile[data-status="Not selected"], .hb-tile[data-status="Closed"] { --hb-t: var(--color-fg-muted); }
 .hb-tile .hb-tile-num { color: var(--hb-t, inherit); }

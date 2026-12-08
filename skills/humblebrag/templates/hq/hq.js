@@ -29,6 +29,7 @@ const HB_P = {
   chev: '<path d="m6 9 6 6 6-6"/>',
   act: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12.5 8.5 16 12l-3.5 3.5"/>',
   later: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  ask: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><path d="M12 16.8v.2"/>',
 };
 window.hbSvg = (k) => HB_P[k] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HB_P[k]}</svg>` : '';
 window.hbEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
@@ -187,7 +188,7 @@ window.hbItem = (r) => {
   const tt = hbTitle(r); tt.title = (r.role || '') + (r.via ? ` (via ${r.via})` : '');
   const right = document.createElement('span'); right.className = 'hb-right'; right.append(hbFitDots(r));
   main.append(hbStatus(r), co, tt, right); li.append(d, main);
-  if (has) { const pv = document.createElement('div'); pv.className = 'hb-preview ' + nl.firstChild.className; const f0 = nl.firstChild, b0 = f0.querySelector(':scope > b'); if (b0) pv.append(b0.cloneNode(true), ' '); pv.append(f0.dataset.flat || f0.textContent); li.append(pv, nl); }
+  if (has) { const pv = document.createElement('div'); pv.className = 'hb-preview ' + nl.firstChild.className; const f0 = nl.firstChild, i0 = f0.querySelector(':scope > .hb-n-i'), b0 = f0.querySelector(':scope > b'); if (i0) pv.append(i0.cloneNode(true)); if (b0) pv.append(b0.cloneNode(true), ' '); pv.append(f0.dataset.flat || f0.textContent); li.append(pv, nl); }
   return li;
 };
 // The badge: Found, Follow up (anything else that needs them), or the status. Its label and outline are always the same colour.
@@ -360,7 +361,7 @@ window.hbNoteList = (r) => {
     else li.append(' ', hbRich(parts[0] || ''));
     ul.append(li);
   };
-  // The lines that ask something of the person (Action, Follow up) get an icon in place of the bullet.
+  // The lines that ask something of the person, now or later (Action, Follow up, Clarify), get an icon in place of the bullet.
   const ico = (k) => { const li = ul.lastChild, s = document.createElement('span'); li.classList.add('hb-n-ico'); s.className = 'hb-ic hb-n-i'; s.innerHTML = hbSvg(k); li.prepend(s); };
   // The top line says what happens next, in the job's status colour: an Action, or for a finished job, how it ended (an Outcome line, or the latest Timeline step).
   const tone = 'hb-n-action ' + hbClass(hbBadge(r));
@@ -372,7 +373,7 @@ window.hbNoteList = (r) => {
     if (t) { add(r.status, t); ul.lastChild.className = tone; ul.lastChild.querySelector('b').remove(); }
   } else if (n.action) { add('Action', n.action); ul.lastChild.className = tone; ico('act'); }
   if (r.due && !n.follow && ['Applied', 'In progress'].includes(r.stage || r.status)) n.follow = 'Check in';
-  for (const [k, label] of HB_NOTE_PARTS) if (n[k]) { add(k === 'follow' && r.due ? `Follow up by ${hbDate(r.due)}` : label, n[k], k); if (k === 'follow') ico('later'); }
+  for (const [k, label] of HB_NOTE_PARTS) if (n[k]) { add(k === 'follow' && r.due ? `Follow up by ${hbDate(r.due)}` : label, n[k], k); if (k === 'follow' || k === 'clarify') ico(k === 'follow' ? 'later' : 'ask'); }
   if (n.legacy) { const li = document.createElement('li'); li.append(hbRich(n.legacy)); ul.append(li); }
   return ul;
 };

@@ -286,7 +286,8 @@ window.addEventListener('click', async (e) => {
     catch (err) { m.querySelectorAll('button').forEach((x) => { x.disabled = false; }); m.querySelector('.hb-mhead').textContent = 'Not saved. Try again in a moment.'; }
     return;
   }
-  if (e.target.closest('.hb-menu')) { e.stopPropagation(); return; }
+  // Inside the menu, let fields (the snooze date) get their own clicks, so the date picker opens.
+  if (e.target.closest('.hb-menu')) { if (!e.target.closest('input, label')) e.stopPropagation(); return; }
   const b = e.target.closest('.hb-swbtn');
   const was = b && b.getAttribute('aria-expanded') === 'true';
   hbCloseMenus();

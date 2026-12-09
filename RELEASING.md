@@ -19,5 +19,5 @@ This repo is the plugin. People who added it as a marketplace get whatever is on
 
 - Test the plugin on an account that has never had HUMBLEBRAG: upload `dist/humblebrag-plugin.zip`, then run setup through to a working HQ.
 - After pushing, add the marketplace on that account too, and note whether **Sync automatically** is on by default.
-- **Icon, before submitting to the directory:** a square PNG, 512 to 2048 px and under 2 MB, at `.claude-plugin/icon.png`. The directory may only take it the first time the plugin is saved or submitted there.
-- **Ask about policy 1G before submitting:** the directory policy says plugins mustn't use uploaded files, or store conversation content to build user profiles. The HQ keeps a profile built from a CV and chats, at the person's request and in their own account. Ask directory@anthropic.com whether that's allowed.
+- **Icon:** `.claude-plugin/icon.png` is the HQ mark at rest, in the default colours. The directory may only take it the first time the plugin is saved or submitted there, so check you're happy with it first.
+- **Directory policy 1G** restricts using uploaded files and building profiles from conversations. Similar job-search plugins are already listed (Job Search by Develop21 builds a profile from a resume and career chat), so submit as normal. In the data handling answers, say plainly that HUMBLEBRAG stores personal data, only in the user's own Claude account.

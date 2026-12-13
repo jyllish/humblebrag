@@ -1,4 +1,25 @@
 {
+ "2026-12-14-2": {
+  "version": "2026.12.14.2",
+  "date": "2026-12-14",
+  "title": "Helpers say who's working, and role profiles get an overview",
+  "summary": "Every helper names itself before each job, and CHAMP's role profiles are easier to find your way around.",
+  "items": [
+   "**Who's on it.** Each helper opens every job with its icon, name and the job in one line (\"🏆 CHAMP: setting up the role profile.\"), including when it's called in partway through, so you can spot work done by the wrong helper or out of order.",
+   "**Role profiles belong to CHAMP.** Any helper that would start one hands over to CHAMP first.",
+   "**Easier to get around.** Role profiles get a table of contents under the title, and the company section opens with a short overview before the detail and sources."
+  ]
+ },
+ "2026-12-14": {
+  "version": "2026.12.14",
+  "date": "2026-12-14",
+  "title": "Cover letters only when they're needed",
+  "summary": "BARD now checks whether an application takes a cover letter before writing one.",
+  "items": [
+   "**Check first.** SCOUT opens the form, or BARD reads how the ad says to apply, before any letter is written. Easy Apply and quick-apply forms often have nowhere to put one.",
+   "**Still there when you want one.** Ask for a letter any time, and BARD writes it; every letter it writes still gets a PDF and a copy in Templates."
+  ]
+ },
  "2026-12-09-2": {
   "version": "2026.12.09.2",
   "date": "2026-12-09",

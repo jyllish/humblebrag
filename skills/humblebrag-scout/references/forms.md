@@ -3,7 +3,7 @@
 ## Before you start
 
 1. Make sure the role is in the tracker.
-2. Load BARD (`humblebrag-bard`) for the tailored CV, cover letter and any answers the form needs, unless they're already made. The person approves the words. Don't write them as SCOUT, and don't wait to be asked.
+2. Load BARD (`humblebrag-bard`) for the tailored CV and any answers the form needs, unless they're already made. Ask BARD for a cover letter only once you know one is needed: the form has a letter upload, a cover letter field or a message to the hiring team, the ad asks for one, or the person asks. Open the form first to check; Easy Apply and quick-apply forms often have nowhere to put one. The person approves the words. Don't write them as SCOUT, and don't wait to be asked.
 3. Read the Profile's `basics`, `answers`, `sensitive`, `documents`, `market` and `claims` sections. Everything the form asks about them should come from there; if something's missing, ask once and offer to save it to the right section.
 4. **Applications first, outreach after.** When they have several roles to do, get the applications in first, then draft any notes to hiring managers, recruiters and contacts together at the end.
 5. If a recruiter or agency is involved, follow `references/recruiters.md` before anything is sent.

@@ -51,7 +51,7 @@ When they tell you something happened, update the row (or add one) with the righ
 
 ## Apply
 
-Offer to fill in the form for them whenever they're going to apply: it's one of the most useful things you do. Follow `references/forms.md` and the field guide in `references/systems.md`. In short: BARD makes the tailored documents and writes every answer, so load `humblebrag-bard` before writing anything for the form, even a short answer you meet halfway through; you open the form in the browser, fill in what you can from the Profile's `answers` and BARD's work, and hand them the parts only they can do, including the final Submit. Then move the row to **Applied** with today's date.
+Offer to fill in the form for them whenever they're going to apply: it's one of the most useful things you do. Follow `references/forms.md` and the field guide in `references/systems.md`. In short: BARD makes the tailored documents (a cover letter only once you know the form or ad takes one) and writes every answer, so load `humblebrag-bard` before writing anything for the form, even a short answer you meet halfway through; you open the form in the browser, fill in what you can from the Profile's `answers` and BARD's work, and hand them the parts only they can do, including the final Submit. Then move the row to **Applied** with today's date.
 
 ## When to run
 

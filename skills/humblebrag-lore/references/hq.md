@@ -143,6 +143,7 @@ A CSV file attached to the `apps` dataset. Columns, in this order:
   - `People: …` who's involved, each with their role ("Karen Palmer (Talent Acquisition Partner); Ben Pisaturo (co-founder)")
   - `Logistics: …` office days or remote, location and commute, salary or rate, contract or permanent, closing date
   - `Docs: …` the job's context doc first, then any other documents and links, each as a named link: `[Context doc](https://…) (what's in it)`, `[The ad](https://…)`. Files on their computer as a path. Never a bare address.
+    Whenever any helper makes or finds a document for a job (working notes, a draft for an assignment, a spec page, an interview transcript, a saved file), add it to that job's Docs line in the same turn, with a few words on what's in it. The document holds the detail; the note only points to it, so HQ stays clean and every chat can find it.
   - `Notes: …` anything else worth keeping. When a context doc covers something in depth, keep only the essentials here and let the doc hold the rest.
   - `Timeline: …` dated steps, newest first, separated by semicolons ("3 Dec: interview booked; 1 Dec: applied, tailored letter; 30 Nov: found")
 

@@ -1,4 +1,14 @@
 {
+ "2026-12-15": {
+  "version": "2026.12.15",
+  "date": "2026-12-15",
+  "title": "Every document for a job is linked from it",
+  "summary": "When a helper makes a document for a job, it adds a link to that job's notes straight away.",
+  "items": [
+   "**One place to look.** Working notes, assignment drafts, spec pages and interview transcripts all get a named link in the job's Docs line, with a few words on what's inside.",
+   "**HQ stays tidy.** The detail lives in the document; the job's notes just point the way, so any chat can pick up where another left off."
+  ]
+ },
  "2026-12-14-2": {
   "version": "2026.12.14.2",
   "date": "2026-12-14",
